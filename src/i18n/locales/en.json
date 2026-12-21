@@ -1,0 +1,1726 @@
+{
+  "HomePage": {
+    "title": "Hello world!"
+  },
+  "NotFound": {
+    "description": "This page could not be found.",
+    "backHome": "Back to home"
+  },
+  "auth": {
+    "otpResent": "Verification code sent again",
+    "signIn": "Sign In",
+    "myAccount": "My Account",
+    "loginTitle": "Sign In Or Create Your Account",
+    "otpDescription": "Enter your mobile number to sign in or create new account",
+    "namePlaceholder": "Full Name",
+    "phonePlaceholder": "Your Phone Number",
+    "sendOtp": "Sign In",
+    "sendingOtp": "Sending code...",
+    "phoneRequired": "Mobile number is required",
+    "validPhoneWithCode": "Enter a valid mobile number including the country code (e.g. +20)",
+    "verificationTitle": "OTP Verification",
+    "enterOtpDescription": "Enter the 6-digit OTP sent to your mobile number",
+    "email": "email",
+    "mobileNumber": "mobile number",
+    "change": "Change",
+    "continue": "Verify",
+    "otpRequired": "Verification code is required",
+    "otpMinLength": "The code must be 6 digits",
+    "didNotGetOtp": "Didn't get the code?",
+    "resendOtp": "Resend code",
+    "resendOn": "Resend code in",
+    "minutes": "minutes",
+    "securityMessage": "Never share this code with anyone. We will never ask you for it.",
+    "noAccountOrNameMissing": "No account found for this number. Please enter your name to create one.",
+    "mobileNumberLabel": "Mobile number:",
+    "logout": "Log Out",
+    "close": "Close"
+  },
+  "common": {
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "added": "Added",
+    "removing": "Removing...",
+    "removeFromCart": "Remove from cart",
+    "failedToAddToCart": "Failed to add to cart",
+    "failedToRemoveFromCart": "Failed to remove from cart",
+    "optional": "optional",
+    "productsCount": "{count, plural, one {{count} product} other {{count} products}}",
+    "chatOnWhatsApp": "Chat with us on WhatsApp",
+    "addedToBag": "Added to your bag",
+    "favoriteFailed": "Couldn't update your favourites. Please try again.",
+    "retry": "Retry",
+    "loadFailed": "Couldn’t load this page."
+  },
+  "cart": {
+    "errors": {
+      "insufficientStock": "Only {available} available, you requested {requested}"
+    },
+    "toasts": {
+      "shippingCalculationFailed": "Failed to calculate shipping cost",
+      "orderCreationFailed": "Failed to create order",
+      "orderCreatedSuccess": "Order created successfully",
+      "paymentInitiationFailed": "Failed to initiate payment",
+      "genericError": "An error occurred. Please try again."
+    },
+    "paymentSummary": {
+      "title": "Payment Summary",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "free": "Free",
+      "calculating": "Calculating...",
+      "tax": "Tax",
+      "grandTotal": "Grand Total",
+      "installments": "Installments from",
+      "perMonth": "/Mo",
+      "checkPlans": "Check Plans",
+      "checkout": "Checkout",
+      "checkoutSecurely": "Checkout quickly and securely with"
+    },
+    "egp": "EGP",
+    "adminFee": "Service Fee is",
+    "buttons": {
+      "continueShopping": "Continue Shopping",
+      "calculateShipping": "Calculate Shipping",
+      "placeOrder": "Proceed to Payment",
+      "backToCart": "Back to cart"
+    },
+    "coupons": {
+      "invalidCoupon": "This coupon code is invalid",
+      "removeFailed": "Couldn't remove the coupon, please try again",
+      "addCodeOrGiftCard": "Add a discount code or gift card",
+      "haveACodeUseItNow": "Have a coupon code? Use it now",
+      "coupounIsRequired": "Coupon code is required",
+      "writeYourCoupon": "Enter your coupon code",
+      "subtitle": "Apply",
+      "remove": "Remove",
+      "invalidCodeTitle": "Invalid code",
+      "appliedTitle": "Discount code applied",
+      "appliedAmount": "{amount} EGP discounted",
+      "errors": {
+        "invalid": "This coupon code is invalid",
+        "usageLimitReached": "This coupon code has reached its usage limit",
+        "alreadyUsed": "You have already used this coupon code",
+        "expired": "This coupon code has expired",
+        "notActive": "This coupon code is not active yet",
+        "minimumNotMet": "Your order doesn't meet the minimum amount for this coupon",
+        "emptyCart": "Add products to your cart before applying a coupon",
+        "required": "Coupon code is required"
+      }
+    },
+    "validation": {
+      "customerNameRequired": "Customer name is required",
+      "emailValid": "Please enter a valid email address",
+      "emailRequired": "Email is required",
+      "paymentMethodRequired": "Payment method is required",
+      "pickupBranchRequired": "Please select a pickup branch",
+      "deliveryAddressRequired": "Delivery address is required for this payment method",
+      "deliveryZoneRequired": "Delivery zone is required",
+      "deliverySubZoneRequired": "Delivery sub-zone is required"
+    },
+    "checkoutLoader": {
+      "creatingOrder": "Creating your order",
+      "preparingPayment": "Preparing your payment",
+      "description": "Please wait a moment while we securely process your checkout.",
+      "cartVerified": "Cart verified",
+      "orderCreated": "Order created",
+      "redirectingToPayment": "Redirecting to payment",
+      "doNotClose": "Do not close or refresh this page."
+    },
+    "sku": "SKU",
+    "quantity": "Quantity",
+    "personalInfoForm": {
+      "title": "Your Information",
+      "subtitle": "Fill the requirement data below",
+      "fullName": "Full name *",
+      "email": "Enter email *",
+      "mobileNumber": "Enter mobile number *"
+    },
+    "createNewAddress": {
+      "addressPlaceholder": "Address *"
+    },
+    "emptyCart": {
+      "redirectTitle": "Your cart is empty",
+      "redirectDescription": "There are no items in your cart. Let's find something you'll love.",
+      "redirectingIn": "You will be redirected to the home page in",
+      "second": "second",
+      "seconds": "seconds"
+    },
+    "paymentMethods": {
+      "cod": {
+        "name": "Cash on Delivery",
+        "description": "Pay cash when your order arrives."
+      },
+      "paymob": {
+        "name": "Paymob bank installment",
+        "description": "Pay in installments via Paymob."
+      },
+      "building": {
+        "name": "Credit / Debit Card",
+        "description": "Pay with your credit or debit card."
+      },
+      "tru": {
+        "name": "Pay with TRU (Tasheel)",
+        "description": "Pay in installments with TRU (Tasheel)."
+      },
+      "aman": {
+        "name": "Pay with Aman",
+        "description": "Pay at Aman outlets using your reference code."
+      },
+      "souhoola": {
+        "name": "Pay with Souhoola",
+        "description": "Pay in installments with Souhoola."
+      },
+      "forsa": {
+        "name": "Pay with Forsa",
+        "description": "Pay in installments with Forsa."
+      },
+      "valu": {
+        "name": "Pay with valU",
+        "description": "Pay in installments with valU."
+      },
+      "fawry": {
+        "name": "Visa - Bank Installment",
+        "description": "Pay at any Fawry outlet."
+      },
+      "fawry_plus": {
+        "name": "Pay with Fawry Plus",
+        "description": "Pay at any Fawry Plus outlet using a merchant code.",
+        "popup": {
+          "title": "Fawry Plus",
+          "description": "Please visit the nearest Fawry Plus service center and utilize\n the Transaction code and Atlas code to ensure\n a successful completion of the transaction.",
+          "transactionCodeLabel": "Transaction Code",
+          "transactionCodeValue": "",
+          "alabdenCodeLabel": "Atlas Code",
+          "alabdenCodeValue": ""
+        }
+      },
+      "instapay": {
+        "name": "Pay with InstaPay",
+        "description": "Transfer via InstaPay (manual confirmation).",
+        "popup": {
+          "title": "Instapay",
+          "description": "By using Atlas account number, you can now ensure the success of your purchase easily and smoothly.\nSimply enter the account number upon completing your purchase and enjoy shopping with seamless ease and peace of mind.",
+          "accountNumberLabel": "Account Number",
+          "accountNumberValue": ""
+        }
+      },
+      "maylo": {
+        "name": "Pay with Maylo",
+        "description": "Pay using the Maylo wallet."
+      },
+      "klivvr": {
+        "name": "Pay with Klivvr",
+        "description": "Pay in installments with Klivvr."
+      },
+      "NBE": {
+        "name": "NBE 18-Month Installment Plan",
+        "description": "Pay in installments with NBE."
+      },
+      "apple_pay": {
+        "name": "Apple Pay",
+        "description": "Pay with Apple Pay."
+      }
+    },
+    "paymentMethod": {
+      "cash": "Cash on Delivery",
+      "cashDescription": "Pay when your order arrives",
+      "cards_wallets": "Cards & Wallets",
+      "cards_walletsDescription": "Cards, Vodafone Cash, Fawry and wallets",
+      "installments": "Installments",
+      "installmentsDescription": "Pay monthly with supported banks or services",
+      "title": "Payment method",
+      "subtitle": "Choose the payment method that works best for you. All transactions are secure and encrypted.",
+      "chooseProvider": "Choose a payment provider"
+    },
+    "cartSecondStep": {
+      "checkout": "Checkout",
+      "itemsOrder": "items order",
+      "pickupBranch": {
+        "title": "Pickup branch",
+        "subtitle": "Select a branch to pick up from",
+        "workingHours": "Working hours",
+        "contact": "Contact"
+      },
+      "orderType": {
+        "title": "Order type",
+        "subtitle": "Choose delivery or pick up",
+        "delivery": {
+          "title": "Delivery"
+        },
+        "pickup": {
+          "title": "Pick up"
+        }
+      }
+    },
+    "upsell": {
+      "soft": {
+        "title": "Need it tonight?",
+        "offer": "Add soft copy ({amount} EGP) while the book is on the way",
+        "offerNamed": "Add the soft copy of {name} ({amount} EGP) while the book is on the way",
+        "added": "Soft copy of {name} added"
+      },
+      "hard": {
+        "title": "Need it printed?",
+        "offer": "Add the hard copy ({amount} EGP)",
+        "offerNamed": "Add the hard copy of {name} ({amount} EGP)",
+        "added": "Hard copy of {name} added"
+      },
+      "failed": "Could not add it to your bag."
+    }
+  },
+  "header": {
+    "benefits": {
+      "payment": "Secure Payment",
+      "returns": "Easy Returns",
+      "original": "100% Original Products"
+    }
+  },
+  "profile": {
+    "addAddress": {
+      "selectCity": "Select City",
+      "selectArea": "Select Area"
+    },
+    "orderDetails": {
+      "whatsHappening": "What's happening now?",
+      "payment": {
+        "cash": "Cash on delivery",
+        "card": "Credit / Debit card",
+        "online": "Online"
+      },
+      "section": {
+        "orderDetails": "Order Details"
+      },
+      "quantity": "Quantity",
+      "paymentMethod": "Payment Method",
+      "amount": "Amount:",
+      "transactionDate": "Transaction date:",
+      "paidSuccessfully": "Payment successful",
+      "deliveryInfo": "Delivery Information",
+      "deliveryArea": "Delivery to Cairo & Giza",
+      "deliveryWindow": "Within 2 to 5 business days",
+      "notifyOnShip": "We'll notify you when your order ships",
+      "shippingAddress": "Shipping Address"
+    }
+  },
+  "seo": {
+    "checkout": {
+      "title": "Checkout"
+    },
+    "paymentResult": {
+      "title": "Payment Result"
+    },
+    "shop": {
+      "description": "Browse IGCSE, A-Level, IB, SAT and IELTS books at Atlas BookShop: soft copies that open right after payment and hard copies delivered across Egypt. Prices in EGP.",
+      "subjectTitle": "{subject} Books",
+      "subjectDescription": "{subject} books at Atlas BookShop, as soft copies that open right after payment or hard copies delivered across Egypt. Compare prices in EGP."
+    },
+    "subjects": {
+      "description": "Find textbooks and revision notes by subject at Atlas BookShop, with the syllabus codes and levels available for each one."
+    },
+    "teachers": {
+      "description": "Books and revision notes by the teachers who sell on Atlas BookShop, listed by subject, level and curriculum."
+    },
+    "stationery": {
+      "description": "Stationery and school supplies from Atlas BookShop, delivered across Egypt. Prices in EGP."
+    },
+    "help": {
+      "description": "Answers about ordering, payment, shipping, delivery and refunds at Atlas BookShop, for soft and hard copies, plus how to contact us."
+    },
+    "about": {
+      "description": "Atlas BookShop opened in Cairo in 1986 and supplies academic books to students in Egypt and the GCC. Read our story and how soft and hard copies compare."
+    },
+    "teacher": {
+      "description": "{count, plural, one {# book} other {# books}} by {name} at Atlas BookShop"
+    },
+    "product": {
+      "at": "Buy it at Atlas BookShop"
+    }
+  },
+  "paymentResult": {
+    "expired": "Expired",
+    "expiresInMin": "Expires in {minutes} min",
+    "expiresInHr": "Expires in {hours} hr",
+    "expiresOnDate": "Expires {date}",
+    "referenceNumber": "Reference Number",
+    "showAtFawryKiosk": "Show this code at any Fawry kiosk",
+    "merchantCode": "Merchant Code",
+    "showAtFawryPlusOutlet": "Show this code at any Fawry Plus outlet",
+    "serviceCode": "Service Code",
+    "referencePrefix": "Reference Prefix",
+    "instapayAddress": "InstaPay Address",
+    "sendToThisAddress": "Send the amount to this address",
+    "bank": "Bank",
+    "accountHolder": "Account Holder",
+    "mobileNumber": "Mobile Number",
+    "orderId": "Order ID",
+    "paymentExpires": "Payment expires",
+    "keepReferenceTip": "Keep this reference number handy when paying",
+    "backToHome": "Back to Home",
+    "orderConfirmation": {
+      "title": "Your order is confirmed!",
+      "subtitle": "Thank you for choosing Atlas. We've received your order and are preparing your shipment.",
+      "continueShopping": "Continue shopping",
+      "trackTitle": "Track your order easily",
+      "trackSubtitle": "From your account or the Atlas app",
+      "trackShipment": "Track shipment",
+      "helpTitle": "Need help?",
+      "helpSubtitle": "Our customer service team is ready to help you",
+      "contactUs": "Contact us",
+      "copied": "Order number copied",
+      "orderNumber": "Order number:",
+      "soldBy": "Sold by",
+      "warranty": "Warranty",
+      "steps": {
+        "confirmed": "Order confirmed",
+        "processing": "Processing order",
+        "shipping": "Shipping",
+        "delivery": "Delivery"
+      },
+      "stepTimes": {
+        "confirmed": "Now",
+        "processing": "1-3 days",
+        "shipping": "2-5 days",
+        "delivery": "Soon"
+      }
+    },
+    "totalAmount": "Total Amount",
+    "payWith": "Pay with",
+    "successTitle": "Received!",
+    "successMessage": "Receipt uploaded successfully. It will be reviewed shortly.",
+    "errorTitle": "Error!",
+    "errorMessage": "An error occurred while uploading the receipt. Please try again.",
+    "receiptRequired": "Please upload a payment receipt",
+    "fileTooLarge": "File size must be less than 5MB",
+    "invalidFileType": "Only JPEG, PNG, and WEBP images are allowed",
+    "uploadReceiptLabel": "Upload Receipt",
+    "uploadDescription": "Please upload a clear image of your payment receipt for verification. Max size: 8MB",
+    "submitting": "Submitting...",
+    "submit": "Submit Receipt",
+    "copy": "Copy",
+    "text": "text",
+    "status": {
+      "pending": "pending",
+      "paid": "paid",
+      "failed": "failed",
+      "cancelled": "cancelled",
+      "unknown": "unknown"
+    },
+    "needHelp": "Need help? <link>Contact our support team</link>"
+  },
+  "home": {
+    "bestSellers": {
+      "eyebrow": "Top Picks for You",
+      "title": "Best Seller Books",
+      "viewAll": "View All"
+    },
+    "bookCard": {
+      "softCopy": "Soft Copy",
+      "hardCopy": "Hard Copy",
+      "syllabus": "Syllabus {code}",
+      "edition": "{year} Edition",
+      "by": "By : {name}",
+      "price": "{amount} EGP",
+      "installment": "Or {amount} EGP X {months} months",
+      "addToCart": "Add to cart",
+      "addToFavourites": "Add to favourites",
+      "removeFromFavourites": "Remove from favourites",
+      "quickPreview": "Quick-Preview",
+      "new": "New",
+      "priceLabel": "Price"
+    },
+    "compare": {
+      "title": "Soft or hard copy?",
+      "subtitle": "Same book, same teacher. Pick how you study.",
+      "rows": {
+        "when": "When you get it",
+        "how": "How you read it",
+        "printing": "Printing",
+        "price": "Example price",
+        "pay": "Pay with"
+      },
+      "soft": {
+        "title": "Soft Copy",
+        "browse": "Browse soft copies",
+        "when": "Right after payment",
+        "how": "Atlas app, Windows or Mac",
+        "printing": "Up to 2 copies",
+        "price": "Biology AS Past Papers 450 EGP",
+        "pay": "Card, Apple Pay, wallets"
+      },
+      "hard": {
+        "title": "Hard Copy",
+        "browse": "Browse hard copies",
+        "when": "Delivered to your door",
+        "how": "Printed book",
+        "printing": "Not needed",
+        "price": "Same book 600 EGP",
+        "pay": "Same, plus cash on delivery (Egypt)"
+      },
+      "parent": {
+        "eyebrow": "Are you buying for your child?",
+        "title": "Student picks the books, parent pays",
+        "steps": {
+          "one": "Your child fills the cart and taps \"Send to parent\"",
+          "two": "You get one link on WhatsApp with the full list and total",
+          "three": "Pay from your phone, from Egypt or the GCC"
+        },
+        "cta": "Send my cart to a parent"
+      },
+      "faq": {
+        "eyebrow": "FAQs",
+        "title": "Before you buy",
+        "stillUnsure": "Still unsure?",
+        "askWhatsapp": "Ask us on WhatsApp",
+        "items": {
+          "q1": {
+            "q": "When do I get my soft copy?",
+            "a": "Right after your payment goes through. The book appears in your Atlas library straight away and you can open it in the app."
+          },
+          "q2": {
+            "q": "When can I download my digital copy?",
+            "a": "As soon as the order is confirmed. Sign in to the Atlas app on Windows or Mac with the same account and the book downloads automatically."
+          },
+          "q3": {
+            "q": "What is the expected time for my soft copy delivery?",
+            "a": "Usually within a minute. If it takes longer than 15 minutes, message us on WhatsApp with your order number and we will sort it out."
+          },
+          "q4": {
+            "q": "How soon will I receive my e-book?",
+            "a": "Instantly after checkout. You will also get a confirmation email with a link to open the book in the Atlas app."
+          },
+          "q5": {
+            "q": "When will my digital copy be available for access?",
+            "a": "Immediately, and it stays in your library. You can read it on your devices any time and print up to 2 copies."
+          }
+        }
+      }
+    },
+    "ebooks": {
+      "title": "Get Your E-Book Copy Now",
+      "seeMore": "See More",
+      "categories": {
+        "teacherBooks": "Best Teacher\nBooks",
+        "ielts": "IELTS\nCourses",
+        "toefl": "TOEFL IBT\nCourses"
+      },
+      "subjectsTitle": "Shop by subject",
+      "subjectsSubtitle": "Explore Our Academic Subjects",
+      "allSubjects": "All Subjects",
+      "syllabus": "Syllabus {code}",
+      "subjects": {
+        "biology": "Biology",
+        "physics": "Physics",
+        "maths": "Maths",
+        "chemistry": "Chemistry",
+        "science": "Science"
+      },
+      "bundle": {
+        "eyebrow": "Complete The Set",
+        "price": "{amount} EGP",
+        "installment": "Or {amount} EGP X {months} months",
+        "addBoth": "Add Both"
+      }
+    },
+    "editions": {
+      "title": "2027 Editions are in",
+      "subtitle": "Start early with the new notes and classified papers.",
+      "viewAll": "View All 2027 Editions"
+    },
+    "hero": {
+      "eyebrow": "Welcome to Atlas",
+      "title": "The Complete Academic & Curriculum Store for Egypt & GCC.",
+      "subtitle": "Official Cambridge, Edexcel, IB, and University Textbooks in Print & Instant Digital Formats.",
+      "searchLabel": "Search the store",
+      "searchPlaceholder": "Search subject, teacher or book title",
+      "uploadList": "Upload School List",
+      "search": "Search",
+      "features": {
+        "preview": "Sample Page Previewer",
+        "instantSoftCopy": "Soft Copy Opens Right Away After Payment",
+        "delivery": "Cairo and Giza delivery from 50 EGP",
+        "cashOnDelivery": "Cash on delivery in Egypt",
+        "since1986": "Atlas Book Shop since 1986"
+      },
+      "featuredCategories": "Featured Categories",
+      "categories": {
+        "cambridge": "Cambridge",
+        "edexcel": "Edexcel",
+        "ib": "IB Diploma",
+        "ielts": "IELTS",
+        "oxford": "Oxford",
+        "preIgcse": "PRE IGCSE",
+        "primary": "Primary",
+        "sat": "SAT"
+      }
+    },
+    "stationery": {
+      "title": "Stationery and school supplies",
+      "subtitle": "Add them to your order.",
+      "viewAll": "View All",
+      "tag": "Stationery",
+      "inStock": "In Stock",
+      "price": "{amount} EGP",
+      "installment": "Or {amount} EGP X {months} months",
+      "noInstallment": "No Installment",
+      "addToCart": "Add to cart",
+      "addFavorite": "Add to favorites",
+      "removeFavorite": "Remove from favorites",
+      "priceLabel": "Price"
+    },
+    "teachers": {
+      "title": "Meet Our Teachers",
+      "books": "+{count} Books",
+      "viewAll": "View All"
+    },
+    "trust": {
+      "publishers": {
+        "title": "100% Official Publishers",
+        "description": "Official publications approved by Egypt."
+      },
+      "editions": {
+        "title": "Verified 2026/2027 Editions",
+        "description": "All books are guaranteed correct syllabus codes."
+      },
+      "softCopy": {
+        "title": "Instant Soft-Copy Access",
+        "description": "Secure watermarked PDF reader in your account."
+      },
+      "payment": {
+        "title": "Local Payment & COD",
+        "description": "ValU, InstaPay, and Cash on Delivery <i>(Egypt only)</i>."
+      }
+    },
+    "uploadList": {
+      "title": "Upload School List",
+      "subtitle": "Got a school booklist or university syllabus? Don't search item by item.",
+      "step1": "Drag and drop your booklist image here to begin.",
+      "step2": "Our AI will identify the titles in your image and show your list.",
+      "step3": "Check the items on your list against the detected results.",
+      "step4": "Add books and stationery to your cart for a smooth checkout.",
+      "step5": "Receive confirmation of your order via email",
+      "step6": "Track your shipment and get delivery updates",
+      "cta": "Upload School List",
+      "dropText": "Drag And Drop Booklist image here Or",
+      "chooseFile": "Choose File",
+      "footerTypes": "Drop PDF, Photo, or Screenshot here",
+      "footerMaxSize": "Maximum Size : 10 MB",
+      "selected": "Selected: {name}",
+      "errorSize": "File is larger than 10 MB. Please choose a smaller file.",
+      "errorType": "Unsupported file. Please choose a PDF or an image."
+    },
+    "banner": {
+      "label": "Featured",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "slideOf": "Slide {n} of {total}",
+      "buyNow": "Buy Now",
+      "slides": {
+        "english": {
+          "chip": "New Arrival",
+          "category": "English Books",
+          "title": "Every parent wants the right support to help their child grow with confidence."
+        },
+        "ielts": {
+          "chip": "Best Seller",
+          "category": "IELTS Courses",
+          "title": "Reach your target band with official Cambridge IELTS practice."
+        },
+        "accounting": {
+          "chip": "2027 Edition",
+          "category": "IGCSE Notes",
+          "title": "Revision notes written by Egypt's top teachers, ready for the new syllabus."
+        }
+      }
+    },
+    "carousel": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "newArrivals": {
+      "eyebrow": "Top Picks for You",
+      "title": "New Arrival",
+      "viewAll": "View All"
+    },
+    "categories": {
+      "title": "Shop By Categories",
+      "subtitle": "Explore Our Featured Categories",
+      "books": "+{count} Books",
+      "subjects": "+{count} Subjects"
+    },
+    "print": {
+      "eyebrow": "E-Book Printer",
+      "title": "Want To Print Your E-Book With High Quality?",
+      "subtitle": "Find the closest store to effortlessly print your e-book with exceptional quality.",
+      "steps": {
+        "choose": "Choose your country, city, and area to find the nearest store.",
+        "visit": "Visit the nearest store to you",
+        "name": "Get us the name of your e-book to print",
+        "preview": "Get a sample page previewer",
+        "since": "Atlas Book Shop since 1986"
+      },
+      "finder": {
+        "title": "Find A Store",
+        "subtitle": "Choose your country, city, and area to find the nearest store.",
+        "country": "Your Country",
+        "city": "Your City",
+        "zone": "Your Zone",
+        "select": "Select..",
+        "loading": "Loading…",
+        "submit": "Find Store",
+        "required": "Choose your country and city.",
+        "countries": {
+          "EG": "Egypt",
+          "SA": "Saudi Arabia",
+          "AE": "United Arab Emirates",
+          "KW": "Kuwait",
+          "QA": "Qatar",
+          "BH": "Bahrain",
+          "OM": "Oman"
+        }
+      },
+      "results": {
+        "close": "Close",
+        "count": "{count, plural, one {# Store} other {# Stores}}",
+        "hours": "Open {from} – {to}",
+        "another": "Find Another Store",
+        "mapTitle": "Map of {area}",
+        "directions": "Get Directions"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "We are following our vision to never stop growing,",
+    "description": "To be able one day to fulfill the needs of all the educational grades; from grade one at school till the very last year of university.",
+    "quickLinks": {
+      "title": "Quick Links",
+      "stationery": "Stationery",
+      "teachers": "Teachers",
+      "aboutUs": "About Us",
+      "trackOrder": "Track Order",
+      "digitalLibrary": "My Digital Library",
+      "helpCenter": "Help Center"
+    },
+    "bookShop": {
+      "title": "Book Shop",
+      "cambridge": "Cambridge",
+      "edexcel": "Edexcel",
+      "ibDiploma": "IB Diploma",
+      "oxford": "Oxford",
+      "ielts": "IELTS",
+      "sat": "SAT"
+    },
+    "contact": {
+      "title": "Get In Touch",
+      "address1": "10 Asmaa Fahmy Street, Ard el golf, Cairo",
+      "address2": "30, Italian District, behind Modern Academy, Zahraa El Maad",
+      "tel": "Tel: 02 2418 10 99 – 2419 52 99",
+      "mobile": "Mobile: 012 11 000 260"
+    },
+    "followUs": "Follow us",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "whatsapp": "WhatsApp"
+    },
+    "policies": {
+      "refund": "Return & Refund Policy",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of services"
+    },
+    "homeAria": "Atlas BookShop home",
+    "copyright": "@{year} - All Right Reserve - Atlas BookShop"
+  },
+  "nav": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "back": "Back",
+    "favourites": "Favourites",
+    "cart": "Cart",
+    "library": "My library",
+    "orderTracking": "Order Tracking",
+    "links": {
+      "home": "Home",
+      "bookShop": "Book Shop",
+      "shopBySubject": "Shop By Subject",
+      "stationery": "Stationery",
+      "teachers": "Teachers",
+      "aboutUs": "About Us",
+      "helpCenter": "Help Center",
+      "ebook": "E-Book"
+    },
+    "shopByCategories": "Shop By Categories",
+    "shopBySubjects": "Shop By Subjects",
+    "allSubjects": "All Subjects",
+    "promoAlt": "Back to school: 25% off",
+    "subjects": {
+      "physics": "Physics",
+      "maths": "Maths",
+      "biology": "Biology",
+      "chemistry": "Chemistry",
+      "science": "Science",
+      "computerScience": "Computer Science",
+      "arabic": "Arabic",
+      "english": "English",
+      "italian": "Italian",
+      "accounting": "Accounting",
+      "business": "Business",
+      "economics": "Economics",
+      "humanBiology": "Human Biology",
+      "environmentalScience": "Environmental Science",
+      "psychology": "Psychology"
+    },
+    "libraryDrawer": {
+      "title": "My Library",
+      "count": "{count, plural, one {# Book} other {# Books}}",
+      "close": "Close",
+      "description": "Books you own, ready to read.",
+      "continueReading": "Continue reading",
+      "continueShopping": "Continue Shopping"
+    },
+    "drawer": {
+      "close": "Close",
+      "continueShopping": "Continue Shopping"
+    },
+    "favoritesDrawer": {
+      "title": "My Favorites",
+      "count": "{count, plural, one {# Book} other {# Books}}",
+      "description": "Books you saved for later.",
+      "empty": "No favourites yet."
+    },
+    "cartDrawer": {
+      "title": "Your Shopping Bag",
+      "addToo": "Add Too",
+      "description": "Your soft-copy and hard-copy items, each checked out separately.",
+      "empty": "Your bag is empty.",
+      "soft": {
+        "title": "Instant Digital Access"
+      },
+      "hard": {
+        "title": "Delivery For You"
+      },
+      "typeLabel": {
+        "soft": "Soft Copy",
+        "hard": "Hard Copy"
+      },
+      "count": "{count, plural, one {# Book} other {# Books}}",
+      "syllabus": "Syllabus {code}",
+      "qty": "Qty: {count}",
+      "price": "{amount} EGP",
+      "subtotal": "Subtotal",
+      "deliveryFees": "Delivery fees",
+      "checkout": "Checkout for {amount} EGP",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "remove": "Remove {name}",
+      "removeType": "Remove the {type} of {name}",
+      "updateFailed": "Could not update the quantity.",
+      "removeFailed": "Could not remove the item.",
+      "sendToParent": "Send to parent",
+      "paySecurely": "Pay securely with",
+      "parentMessage": {
+        "intro": "Hi! These are the books I need from Atlas BookShop:",
+        "total": "Total: {amount} EGP"
+      },
+      "free": "Free",
+      "atCheckout": "At checkout"
+    },
+    "dashboard": "Dashboard",
+    "allCategories": "All Categories",
+    "search": {
+      "close": "Close search",
+      "recent": "Your Recent Search",
+      "featured": "Featured Categories",
+      "suggestions": "Suggestions",
+      "noSuggestions": "No matches for “{q}”. Press Enter to search all books.",
+      "removeRecent": "Remove {q} from recent searches",
+      "clear": "Clear search"
+    }
+  },
+  "catalog": {
+    "showing": "Showing {from}–{to} of {total} results",
+    "filter": "Filter",
+    "clear": "Clear filters",
+    "searchTitle": "Results for “{q}”",
+    "pagination": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "emptyTitle": "No results",
+    "emptyYet": "No results yet",
+    "emptyText": "Try removing some filters.",
+    "filterGroups": {
+      "curriculum": "By Academic",
+      "level": "By Level",
+      "subject": "By Subjects",
+      "format": "By Format",
+      "teacher": "By Teacher",
+      "edition": "By Edition",
+      "category": "By Categories",
+      "categoryTitle": "Category",
+      "showOnly": "Show only"
+    },
+    "filterDrawer": {
+      "title": "Filter",
+      "close": "Close filters",
+      "show": "Show {count, plural, =1 {# result} other {# results}}",
+      "remove": "Remove {label}"
+    },
+    "sort": {
+      "label": "Sort by:",
+      "new": "New",
+      "best": "Best selling",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "recommended": "Recommended",
+      "name": "Name"
+    },
+    "view": {
+      "label": "Grid size",
+      "large": "Large cards",
+      "small": "Small cards"
+    },
+    "filters": {
+      "curriculum": "Curriculum",
+      "level": "Level",
+      "subject": "Subject",
+      "format": "Format",
+      "teacher": "Teacher",
+      "edition": "Edition",
+      "category": "Category"
+    },
+    "stationery": {
+      "filterBy": "Filter By Categories",
+      "categories": {
+        "accessories": "Accessories",
+        "art": "Art",
+        "casio": "Casio",
+        "notebook": "Notebook",
+        "files": "Files",
+        "penPencil": "Pen & Pencil",
+        "sketchbook": "Sketchbook",
+        "erasers": "Erasers",
+        "markers": "Markers"
+      }
+    },
+    "subjects": {
+      "title": "Shop by subject",
+      "subtitle": "Dive into the topics you love. Browse our complete subject catalog",
+      "searchLabel": "Search subjects",
+      "searchPlaceholder": "Search subject, teacher or book title",
+      "search": "Search",
+      "quickSearch": "Quick Search",
+      "allSubjects": "All Subjects"
+    },
+    "teachers": {
+      "booksCount": "{count, plural, =1 {# Book} other {# Books}}",
+      "filterByLevel": "Filter By Level",
+      "all": "All",
+      "notify": "Notify me of new editions",
+      "notifyMessage": "Hi Atlas, please let me know on WhatsApp when new editions from {teacher} are out."
+    },
+    "range": {
+      "min": "Min",
+      "max": "Max",
+      "apply": "Apply",
+      "label": "{min} – {max} EGP"
+    }
+  },
+  "product": {
+    "tags": {
+      "stationery": "Stationery",
+      "inStock": "In Stock",
+      "outOfStock": "Out of Stock"
+    },
+    "sku": "SKU: {code}",
+    "whatsInside": "What's inside",
+    "inside": {
+      "samplePreview": "Sample Page Previewer",
+      "softOpens": "Soft Copy Opens Right Away After Payment"
+    },
+    "formats": {
+      "label": "Choose a format",
+      "hard": {
+        "title": "Hard Copy",
+        "text": "Delivered to you",
+        "kind": "(Print)"
+      },
+      "soft": {
+        "title": "Soft Copy",
+        "text": "Instant Access in My Library",
+        "kind": "(Digital)"
+      }
+    },
+    "delivery": {
+      "title": "Delivery",
+      "changeArea": "Change Area",
+      "chooseArea": "Choose your area",
+      "fee": "{amount} EGP",
+      "note": "Arrives in (Atlas Confirm) - Cash on delivery available",
+      "within": "Delivery within {min} - {max} days",
+      "free": "Free"
+    },
+    "buy": {
+      "label": "Buy this product",
+      "total": "Total",
+      "price": "{amount} EGP",
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "addToCart": "Add To Cart",
+      "sendToParent": "Send to parent (WhatsApp)",
+      "paySecurely": "Pay securely with",
+      "trust": {
+        "official": "100% Official Publishers",
+        "verified": "Verified 2026/2027 Editions",
+        "instant": "Instant Soft-Copy Access",
+        "local": "Local Payment & COD"
+      },
+      "parentMessage": {
+        "intro": "Hi! Could you get me this from Atlas BookShop?",
+        "total": "Total: {amount} EGP"
+      }
+    },
+    "preview": {
+      "details": "Details",
+      "unavailable": "Not available right now",
+      "close": "Close preview",
+      "fullDetails": "View full details"
+    },
+    "gallery": {
+      "quickPreview": "Quick-Preview",
+      "previewTitle": "Quick-Preview",
+      "previewNote": "Sample pages will be added soon. For now, here is the cover.",
+      "showImage": "Show image {n}",
+      "addFavourite": "Add to favourites",
+      "removeFavourite": "Remove from favourites"
+    },
+    "socialProof": {
+      "title": "Someone Just Made a Purchase!",
+      "text": "Someone from {city} just bought <b>{title}</b>",
+      "verified": "Verified purchase",
+      "ago": "{minutes} min ago",
+      "close": "Close"
+    },
+    "related": {
+      "title": "Related Products",
+      "subtitle": "Add them to your order.",
+      "bookSubtitle": "Start early with the new notes and classified papers.",
+      "viewAll": "View All"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Who We Are",
+      "title": "Your Premier Destination for Academic Resources Across Egypt and the GCC.",
+      "booksAlt": "Atlas BookShop study notes"
+    },
+    "story": {
+      "title": "Our Story",
+      "start": "Start",
+      "present": "Present",
+      "brand": "Atlas BookShop",
+      "storefrontAlt": "The Atlas BookShop storefront in Cairo",
+      "items": {
+        "y1986": {
+          "title": "The Beginning of a Dream",
+          "text": "In 1986, Atlas BookShop opened in Cairo, driven by a passion for education and a commitment to providing quality resources for students. It quickly became a beloved hub for learners and educators across Egypt."
+        },
+        "y2006": {
+          "title": "Expansion and Growth",
+          "text": "After 20 years of success, Atlas BookShop expanded its offerings and launched an online platform, becoming a key player in the GCC educational sector. This growth was a response to the rising demand for diverse academic materials."
+        },
+        "y2016": {
+          "title": "Innovating for the Future",
+          "text": "Embracing the digital age, Atlas BookShop integrated e-books and online resources, enhancing accessibility for students everywhere. The shop also organized workshops, creating a vibrant community of learners."
+        },
+        "y2026": {
+          "title": "A Legacy of Learning",
+          "text": "As Atlas BookShop celebrates its 40th anniversary, it continues to innovate and expand, committed to meeting the educational needs of future generations. Its legacy is rooted in a passion for learning and community engagement."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "We are following our vision to never stop growing,",
+      "title": "Discover our Vision, Mission and Goals",
+      "vision": {
+        "title": "Our Vision",
+        "text": "At Atlas BookShop, our vision is to empower every learner by providing access to a diverse range of educational resources, fostering a love for knowledge and lifelong learning. We strive to be the leading hub for academic excellence in Egypt and the GCC, ensuring that every student has the tools they need to succeed."
+      },
+      "mission": {
+        "title": "Our Mission",
+        "text": "At Atlas BookShop, our mission is to inspire and support every learner by providing a rich selection of educational materials and resources. We are dedicated to creating an inclusive environment that nurtures curiosity and fosters academic success for students throughout Egypt and the GCC."
+      },
+      "goal": {
+        "title": "Our Goal",
+        "text": "At Atlas BookShop, our goal is to cultivate a thriving educational ecosystem where every learner can access the resources they need to excel. We are dedicated to bridging the gap between knowledge and opportunity, ensuring that students across Egypt and the GCC can achieve their academic aspirations."
+      }
+    },
+    "app": {
+      "chip": "Download our app",
+      "title": "Get Atlas App Now",
+      "text": "Want to buy books and open your library on your phone? Our app is now available on Google Play and the App Store.",
+      "googleTop": "Get it on",
+      "googleAlt": "Get it on Google Play",
+      "appleTop": "Download on the",
+      "appleName": "App Store",
+      "appleAlt": "Download on the App Store",
+      "phonesAlt": "The Atlas app showing My Books"
+    },
+    "message": {
+      "title": "Our Message",
+      "subtitle": "Embracing Growth: Our Commitment to Lifelong Learning and Innovation.",
+      "p1": "It all started back in 1986 when we founded ATLAS BOOKSHOP as our small family business.",
+      "p2": "Amongst a large number of book shops, we were determined to grow. From only 4 people in the business to 30 staff working wholeheartedly to serve the selective demand of IGCSE students across the entire Middle East. We gained not only the trust but also the cooperation of elite Egyptian professors in publishing our very own educational books, designed by our talented and growing designers. We also specialize in textbooks for CAMBRIDGE, EDEXCEL, GRE, IB DIPLOMA, SAT, IELTS, TOEFL and GMAT.",
+      "p3": "With our customers always first, we created the luxury of an online button click that delivers it all to your doorstep: a variety of educational books and your essential office stationery.",
+      "p4": "We are still following our vision to never stop growing, and to one day fulfill the needs of all educational grades, from grade one at school to the very last year of university.",
+      "withLove": "With love",
+      "family": "Family",
+      "photoAlt": "Notebooks and calculators on the Atlas BookShop shelves"
+    }
+  },
+  "help": {
+    "title": "How Can We Help You?",
+    "searchLabel": "Search the help center",
+    "searchPlaceholder": "What are you looking for?",
+    "search": "Search",
+    "faqEyebrow": "FAQs",
+    "faqTitle": "Before you buy",
+    "toc": "Table of contents",
+    "stillUnsure": "Still unsure?",
+    "contactUs": "Contact us",
+    "resultsFor": "Results for “{q}”",
+    "count": "{count, plural, =0 {No questions} =1 {# Question & Answer} other {# Questions & Answers}}",
+    "noResults": "No questions match your search. Try other words or contact us below.",
+    "faq": {
+      "general": {
+        "title": "General",
+        "items": [
+          {
+            "q": "When do I get my soft copy?",
+            "a": "Right after your payment goes through. The book appears in your Atlas library straight away and you can open it in the app."
+          },
+          {
+            "q": "When can I download my digital copy?",
+            "a": "As soon as the order is confirmed. Sign in to the Atlas app on Windows or Mac with the same account and the book downloads automatically."
+          },
+          {
+            "q": "What is the expected time for my soft copy delivery?",
+            "a": "Usually within a minute. If it takes longer than 15 minutes, message us with your order number and we will sort it out."
+          },
+          {
+            "q": "How soon will I receive my e-book?",
+            "a": "Instantly after checkout. You will also get a confirmation with a link to open the book in the Atlas app."
+          },
+          {
+            "q": "When will my digital copy be available for access?",
+            "a": "Immediately, and it stays in your library. You can read it any time and print up to 2 copies."
+          },
+          {
+            "q": "What is the difference between a soft copy and a hard copy?",
+            "a": "Same book, same teacher. The soft copy opens in the Atlas app right after payment and can be printed up to 2 times; the hard copy is a printed book delivered to your door."
+          },
+          {
+            "q": "Which devices can I read my soft copy on?",
+            "a": "The Atlas app on Windows and Mac, and on your phone once the mobile app is installed. Sign in with the phone number you ordered with."
+          },
+          {
+            "q": "Are your books official editions?",
+            "a": "Yes. We sell official publisher editions and verified 2026/2027 editions with the correct syllabus codes."
+          },
+          {
+            "q": "Can I buy from outside Egypt?",
+            "a": "Yes. Outside Egypt (for example in the GCC) the store sells soft copies only, paid online with your country's payment methods."
+          }
+        ]
+      },
+      "order": {
+        "title": "Order",
+        "items": [
+          {
+            "q": "How do I place an order?",
+            "a": "Add books to your bag, open the bag and press Checkout on the soft-copy or hard-copy cart. Enter your details, pick a payment method and confirm."
+          },
+          {
+            "q": "Can I order the soft and hard copy of the same book?",
+            "a": "Yes. Your bag splits into two carts, Instant Digital Access and Delivery For You, and each one has its own checkout."
+          },
+          {
+            "q": "Can my parent pay for my order?",
+            "a": "Yes. Tap “Send to parent” in the bag: your parent gets one WhatsApp link with the full list and total and can pay from their phone."
+          },
+          {
+            "q": "How do I track my order?",
+            "a": "Use Order Tracking at the top of the page with your order number and the email or mobile number you ordered with."
+          }
+        ]
+      },
+      "payment": {
+        "title": "Payment",
+        "items": [
+          {
+            "q": "Which payment methods do you accept?",
+            "a": "Cards (Visa, Mastercard, Meeza), Apple Pay, mobile wallets, InstaPay, and installment providers such as valU, Souhoola, Aman, TRU and Mylo."
+          },
+          {
+            "q": "Can I pay cash on delivery?",
+            "a": "Yes, for hard copies and stationery delivered inside Egypt. Soft copies are paid online."
+          },
+          {
+            "q": "Can I pay in installments?",
+            "a": "Yes. Orders can be split into monthly installments with our partners; you'll see the available plans on the product page and at checkout."
+          },
+          {
+            "q": "Is paying online safe?",
+            "a": "Yes. Payments are processed by licensed payment providers and we never store your card details."
+          }
+        ]
+      },
+      "shipping": {
+        "title": "Shipping",
+        "items": [
+          {
+            "q": "Where do you ship?",
+            "a": "We deliver hard copies and stationery across Egypt. Outside Egypt we sell soft copies only, so there's nothing to ship."
+          },
+          {
+            "q": "How much is shipping?",
+            "a": "Delivery inside Cairo and Giza starts from 50 EGP and depends on your area. Orders over 1000 EGP get free delivery across Egypt."
+          },
+          {
+            "q": "Do soft copies have a delivery fee?",
+            "a": "No. Soft copies are delivered instantly to your library at no extra cost."
+          }
+        ]
+      },
+      "delivery": {
+        "title": "Delivery",
+        "items": [
+          {
+            "q": "How long does delivery take?",
+            "a": "Usually 2 to 5 days after your order is confirmed. The expected date is shown on the product page and at checkout."
+          },
+          {
+            "q": "Can I change my delivery address?",
+            "a": "Yes, as long as the order hasn't shipped. Contact us with your order number and the new address."
+          },
+          {
+            "q": "What if I'm not home when the courier arrives?",
+            "a": "The courier will call you to arrange another time."
+          }
+        ]
+      },
+      "refund": {
+        "title": "Refund",
+        "items": [
+          {
+            "q": "Can I return a hard copy?",
+            "a": "Contact us with your order number. Books must be unused and in their original condition; our team will guide you through the return."
+          },
+          {
+            "q": "Can I get a refund on a soft copy?",
+            "a": "Soft copies are delivered instantly, so they generally can't be returned once opened. If something is wrong with your file, contact us and we'll fix it."
+          },
+          {
+            "q": "How long does a refund take?",
+            "a": "Once your return is approved, the refund goes back to your original payment method. Timing depends on your bank or wallet."
+          }
+        ]
+      }
+    },
+    "contact": {
+      "title": "Contact Us",
+      "text": "Feel free to connect with us by phone, visit us, or email us and follow our social media pages.",
+      "emailUs": "Email Us",
+      "emailText": "Reach out to us anytime for assistance or inquiries."
+    },
+    "form": {
+      "title": "Get In Touch",
+      "subtitle": "We'd love to hear from you! Please fill out the form below to get in touch with us.",
+      "firstName": "First name",
+      "phoneOptional": "Phone number (optional)",
+      "phone": "Phone",
+      "email": "Email address",
+      "subject": "Subject",
+      "message": "Message",
+      "writeHere": "Write here",
+      "messagePlaceholder": "Your note or message",
+      "send": "Send",
+      "defaultSubject": "Message from the Atlas website",
+      "required": "This field is required",
+      "invalidEmail": "Enter a valid email address",
+      "invalidPhone": "Enter a valid Egyptian mobile number",
+      "sent": "Your email app should open with the message ready. If it doesn't, email us at {email}."
+    }
+  },
+  "dashboard": {
+    "personalSpace": "Your personal learning space",
+    "backToStore": "Back to the store",
+    "navLabel": "Account",
+    "logout": "Log Out",
+    "nav": {
+      "home": "Home",
+      "library": "My Library",
+      "favorites": "Favorites",
+      "orders": "Order History",
+      "rewards": "My Rewards",
+      "addresses": "Saved Address",
+      "account": "Account Details"
+    },
+    "desktopApp": {
+      "title": "Do you want to open Dashboard on your desktop?",
+      "text": "Download Now Atlas App",
+      "imageAlt": "The Atlas dashboard on a laptop",
+      "download": "Download For",
+      "mac": "Mac",
+      "windows": "Windows",
+      "soon": "Coming soon"
+    },
+    "welcome": "Welcome! {name}",
+    "welcomeGuest": "Welcome!",
+    "searchLabel": "Search the store",
+    "searchPlaceholder": "Search subject, teacher or book title",
+    "search": "Search",
+    "account": {
+      "title": "Account Details",
+      "personalTitle": "Personal information",
+      "personalText": "Manage your personal details and contact information.",
+      "photoTitle": "Profile photo",
+      "photoText": "Make your learning profile your own.",
+      "dragTitle": "Drag and drop your photo",
+      "dragText": "or choose an image to upload",
+      "upload": "Upload photo",
+      "uploading": "Uploading..",
+      "photoRules": "JPG or PNG. Maximum size 5 MB. Recommended: 400 × 400 px.",
+      "photoType": "Please choose a JPG or PNG image",
+      "photoSize": "The photo must be 5 MB or smaller",
+      "photoSaved": "Profile photo updated",
+      "photoFailed": "Couldn't upload the photo",
+      "name": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "Your sign-in number can't be changed here.",
+      "email": "Email address",
+      "private": "Your details stay private.",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saving": "Saving..",
+      "saved": "Your details were saved",
+      "saveFailed": "Couldn't save your details",
+      "errors": {
+        "name": "Enter your name",
+        "email": "Enter a valid email address"
+      }
+    },
+    "copyright": "©2026 - All Rights Reserved - Atlas BookShop",
+    "overview": {
+      "title": "Your learning, at a glance",
+      "stats": {
+        "booksRead": {
+          "label": "Books read",
+          "hint": "Keep your learning going"
+        },
+        "inLibrary": {
+          "label": "Books in library",
+          "hint": "All your learning, in one place"
+        },
+        "printed": {
+          "label": "Printed books",
+          "hint": "Your hard-copy collection"
+        },
+        "orders": {
+          "label": "Orders",
+          "hint": "Everything you've ordered"
+        },
+        "points": {
+          "label": "Reward points",
+          "hint": "Collect points with every order"
+        }
+      },
+      "recentRewards": "Recent rewards",
+      "viewAll": "View all",
+      "latestActivity": "Latest activity",
+      "exploreRewards": "Explore rewards",
+      "recentBook": "My recent book",
+      "viewLibrary": "View library",
+      "digitalBook": "Digital book",
+      "recentOrder": "My recent order",
+      "viewOrders": "View orders",
+      "noOrders": "You haven't placed an order yet.",
+      "startShopping": "Start shopping"
+    },
+    "library": {
+      "title": "My Library",
+      "emptyTitle": "Your library is empty",
+      "emptyText": "Soft copies you buy appear here right after payment.",
+      "continue": "Continue reading",
+      "pages": "{read} of {total} pages",
+      "completed": "{pct}% completed",
+      "continueButton": "Continue reading",
+      "lastOpened": "{days, plural, =0 {Last opened today} =1 {Last opened yesterday} other {Last opened # days ago}}",
+      "openInApp": "Open in the Atlas app",
+      "appHint": "Read it in the Atlas app on Windows or Mac: sign in with this phone number.",
+      "bought": "Bought {date}",
+      "browse": "Browse books"
+    },
+    "favorites": {
+      "title": "My Favorite Lists",
+      "emptyTitle": "No favourites yet",
+      "emptyText": "Tap the heart on any book to save it here.",
+      "browse": "Browse books"
+    },
+    "orders": {
+      "title": "Order History",
+      "recentFirst": "Most recent first",
+      "tabs": {
+        "all": "All orders ({count})",
+        "completed": "Completed ({count})",
+        "shipping": "Shipping ({count})"
+      },
+      "status": {
+        "completed": "Completed",
+        "shipping": "Shipping",
+        "failed": "Cancelled"
+      },
+      "statusLine": {
+        "preparing": "We're preparing your order",
+        "completed": "✓ Delivered",
+        "shipping": "Your order is on its way",
+        "failed": "This order was cancelled"
+      },
+      "tracker": {
+        "confirmed": {
+          "label": "Confirmed",
+          "time": "Now"
+        },
+        "shipping": {
+          "label": "In shipping",
+          "time": "1-3 days"
+        },
+        "outForDelivery": {
+          "label": "Out for delivery",
+          "time": "2-5 days"
+        },
+        "delivered": {
+          "label": "Delivered",
+          "time": "Soon"
+        }
+      },
+      "deliveryWithin": "Delivery within 2 - 5 days",
+      "orderNumber": "Order #{number}",
+      "orderId": "Order ID: #{number}",
+      "placed": "Placed {date}",
+      "close": "Close",
+      "backHome": "Back To Home",
+      "back": "Back",
+      "itemsTitle": "Your items",
+      "itemsCount": "{count, plural, =0 {No items} =1 {# item} other {# items}}",
+      "qty": "Qty: {count}",
+      "price": "{amount} EGP",
+      "noItems": "Order",
+      "info": {
+        "name": "Name:",
+        "phone": "Phone:",
+        "payment": "Payment:",
+        "address": "Deliver to:"
+      },
+      "payment": {
+        "cash": "Cash on Delivery (COD)",
+        "card": "Card",
+        "online": "Online payment",
+        "cod": "Cash on Delivery (COD)",
+        "paymob": "Debit/Credit card",
+        "instapay": "InstaPay",
+        "fawry": "Fawry",
+        "fawry_plus": "Fawry",
+        "wallet": "Mobile wallet",
+        "bank_transfer": "Bank transfer"
+      },
+      "deliveryFee": "Delivery fee",
+      "discount": "Discount",
+      "grandTotal": "Grand Total",
+      "total": "Total",
+      "invoice": "Invoice",
+      "noInvoice": "The invoice isn't ready yet",
+      "viewOrder": "View order",
+      "errorTitle": "Couldn't load your orders",
+      "errorText": "Please refresh the page or try again in a moment.",
+      "emptyTitle": "No orders here",
+      "emptyText": "Orders you place will show up here.",
+      "startShopping": "Start shopping"
+    },
+    "rewards": {
+      "title": "My Rewards",
+      "available": "Available points",
+      "pts": "pts",
+      "tagline": "A little learning. More to look forward to.",
+      "next": "Your next reward",
+      "nextReward": "{amount} off",
+      "away": "{away} points away · Unlock at {at} pts",
+      "unlocked": "Reward unlocked! Use it at checkout.",
+      "activity": {
+        "earn": "Points earned",
+        "redeem": "Points redeemed",
+        "adjust": "Points adjusted",
+        "expire": "Points expired"
+      },
+      "pointsActivity": "Points activity",
+      "rewardsActivity": "Rewards activity",
+      "recentFirst": "Most recent first",
+      "tabs": {
+        "all": "All ({count})",
+        "earned": "Earned ({count})",
+        "spent": "Spent ({count})",
+        "redeemed": "Redeemed ({count})"
+      },
+      "validUntil": "Valid till: {date}",
+      "redeemedLabel": "Expired - Redeemed",
+      "noCode": "No code",
+      "code": "Code: {code}",
+      "copyCode": "Copy code {code}",
+      "copied": "Code copied",
+      "copyFailed": "Couldn't copy the code",
+      "nextTier": "Next tier: {name}",
+      "noActivity": "No points yet. You earn points with your orders.",
+      "noRewards": "No rewards yet. Rewards you redeem with your points appear here."
+    },
+    "addresses": {
+      "title": "Saved Address",
+      "add": "Add New Address",
+      "addAddress": "Add Address",
+      "editTitle": "Change Address",
+      "formSubtitle": "Please fill in the details below",
+      "emptyTitle": "No saved addresses",
+      "emptyText": "Add an address to check out faster.",
+      "deliveryTo": "Delivery to:",
+      "default": "Default",
+      "delete": "Delete",
+      "change": "Change Address",
+      "cancel": "Cancel",
+      "deleteTitle": "Delete this address?",
+      "deleted": "Address deleted",
+      "deleteFailed": "Couldn't delete the address",
+      "fields": {
+        "address": "Your Address",
+        "addressPlaceholder": "e.g. 11 Abdel Moneam Riad, Downtown, Cairo",
+        "city": "Your City",
+        "zone": "Your Zone"
+      },
+      "select": "Select..",
+      "loading": "Loading..",
+      "save": "Save Address",
+      "errors": {
+        "address": "Enter your street address",
+        "city": "Choose a city",
+        "zone": "Choose a zone"
+      },
+      "added": "Address added",
+      "updated": "Address updated",
+      "saveFailed": "Couldn't save the address. Please try again."
+    },
+    "myAccount": "My account"
+  },
+  "trackOrder": {
+    "title": "Track Your Order",
+    "text": "Enter your order number and mobile phone to see its latest status and estimated delivery date.",
+    "orderNumber": "Order Number",
+    "phone": "Mobile number",
+    "phonePlaceholder": "Your Phone Number",
+    "find": "Find My Order",
+    "searching": "Searching..",
+    "privacy": "For your privacy we only show an order when the order number and the mobile used for it match.",
+    "help": "Help Center",
+    "contact": "Contact us",
+    "close": "Close",
+    "errors": {
+      "number": "Enter your order number",
+      "phone": "Enter the mobile number you ordered with",
+      "notFound": "We couldn't find an order with that number and mobile. Check both and try again.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "meta": {
+    "siteName": "Atlas BookShop",
+    "title": "Atlas BookShop | IGCSE, A-Level & IB Books in Egypt and the GCC",
+    "description": "Official IGCSE, A-Level, IB, SAT and IELTS books and stationery since 1986. Buy soft copies with instant access or hard copies delivered across Egypt."
+  },
+  "checkout": {
+    "back": "Back",
+    "title": "Checkout",
+    "items": "{count, plural, =1 {# Item} other {# Items}}",
+    "home": "Atlas BookShop home",
+    "express": {
+      "apple": "Pay With Apple Pay",
+      "google": "Pay With Google Pay"
+    },
+    "deliveryTitle": "Delivery And Contact Info",
+    "contactTitle": "Contact Info",
+    "contactText": "Please provide your delivery details and contact information.",
+    "consent": "I agree to <link>sign in</link> automatically for quick access to my account, ensuring I receive timely updates, can track my order status and can open my digital books. <req>required*</req>.",
+    "terms": "I accept the e-book <link>Terms</link>: 2 prints per book",
+    "proceed": "Proceed to payment",
+    "calculating": "Calculating delivery..",
+    "emptyTitle": "Your bag is empty",
+    "emptyText": "Add books or stationery to your bag to check out.",
+    "browse": "Browse books",
+    "fields": {
+      "name": "Your Full Name",
+      "namePlaceholder": "Write here your full name",
+      "phone": "Your Phone Number",
+      "address": "Your Address",
+      "addressPlaceholder": "e.g. 11 Abdel Moneam Riad, Downtown, Cairo",
+      "city": "Your City",
+      "zone": "Your Zone",
+      "select": "Select..",
+      "loading": "Loading..",
+      "deliverTo": "Deliver to",
+      "newAddress": "Use a new address"
+    },
+    "payment": {
+      "title": "Payment Method",
+      "subtitle": "Choose the payment method that works best for you.",
+      "secure": "All transactions are secure and encrypted.",
+      "loading": "Loading payment methods..",
+      "cod": {
+        "title": "Cash on Delivery (COD)",
+        "text": "Pay when your order arrives"
+      },
+      "online": {
+        "title": "Pay via (Debit/Credit cards/Wallet)",
+        "text": "You'll be redirected to pay by card or wallet to complete your purchase"
+      },
+      "methods": {
+        "cards": "Debit/Credit cards",
+        "instapay": "Pay with InstaPay",
+        "fawry": "Pay with Fawry",
+        "wallet": "Pay with Mobile wallet",
+        "applePay": "Pay with Apple Pay",
+        "bankTransfer": "Pay by bank transfer"
+      }
+    },
+    "summary": {
+      "title": {
+        "delivery": "Delivery For You",
+        "digital": "Instant Digital Access",
+        "both": "Order Summary"
+      },
+      "price": "{amount} EGP",
+      "books": "{count, plural, =1 {# Book} other {# Books}}",
+      "within": "Delivery within {min} - {max} days",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "delivery": "Delivery fees",
+      "tax": "Tax",
+      "grandTotal": "Grand Total",
+      "calculating": "Calculating..",
+      "chooseCity": "After you choose a city",
+      "free": "Free",
+      "sku": "SKU: {code}",
+      "qty": "Qty: {count}",
+      "soft": "Soft Copy",
+      "hard": "Hard Copy",
+      "syllabus": "Syllabus {code}"
+    },
+    "coupon": {
+      "placeholder": "Add Discount Code or Gift Card",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "Code {code} applied",
+      "required": "Enter a code",
+      "invalid": "This code isn't valid",
+      "removeFailed": "Couldn't remove the code"
+    },
+    "errors": {
+      "name": "Enter your full name",
+      "phone": "Enter a valid Egyptian mobile number",
+      "payment": "Choose a payment method",
+      "address": "Enter your street address",
+      "city": "Choose your city",
+      "zone": "Choose your zone",
+      "consent": "Please accept automatic sign-in to continue",
+      "terms": "Please accept the e-book terms",
+      "digitalUnavailable": "Digital checkout isn't available right now. Please contact us."
+    },
+    "footer": {
+      "contact": "Contact Us",
+      "copyright": "©2026 - All Rights Reserved - Atlas BookShop"
+    },
+    "confirmed": {
+      "orderId": "Order ID: #{number}",
+      "copy": "Copy order number",
+      "copied": "Order number copied",
+      "hardTitle": "Hard Copy - On Its Way",
+      "softTitle": "Soft Copy - Ready now",
+      "books": "{count, plural, =1 {# Book} other {# Books}}",
+      "items": "{count, plural, =1 {# Item} other {# Items}}",
+      "sku": "SKU: {code}",
+      "qty": "Qty: {count}",
+      "price": "{amount} EGP",
+      "soft": "Soft Copy",
+      "hard": "Hard Copy",
+      "grandTotal": "Grand Total",
+      "backHome": "Back To Home",
+      "home": "Atlas BookShop home",
+      "close": "Close",
+      "openBook": "Open My Book",
+      "downloadApp": "Download Atlas App",
+      "downloadAppOs": "(Mac - Windows)",
+      "steps": {
+        "getApp": "Get the Atlas app",
+        "signIn": "Sign in",
+        "print": "Print up to 2"
+      },
+      "syllabus": "Syllabus {code}",
+      "outcome": {
+        "confirmed": {
+          "title": "Order Confirmed",
+          "text": "Receipt sent to WhatsApp and email."
+        },
+        "checking": {
+          "title": "Confirming Your Payment",
+          "text": "This takes a few seconds. Please keep this page open."
+        },
+        "pending": {
+          "title": "Waiting For Payment",
+          "text": "Your order is placed, but we haven't received the payment confirmation yet. We'll message you on WhatsApp as soon as it arrives."
+        },
+        "failed": {
+          "title": "Payment Failed",
+          "text": "Your payment didn't go through. Your bag is saved, so you can try again or choose another payment method."
+        },
+        "missing": {
+          "title": "We Couldn't Find This Order",
+          "text": "The link may be incomplete. Check the order number in your WhatsApp or email receipt, or track it below."
+        }
+      },
+      "tryAgain": "Try Again",
+      "trackOrder": "Track My Order",
+      "chargedAnyway": "Money taken but the payment failed?",
+      "contactUs": "Contact us"
+    },
+    "steps": {
+      "of": "Step {step} of 2",
+      "pickFirst": "Pay first for",
+      "hardOption": "Printed copies",
+      "softOption": "E-books",
+      "hardFirst": {
+        "title1": "Printed copies first",
+        "text1": "Your bag has printed and digital books. Pay for the printed copies and their delivery now; your e-books come right after, as a second online payment.",
+        "title2": "Now your e-books",
+        "text2": "Your printed copies are ordered. Pay for your e-books online to open them right away.",
+        "nextTitle": "Now pay for your e-books",
+        "nextText": "Your printed copies are ordered. Your e-books are still in your bag: pay for them online to open them right away.",
+        "nextCta": "Pay for my e-books"
+      },
+      "softFirst": {
+        "title1": "E-books first",
+        "text1": "Your bag has printed and digital books. Pay for your e-books online now and open them right away; your printed copies and their delivery come right after, as a second payment.",
+        "title2": "Now your printed copies",
+        "text2": "Your e-books are paid. Pay for your printed copies and their delivery.",
+        "nextTitle": "Now pay for your printed copies",
+        "nextText": "Your e-books are paid. Your printed copies are still in your bag: pay for them and their delivery.",
+        "nextCta": "Pay for my printed copies"
+      }
+    }
+  }
+}

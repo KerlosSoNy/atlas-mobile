@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Atlas Mobile",
+    "slug": "atlas-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.atlas.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Atlas uses your location to show nearby stores and delivery zones.",
+        "NSCameraUsageDescription": "Camera access is used to scan QR codes and receipts for orders.",
+        "NSPhotoLibraryUsageDescription": "Photo library access allows you to upload receipt images."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.atlas.mobile",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#0c0c0c"
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      "expo-tracking-transparency",
+      "expo-font"
+    ],
+    "scheme": "atlas",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

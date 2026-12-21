@@ -1,0 +1,71 @@
+import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Ionicons } from '@expo/vector-icons';
+import { useIsSignedIn } from '@/hooks/useIsSignedIn';
+
+export default function TabLayout() {
+  const { t } = useTranslation('nav');
+  const { t: tAuth } = useTranslation('auth');
+  const signedIn = useIsSignedIn();
+
+  return (
+    <Tabs
+      screenOptions={({ route }) => ({
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: '#8E8E93',
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: '#E5E5E9',
+        },
+        headerShown: false,
+        tabBarIcon: ({ color, size }) => {
+          let iconName = 'home' as keyof typeof Ionicons.glyphMap;
+
+          switch (route.name) {
+            case 'index':
+              iconName = 'home';
+              break;
+            case 'shop':
+              iconName = 'bag';
+              break;
+            case 'stationery':
+              iconName = 'pencil';
+              break;
+            case 'profile':
+              iconName = 'person';
+              break;
+          }
+
+          return <Ionicons name={iconName} size={size} color={color as string} />;
+        },
+      })}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: t('links.home', 'Home'),
+        }}
+      />
+      <Tabs.Screen
+        name="shop"
+        options={{
+          title: t('links.bookShop', 'Book Shop'),
+        }}
+      />
+      <Tabs.Screen
+        name="stationery"
+        options={{
+          title: t('links.stationery', 'Stationery'),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          // As the web header: "Sign In" for guests, "My Account" when signed in.
+          title: signedIn ? tAuth('myAccount') : tAuth('signIn'),
+        }}
+      />
+    </Tabs>
+  );
+}
