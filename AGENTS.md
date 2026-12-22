@@ -82,17 +82,17 @@ app/                      Routes (expo-router, file-based). Screens only, no API
 src/
   config/env.ts           The ONLY place that reads process.env
   redux/
-    store.ts              Registers every API reducer + middleware
+    store.ts              One `apiSlices` list: reducers, middleware, reset
     baseQuery.ts          Shared fetch: headers, token, tenant, language, guest session
     slices/*Slice.ts      One RTK Query API per domain (Cart, Order, Catalog...)
-  components/             Shared UI (Button, Card, Input, ProductCard...)
+  components/             Shared UI (Button, Card, Input, PhoneInput...)
     cms/                  CMS page renderer and its widgets
     catalog/              Listing screen and filter sheet
   lib/                    Helpers (session storage, acquisition/UTM, copy type)
     thecoins/             TheCoins types, listing, CMS and catalog helpers
   hooks/                  Custom hooks
   i18n/                   i18n setup + locales/en.json, locales/ar.json
-  types/                  Shared types
+  types/                  Customer, address, loyalty and delivery types (catalog types are in lib/thecoins/types.ts)
 docs/                     Project docs (keep them updated, see section 8)
 ```
 
@@ -125,14 +125,15 @@ docs/                     Project docs (keep them updated, see section 8)
 - Every screen that shows store content renders its **CMS page** (`get-cms-pages?slug=`). See `CmsScreen` and `app/(tabs)/index.tsx`.
 - Product listings render the `filters[]` from `get-category-products`, see `TcListingScreen`. Extra product information comes only from the dynamic **product attributes**. Do not use static data.
 - Make every API call through **RTK Query** in `src/redux/slices/`, with the shared `baseQuery`. Do not call `fetch` or axios from screens or components.
-- New domain: create `src/redux/slices/<Name>Slice.ts` with `createApi({ reducerPath: '<Name>Slice', baseQuery, ... })`, export its hooks, and **register both its reducer and its middleware in `src/redux/store.ts`**.
+- New domain: create `src/redux/slices/<Name>Slice.ts` with `createApi({ reducerPath: '<Name>Slice', baseQuery, ... })`, export its hooks, and **add it to the `apiSlices` list in `src/redux/store.ts`**. That one entry registers its reducer and middleware and adds it to `resetAllApiState`.
 - Paths are TheCoins Supabase paths: `/functions/v1/<name>` for edge functions and `/rest/v1/<table>` for tables. `baseQuery` adds `apikey`, `tenant_id`, `Accept-Language`, the bearer token and the guest `session_id`. Do not add these again in a slice.
 - A `query` may be `async`, for example to read `customer_id` from storage. `baseQuery` awaits it.
 - Read the tenant ID, API URL and key only from `@/config/env` (`TENANT_ID`, `API_URL`, `API_KEY`).
 - Before you use a response field, check that it exists in the real API response. The types in `src/types/index.ts` were written by hand and may be wrong.
+- Put product, catalog, CMS and listing types in `src/lib/thecoins/types.ts` (`Tc*`). Put customer, address, loyalty and delivery types in `src/types/index.ts`. Do not define the same shape in both.
 
 ### Storage
-- Keep tokens in `expo-secure-store` (key `access_token`). Use the helpers in `src/lib/sessionStorage.ts`.
+- Keep tokens in `expo-secure-store` (keys `access_token`, `access_token_expires_at`, `refresh_token`). Use the helpers in `src/lib/sessionStorage.ts`.
 - Keep other local values in AsyncStorage. These keys are in use: `app_locale`, `app_theme`, `session_id`, `customer_id`, `pending_cart` (cart lines left out of a partial order, see `src/lib/pendingCart.ts`). (`rtl_reload` is old and is only removed at startup.)
 - redux-persist does not save API caches. Its whitelist is empty, so add a key there only for real local state.
 

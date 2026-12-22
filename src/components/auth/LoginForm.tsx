@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useTranslation } from 'react-i18next';
@@ -9,9 +9,11 @@ import { resetAllApiState, type AppDispatch } from '@/redux/store';
 import { clearSessionId, storeCustomerId, storeToken } from '@/lib/sessionStorage';
 import { notifyAuthChanged } from '@/hooks/useIsSignedIn';
 import { Toast } from '@/components/Toast';
-import { useThemeColors } from '@/lib/theme';
 import { PhoneInput } from '@/components/PhoneInput';
 import { isValidPhone, toE164 } from '@/lib/phone';
+import { messageOf, type ToastState } from '@/components/auth/authShared';
+import { AuthField } from '@/components/auth/AuthField';
+import { PrimaryButton } from '@/components/auth/PrimaryButton';
 
 const RESEND_SECONDS = 120;
 const OTP_LENGTH = 6;
@@ -19,82 +21,6 @@ const OTP_LENGTH = 6;
 /** Turns the phone value into E.164 (the field already emits E.164; this is a safety net). */
 export function normalizePhone(raw: string): string {
   return toE164(raw);
-}
-
-/** Reads `message` from an API response body or an RTK Query error. */
-function messageOf(value: unknown): string | undefined {
-  if (!value || typeof value !== 'object') return undefined;
-  const obj = value as { message?: unknown; data?: unknown };
-  if (typeof obj.message === 'string' && obj.message) return obj.message;
-  if (obj.data && typeof obj.data === 'object') {
-    const msg = (obj.data as { message?: unknown }).message;
-    if (typeof msg === 'string' && msg) return msg;
-  }
-  return undefined;
-}
-
-type ToastState = { message: string; type: 'success' | 'error' } | null;
-
-interface FieldProps {
-  value: string;
-  onChangeText: (v: string) => void;
-  onBlur: () => void;
-  placeholder: string;
-  error?: string;
-  keyboardType?: 'default' | 'phone-pad' | 'number-pad';
-  autoComplete?: 'name' | 'tel' | 'one-time-code';
-  maxLength?: number;
-  center?: boolean;
-}
-
-function Field({ error, center, ...props }: FieldProps) {
-  const colors = useThemeColors();
-  return (
-    <View className="mb-4">
-      <TextInput
-        {...props}
-        placeholderTextColor={colors.iconMuted}
-        textContentType={
-          props.autoComplete === 'tel'
-            ? 'telephoneNumber'
-            : props.autoComplete === 'one-time-code'
-              ? 'oneTimeCode'
-              : props.autoComplete === 'name'
-                ? 'name'
-                : 'none'
-        }
-        className={`h-12 rounded-xl border bg-background px-4 text-base text-ink ${
-          error ? 'border-danger' : 'border-line'
-        } ${center ? 'text-center tracking-[8px]' : 'text-start'}`}
-      />
-      {error ? <Text className="mt-1 text-start text-sm text-danger">{error}</Text> : null}
-    </View>
-  );
-}
-
-function PrimaryButton({
-  label,
-  onPress,
-  loading,
-  disabled,
-}: {
-  label: string;
-  onPress: () => void;
-  loading?: boolean;
-  disabled?: boolean;
-}) {
-  const off = loading || disabled;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      disabled={off}
-      className={`h-12 flex-row items-center justify-center rounded-xl bg-primary ${off ? 'opacity-60' : ''}`}
-    >
-      {loading ? <View className="me-2"><ActivityIndicator color="#FFFFFF" /></View> : null}
-      <Text className="text-base font-semibold text-white">{label}</Text>
-    </Pressable>
-  );
 }
 
 interface LoginFormProps {
@@ -161,7 +87,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         const res = await verifyOtp({ phone, code: values.code, name }).unwrap();
         const token = res.session?.token;
         if (res.success && token) {
-          await storeToken(token);
+          await storeToken(token, res.session?.expiresAt);
           if (res.session?.customerId) await storeCustomerId(String(res.session.customerId));
           await clearSessionId();
           resetAllApiState(dispatch);
@@ -216,7 +142,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
           <Text className="mb-2 text-start text-2xl font-bold text-ink">{t('loginTitle')}</Text>
           <Text className="mb-6 text-start text-base text-muted">{t('otpDescription')}</Text>
 
-          <Field
+          <AuthField
             value={phoneForm.values.name}
             onChangeText={phoneForm.handleChange('name')}
             onBlur={() => phoneForm.setFieldTouched('name')}
@@ -256,7 +182,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             </Pressable>
           </View>
 
-          <Field
+          <AuthField
             value={otpForm.values.code}
             onChangeText={(v) => otpForm.setFieldValue('code', v.replace(/\D/g, '').slice(0, OTP_LENGTH))}
             onBlur={() => otpForm.setFieldTouched('code')}

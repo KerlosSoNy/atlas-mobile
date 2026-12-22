@@ -3,7 +3,7 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';
-import { Address, CustomerAddressResult, DeliveryZonesResponse } from '../../types';
+import { Address, CustomerAddressResult, DeliveryZonesResponse } from '@/types';
 
 import { TENANT_ID } from '../../config/env';
 

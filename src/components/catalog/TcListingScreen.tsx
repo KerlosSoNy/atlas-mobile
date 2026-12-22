@@ -1,11 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CartButton } from '@/components/cart/CartButton';
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
-import { Ionicons } from '@expo/vector-icons';
-import { type Href, router, useLocalSearchParams } from 'expo-router';
-import { pushOnce } from '@/lib/navigation';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { Lang, TcProduct } from '@/lib/thecoins/types';
 import { COPY_TYPES } from '@/lib/copyType';
@@ -13,7 +10,6 @@ import { FORMAT_ATTRIBUTE, isBook, isTeacher, toBookCard, toStationeryCard } fro
 import {
   type FilterDef,
   type SearchParams,
-  SORT_KEYS,
   formatValues,
   hasFilters,
   listingQuery,
@@ -39,9 +35,11 @@ import { useCatalogIndex } from '@/hooks/useCatalogIndex';
 import { BookCardView } from '@/components/cms/BookRail';
 import { StationeryCardView } from '@/components/cms/StationeryRail';
 import { CmsPageView } from '@/components/cms/CmsPageView';
-import { SearchPanel } from '@/components/search/SearchPanel';
-import { rememberSearch } from '@/lib/recentSearches';
 import { FilterSheet, filterKeys } from './FilterSheet';
+import { ListingSearchBar } from './ListingSearchBar';
+import { ListingToolbar } from './ListingToolbar';
+import { ListingPagination } from './ListingPagination';
+import { ListingEmpty } from './ListingEmpty';
 import { useThemeColors } from '@/lib/theme';
 
 const PAD = 16;
@@ -60,14 +58,7 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
   const isBookShop = rootSlug === BOOK_SHOP;
 
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [sortOpen, setSortOpen] = useState(false);
   const urlQuery = paramOne(params, 'q') ?? '';
-  const [query, setQuery] = useState(urlQuery);
-  const [lastUrlQuery, setLastUrlQuery] = useState(urlQuery);
-  if (urlQuery !== lastUrlQuery) {
-    setLastUrlQuery(urlQuery);
-    setQuery(urlQuery);
-  }
 
   // Any change to the listing (filter, sort, search, page) starts again at the top.
   const listRef = useRef<FlashListRef<TcProduct>>(null);
@@ -78,21 +69,6 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
 
   /** Every change but paging returns to page 1. */
   const update = (changes: Changes) => router.setParams({ page: undefined, ...changes } as never);
-
-  /** A search always shows its results in the Book Shop, which lists the whole store (as on the web). */
-  const [focused, setFocused] = useState(false);
-  const submit = (raw: string) => {
-    const q = raw.trim();
-    setFocused(false);
-    if (!q) {
-      update({ q: undefined });
-      return;
-    }
-    setQuery(q);
-    void rememberSearch(q);
-    if (isBookShop) update({ q });
-    else pushOnce({ pathname: '/shop', params: { q } } as Href);
-  };
 
   const attributes = useGetProductAttributesQuery();
   const vendors = useGetVendorsQuery(undefined, { skip: !isBookShop });
@@ -192,113 +168,29 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
 
   const header = (
     <View className="gap-3 pb-4">
-      <View className="flex-row items-center gap-2">
-      <View className="flex-1 flex-row items-center gap-2 rounded-full border border-line bg-surface px-4">
-        <Ionicons name="search" size={18} color={colors.muted} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          onSubmitEditing={() => submit(query)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          placeholder={t('home.hero.searchPlaceholder')}
-          placeholderTextColor={colors.muted}
-          numberOfLines={1}
-          returnKeyType="search"
-          className="flex-1 py-3 text-sm text-ink"
-        />
-        {query ? (
-          <Pressable onPress={() => { setQuery(''); update({ q: undefined }); }} hitSlop={8} accessibilityRole="button">
-            <Ionicons name="close-circle" size={18} color={colors.muted} />
-          </Pressable>
-        ) : null}
-      </View>
-      <CartButton />
-      </View>
-
-      {focused ? <SearchPanel query={query} onSearch={submit} onNavigate={() => setFocused(false)} /> : null}
-
-      {title ? <Text className="text-2xl font-bold text-ink">{title}</Text> : null}
-
-      <View className="flex-row items-center justify-between">
-        <Text className="flex-1 text-sm text-muted">{total ? t('catalog.showing', { from, to, total }) : ''}</Text>
-        <View className="flex-row gap-2">
-          <Pressable onPress={() => setSortOpen((o) => !o)} accessibilityRole="button" className="flex-row items-center gap-1 rounded-full border border-line bg-surface px-3 py-2">
-            <Ionicons name="swap-vertical" size={16} color={colors.ink} />
-            <Text className="text-sm text-ink">{t(`catalog.sort.${sort}`)}</Text>
-          </Pressable>
-          {filters.length ? (
-            <Pressable onPress={() => setFiltersOpen(true)} accessibilityRole="button" className="flex-row items-center gap-1 rounded-full border border-line bg-surface px-3 py-2">
-              <Ionicons name="options-outline" size={16} color={colors.ink} />
-              <Text className="text-sm text-ink">{t('catalog.filter')}</Text>
-              {filtered ? <View className="h-2 w-2 rounded-full bg-primary" /> : null}
-            </Pressable>
-          ) : null}
-        </View>
-      </View>
-
-      {sortOpen ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
-          {SORT_KEYS.map((k) => (
-            <Pressable
-              key={k}
-              onPress={() => { setSortOpen(false); update({ sort: k === 'new' ? undefined : k }); }}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: k === sort }}
-              className={`rounded-full border px-4 py-2 ${k === sort ? 'border-primary bg-primary' : 'border-line bg-surface'}`}
-            >
-              <Text className={k === sort ? 'font-semibold text-white' : 'text-ink'}>{t(`catalog.sort.${k}`)}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      ) : null}
+      <ListingSearchBar urlQuery={urlQuery} isBookShop={isBookShop} onQuery={(q) => update({ q })} />
+      <ListingToolbar
+        title={title}
+        total={total}
+        from={from}
+        to={to}
+        sort={sort}
+        filtered={filtered}
+        canFilter={filters.length > 0}
+        onOpenFilters={() => setFiltersOpen(true)}
+        onSort={(k) => update({ sort: k === 'new' ? undefined : k })}
+      />
     </View>
   );
 
-  const emptyView = (
-    <View className="items-center gap-3 py-16">
-      <Text className="text-lg font-bold text-ink">{filtered || total ? t('catalog.emptyTitle') : t('catalog.emptyYet')}</Text>
-      {filtered ? (
-        <>
-          <Text className="text-center text-muted">{t('catalog.emptyText')}</Text>
-          <Pressable onPress={clearHref} accessibilityRole="button" className="rounded-full bg-primary px-6 py-3">
-            <Text className="font-semibold text-white">{t('catalog.clear')}</Text>
-          </Pressable>
-        </>
-      ) : null}
-    </View>
-  );
+  const emptyView = <ListingEmpty filtered={filtered} total={total} onClear={clearHref} />;
 
   const loading = !empty && (blocked || products.isLoading);
   const failed = !empty && !loading && (products.isError || listing.isError);
 
   const footer = (
     <View className="gap-8 pt-2">
-      {pg && pg.total_pages > 1 ? (
-        <View className="flex-row items-center justify-center gap-4" accessibilityLabel={t('catalog.pagination')}>
-          <Pressable
-            disabled={page <= 1}
-            onPress={() => update({ page: page - 1 > 1 ? String(page - 1) : undefined })}
-            accessibilityRole="button"
-            accessibilityLabel={t('catalog.previous')}
-            className={`h-10 w-10 items-center justify-center rounded-full border border-line bg-surface ${page <= 1 ? 'opacity-40' : ''}`}
-          >
-            <Ionicons name={lang === 'ar' ? 'chevron-forward' : 'chevron-back'} size={18} color={colors.ink} />
-          </Pressable>
-          <Text className="text-ink">
-            {page} / {pg.total_pages}
-          </Text>
-          <Pressable
-            disabled={page >= pg.total_pages}
-            onPress={() => update({ page: String(page + 1) })}
-            accessibilityRole="button"
-            accessibilityLabel={t('catalog.next')}
-            className={`h-10 w-10 items-center justify-center rounded-full border border-line bg-surface ${page >= pg.total_pages ? 'opacity-40' : ''}`}
-          >
-            <Ionicons name={lang === 'ar' ? 'chevron-back' : 'chevron-forward'} size={18} color={colors.ink} />
-          </Pressable>
-        </View>
-      ) : null}
+      {pg ? <ListingPagination page={page} totalPages={pg.total_pages} rtl={lang === 'ar'} onPage={(p) => update({ page: p })} /> : null}
       {cms.data ? <CmsPageView page={cms.data} index={catalog.index} lang={lang} /> : null}
     </View>
   );

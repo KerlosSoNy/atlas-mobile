@@ -1,5 +1,5 @@
 // Atlas Mobile - Base Query Configuration
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/baseQuery.ts
+// Based on the web's src/redux/baseQuery.ts (../atlas).
 
 import {
   BaseQueryFn,
@@ -7,21 +7,56 @@ import {
   FetchBaseQueryError,
   fetchBaseQuery,
 } from '@reduxjs/toolkit/query/react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as SecureStore from 'expo-secure-store';
 
 import { API_URL as API_BASE, API_KEY, TENANT_ID } from '../config/env';
-import { getOrCreateSessionId } from '../lib/sessionStorage';
+import i18n, { loadSavedLanguage } from '../i18n/i18n';
+import {
+  getAccessToken,
+  getOrCreateSessionId,
+  handleUnauthorized,
+  signOutLocally,
+} from '../lib/sessionStorage';
+
+function urlOf(arg: unknown): string {
+  if (typeof arg === 'string') return arg;
+  return (arg as FetchArgs | undefined)?.url ?? '';
+}
+
+/** Supabase table reads (`/rest/v1/...`) go out without the customer token, as on the web. */
+function isRestUrl(url: string): boolean {
+  return url.split('/').includes('rest');
+}
+
+type FormDataPart = { fieldName: string; string?: string; uri?: string; type?: string; name?: string };
+
+/** A copy of the caller's FormData, so adding session_id never changes it (a retry would add it twice). */
+function copyFormData(source: FormData): FormData {
+  const copy = new FormData();
+  const rnParts = (source as unknown as { getParts?: () => FormDataPart[] }).getParts?.();
+  if (rnParts) {
+    // React Native: a part is a string value, or a file ({ uri, type, name }).
+    for (const part of rnParts) {
+      if (part.string !== undefined) copy.append(part.fieldName, part.string);
+      else copy.append(part.fieldName, { uri: part.uri, type: part.type, name: part.name } as unknown as Blob);
+    }
+    return copy;
+  }
+  source.forEach((value, key) => copy.append(key, value));
+  return copy;
+}
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: API_BASE,
   prepareHeaders: async (headers, { arg }) => {
     try {
-      const token = await SecureStore.getItemAsync('access_token');
-      const language = await AsyncStorage.getItem('app_locale') || 'en';
-      const url = typeof arg === 'string' ? arg : (arg as FetchArgs).url;
+      // The saved language is read once at startup; wait for it so the first
+      // requests do not go out in the device language by mistake.
+      await loadSavedLanguage();
+      const token = await getAccessToken();
+      const language = i18n.language || 'en';
+      const url = urlOf(arg);
 
-      if (token && !url.split('/').includes('rest')) {
+      if (token && !isRestUrl(url)) {
         headers.set('Authorization', `Bearer ${token}`);
       }
 
@@ -53,7 +88,7 @@ const baseQuery: BaseQueryFn<
 > = async (rawArgs, api, extraOptions) => {
   try {
     const args = await rawArgs;
-    const token = await SecureStore.getItemAsync('access_token');
+    const token = await getAccessToken();
     let processedArgs = args;
 
     if (!token && typeof args !== 'string') {
@@ -67,7 +102,7 @@ const baseQuery: BaseQueryFn<
           body:
             args.body instanceof FormData
               ? (() => {
-                  const formData = args.body;
+                  const formData = copyFormData(args.body);
                   formData.append('session_id', sessionId);
                   return formData;
                 })()
@@ -81,7 +116,16 @@ const baseQuery: BaseQueryFn<
       }
     }
 
-    return await rawBaseQuery(processedArgs, api, extraOptions);
+    const result = await rawBaseQuery(processedArgs, api, extraOptions);
+
+    // The server no longer accepts the token (expired or revoked): sign out
+    // locally, then the handler from app/_layout.tsx resets the caches and goes Home.
+    if (result.error?.status === 401 && token && !isRestUrl(urlOf(args))) {
+      await signOutLocally();
+      handleUnauthorized();
+    }
+
+    return result;
   } catch (error) {
     return {
       error: {

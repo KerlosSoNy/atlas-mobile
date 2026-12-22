@@ -14,13 +14,14 @@ See also: [SETUP.md](SETUP.md) · [PROGRESS-UI.md](PROGRESS-UI.md)
 
 | Header / field | Value | Source |
 |---|---|---|
-| `Authorization` | `Bearer <token>` | `expo-secure-store` key `access_token`. Not sent to `/rest/` URLs. |
+| `Authorization` | `Bearer <token>` | `expo-secure-store` key `access_token`, read once and kept in memory. Not sent when the saved expiry (`access_token_expires_at`) has passed. Not sent to `/rest/` URLs. |
 | `apikey` | Public API key | `EXPO_PUBLIC_API_KEY` |
 | `tenant_id` | Store ID | `EXPO_PUBLIC_TENANT_ID` |
-| `Accept-Language` | `en` or `ar` | AsyncStorage key `app_locale` (default `en`) |
-| `session_id` (body) | Guest cart session | AsyncStorage key `session_id`. Added to POST/PUT/DELETE bodies, including FormData, for guests. |
+| `Accept-Language` | `en` or `ar` | `i18n.language`, after the saved `app_locale` has loaded (default `en`) |
+| `session_id` (body) | Guest cart session | AsyncStorage key `session_id`. Added to POST/PUT/DELETE bodies, including FormData, for guests. FormData is copied first, so the caller's object is not changed. |
 
-- **Store:** `src/redux/store.ts` registers the 13 APIs below. Their middlewares are added.
+- **Signed out by the server:** when a signed-in request to `/functions/` gets a 401, or the saved token has expired, `baseQuery` removes the token and `customer_id` (the guest `session_id` stays). The handler in `app/_layout.tsx` then resets every API cache and goes Home, the same as Log out. The web has no such check; this is a mobile addition.
+- **Store:** `src/redux/store.ts` keeps the 13 APIs below in one `apiSlices` list. Reducers (`combineSlices`), middlewares and `resetAllApiState` all come from that list. redux-persist runs with an empty whitelist, so it saves nothing yet.
 - **Session helpers:** `src/lib/sessionStorage.ts` (token, refresh token, session ID, customer ID) and `src/lib/acquisition.ts` (UTM values).
 
 ## Endpoints by slice
@@ -92,7 +93,9 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 - `CartSlice` exports `CartItem` and `CartResponse`. `CartItem` now has optional `price` and `variations` (copy type). These two fields are not yet checked against a real `cart/get` response.
 
 None of these were tested against the live API yet.
+- 2026-12-22: `baseQuery` auth fixes. The token and its expiry are read from SecureStore once and kept in memory. `useIsSignedIn()` uses one shared state for the whole app. A 401 from a function, or an expired token, signs the user out (see "Signed out by the server" above). FormData bodies are copied before `session_id` is added. `Accept-Language` comes from `i18n.language`. Sign-in now saves `session.expiresAt` from `verify-otp`.
 - 2026-12-22: `get-customer` returns `name` and `phone` (not `full_name` / `phone_number`). The `Customer` type, Profile tab, checkout and Account screen now use `name` and `phone`. `update-customer-profile` gets `{ name, email }`, with `email: null` when empty, like the web.
 - 2026-12-22: `ProfileSlice` no longer adds `?tenant_id=` to its URLs (`get-customer`, `update-customer-profile`, `upload-avatar`, `delete-account`), to match the web `ProfileSlice`. `baseQuery` already sends the `tenant_id` header.
+- 2026-12-22: Types cleanup. `src/types/index.ts` keeps only customer, address, loyalty and delivery types. Removed unused types: `Locale`, `Direction`, `CopyType` (it did not match `@/lib/copyType`), `Product`, `CartItem`, `Order`, `Branch`, `Category`, `Banner`, `Subject`, `Book`, `ProductMenuItem`. `ProductsSlice` now returns `TcProduct`. The unused `ProductCard` component, the only user of `Product`, was deleted.
 - 2026-12-22: `app/rewards.tsx` reads `next_tier` from `get-customer-tier` and `gift_card.is_fully_used` from `get-loyalty-transactions`, like the web. Neither field is in `src/types/index.ts` yet; check them against a real response. Points come from `customer.loyalty_points` in `get-customer`.
 - 2026-12-21: the checkout screen uses `get-payment-methods`, `get-delivery-locations`, `get-public-branches`, `customer-addresses`, `calculate-shipping`, `create-order` and `create-payment`. `PaymentSlice.ts` now exports its `PaymentMethod` type (type only, no behaviour change). The `AddressesSlice` and `Address` types were fixed earlier to match the real response.

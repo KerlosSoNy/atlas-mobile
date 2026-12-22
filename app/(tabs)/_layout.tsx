@@ -34,8 +34,8 @@ export default function TabLayout() {
             case 'stationery':
               iconName = 'pencil';
               break;
-            case 'search':
-              iconName = 'search';
+            case 'track':
+              iconName = 'cube';
               break;
             case 'profile':
               iconName = 'person';
@@ -66,8 +66,13 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="search"
+        // Search opens from the icon on Home (the listings have their own search bar).
+        options={{ href: null }}
+      />
+      <Tabs.Screen
+        name="track"
         options={{
-          title: t('search.title'),
+          title: t('orderTracking'),
         }}
       />
       <Tabs.Screen

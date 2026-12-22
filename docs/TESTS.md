@@ -28,6 +28,11 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Resend code is locked for 2 minutes, then sends a new code | | |
 | Token is kept after the app is closed and opened again | | |
 | Log out (Account tab, signed in): no confirmation, goes to Home, tab turns back into "Sign in"; token and `customer_id` are cleared, guest `session_id` is kept | | |
+| Expired or rejected token: when a signed-in call answers 401 (for example, the token was revoked) the app goes to Home signed out, caches are cleared, guest `session_id` is kept; it happens once, not in a loop | | |
+| Sign in, then change the language: the next request sends the new `Accept-Language` | | |
+| Cold start with Arabic and Dark saved: the splash stays until the app is ready, and the first screen is already Arabic (RTL) and dark, with no flash of English or light mode | | |
+| Cold start signed in: the Account tab shows "My account" at once, not "Sign in" first | | |
+| A screen crash shows "Something went wrong" with Retry (in the current language), not a white screen; Retry draws the screen again | | |
 | Signed out: Favourites and My library show the sign-in form under their back header; after sign-in the screen shows its content | | |
 | Favourites list: signed in with saved products shows them as a 2-column grid; tapping a card opens the product; tapping a heart removes the card; with none saved shows the empty text and "Browse books" opens the Book Shop; works in Arabic (RTL) | | |
 | Favourite heart: hidden when signed out. Signed in: shows on book and stationery cards and the product image; tap fills it red, tap again clears it; state stays after reopening the app; hidden again after logout | | |
@@ -39,11 +44,11 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 |---|---|---|
 | Home shows CMS sections from the store, not fixed text | | |
 | Category listing loads and filters work | | |
-| Search tab opens and focuses the search box | | |
+| Search icon on Home opens Search and focuses the search box; back returns to Home | | |
 | Typing shows product suggestions; tapping one opens the product | | |
-| Submitting a search (Search tab, Book Shop, Stationery) opens `/shop?q=` with results | | |
+| Submitting a search (Search screen, Book Shop, Stationery) opens `/shop?q=` with results | | |
 | Recent searches are saved, shown on an empty box, and can be removed | | |
-| Tab bar shows Home, Book Shop, Stationery, Search, Profile | | |
+| Tab bar shows Home, Book Shop, Stationery, Track order, Profile (Search is not a tab) | | |
 | Book Shop shows books only; Stationery tab shows stationery only | | |
 | Stationery listing opens from home and the tab, and filters work | | |
 | Profile menu opens Favourites and My library; back returns (signed in and out) | | |
@@ -79,6 +84,8 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Partial order (cart has hard and soft copies, order one type): after the result screen, the other type is back in the cart | | |
 | Order appears in the list with the right status | | |
 | Order tracking shows the steps | | |
+| Track order tab, guest: typing does not start a lookup; Find shows the order or a not-found error; Close clears the form | | |
+| Track order tab, signed in: shows the order list; signing out switches it to the form | | |
 | Soft copy appears in the Library and opens | | |
 | My library: a paid soft-copy order shows its book with cover, tags, teacher and "Bought {date}"; a cancelled order does not; tapping the cover opens the book; empty account shows "Browse books" | | |
 | Print limit (2 prints) is enforced | | |

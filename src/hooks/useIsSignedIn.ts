@@ -1,41 +1,26 @@
-import { useEffect, useState } from 'react';
-import { usePathname } from 'expo-router';
-import { isAuthenticated } from '@/lib/sessionStorage';
+import { useEffect, useSyncExternalStore } from 'react';
+import { getAuthSnapshot, loadAuthSession, subscribeAuth } from '@/lib/sessionStorage';
 
-const listeners = new Set<() => void>();
-
-/** Tell every `useIsSignedIn` user to read the token again (after sign-in or log-out). */
+/**
+ * Tell every `useIsSignedIn` user to read the auth state again. `storeToken`
+ * and `clearAccessToken` already do this; it stays for older callers.
+ */
 export function notifyAuthChanged(): void {
-  listeners.forEach((listener) => listener());
+  // Reading the token re-checks its expiry, which clears it (and notifies) if it ran out.
+  void loadAuthSession();
 }
 
 /**
- * Whether an access token is stored, like the web's AUTH_COOKIE check.
- * `null` while it is being read. It reads again on every route change and
- * whenever `notifyAuthChanged()` is called.
+ * Whether a valid access token is held, like the web's AUTH_COOKIE check.
+ * `null` until the stored token has been read once at startup. Every screen
+ * shares the same in-memory state, so sign-in, log-out and a 401 update them all.
  */
 export function useIsSignedIn(): boolean | null {
-  const pathname = usePathname();
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
-  const [version, setVersion] = useState(0);
+  const signedIn = useSyncExternalStore(subscribeAuth, getAuthSnapshot, getAuthSnapshot);
 
   useEffect(() => {
-    const listener = () => setVersion((v) => v + 1);
-    listeners.add(listener);
-    return () => {
-      listeners.delete(listener);
-    };
+    void loadAuthSession();
   }, []);
-
-  useEffect(() => {
-    let active = true;
-    isAuthenticated()
-      .then((v) => active && setSignedIn(v))
-      .catch(() => active && setSignedIn(false));
-    return () => {
-      active = false;
-    };
-  }, [pathname, version]);
 
   return signedIn;
 }

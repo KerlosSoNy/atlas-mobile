@@ -1,7 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { TENANT_ID } from '../../config/env';
 import baseQuery from "../baseQuery";
-import { LoyaltyTransaction, CustomerTier, Reward } from "../../types";
+import { LoyaltyTransaction, CustomerTier, Reward } from '@/types';
 
 /**
  * Atlas Mobile - CustomerSlice

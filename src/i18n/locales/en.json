@@ -50,7 +50,9 @@
     "addedToBag": "Added to your bag",
     "favoriteFailed": "Couldn't update your favourites. Please try again.",
     "retry": "Retry",
-    "loadFailed": "Couldn’t load this page."
+    "loadFailed": "Couldn’t load this page.",
+    "crashTitle": "Something went wrong",
+    "crashText": "The app hit a problem. Try again, and if it keeps happening, close and reopen the app."
   },
   "cart": {
     "errors": {

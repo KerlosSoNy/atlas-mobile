@@ -58,8 +58,18 @@ function applyNativeDirection(lng: AppLanguage): void {
   if (I18nManager.isRTL !== rtl) I18nManager.forceRTL(rtl);
 }
 
-/** Loads the saved language (if any) on startup. */
-export async function loadSavedLanguage(): Promise<void> {
+let savedLanguageLoad: Promise<void> | null = null;
+
+/**
+ * Loads the saved language (if any) on startup. It reads storage once; later calls
+ * get the same promise, so baseQuery can await it before the first request.
+ */
+export function loadSavedLanguage(): Promise<void> {
+  savedLanguageLoad ??= readSavedLanguage();
+  return savedLanguageLoad;
+}
+
+async function readSavedLanguage(): Promise<void> {
   try {
     // Remove the old reload marker left by earlier versions.
     AsyncStorage.removeItem(LEGACY_RTL_RELOAD_KEY);

@@ -35,10 +35,11 @@ The full list, with the web page each screen copies and its status, is the scree
 | `/sign-in` | Phone number (any country, picked from a list), then SMS code (built) | Checkout (not wired yet). The Profile tab, Favourites and My library show the same form in place (`SignInGate`) when signed out. |
 | `/category/[slug]` | Category listing with filters | Home, menu |
 | `/shop/[id]` and `/stationery/[id]` | Product details (`ProductDetailScreen`, built) | Listing, home rails |
-| `/search` | Search tab: suggestions while typing, recent searches, category chips. Submit opens `/shop?q=`. | Tab bar. The Book Shop and Stationery search bars show the same suggestions; submitting from Stationery opens `/shop?q=` (store-wide results). |
+| `/search` | Search screen (hidden tab): suggestions while typing, recent searches, category chips. Submit opens `/shop?q=`. | Search icon on Home. The Book Shop and Stationery search bars show the same suggestions; submitting from Stationery opens `/shop?q=` (store-wide results). |
 | `/check-out?type=hard\|soft` | Contact, address, delivery, payment (built, step 1) | Cart |
 | `/payment-result` | Order result after placing an order (cash or online) | Checkout, payment browser |
-| `/orders` and `/orders/[id]` | Order list and tracking | Account |
+| `/orders` and `/orders/[id]` | Order list and tracking | Account, Track order tab (signed in) |
+| `/track` | Track order tab: order list when signed in, order-number form for guests | Tab bar |
 | `/addresses` | Saved addresses: add, edit, delete, set default (label, address, city, building, floor, apartment) | Account, checkout |
 | `/rewards` | Tier, points, rewards | Account |
 | `/reader/[id]` | E-book reader | Library |
@@ -47,7 +48,7 @@ The full list, with the web page each screen copies and its status, is the scree
 | `/subjects` | Subjects | Home, menu |
 | `/teachers` and `/teachers/[id]` | Teacher list and teacher page | Home, menu, product page |
 | `/about` and `/help` | About and help pages | Account, menu |
-| `/track-order` | Track an order without signing in | Menu, account |
+| `/track-order` | Track an order without signing in (same form as the tab guest view) | Payment result "Track my order" |
 | `/account` | Account details, delete account | Account |
 
 ## Main journeys
@@ -77,6 +78,15 @@ The full list, with the web page each screen copies and its status, is the scree
 
 ### Log out
 - Account tab (signed in) → Log out. Same as the web `useLogout()`: no confirmation; the token and `customer_id` are removed, the guest `session_id` stays, every API cache is reset, and the app goes to Home. The tab turns back into "Sign in".
+
+### Signed out by the app
+- When the saved token has expired, or a signed-in call answers 401, the app does the same as Log out: the token and `customer_id` are removed, the guest `session_id` stays, every API cache is reset, and the app goes to Home. No message is shown. The web does not do this yet.
+
+### App start
+- The splash screen stays up until the saved language, theme and sign-in session are loaded, so the first screen shows in the right language, colours and signed-in state with no flash. If loading takes more than 3 seconds, the app opens anyway.
+
+### Error screen
+- If a screen crashes, the app shows "Something went wrong" with a Retry button instead of a white screen. Retry draws the screen again. The web shows its own error page.
 
 ### 4. Language
 - The app starts in the device language (English or Arabic). Arabic turns on right-to-left layout.
