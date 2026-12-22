@@ -3,7 +3,7 @@
 What the mobile app must do. The business rules are the same as the web store's, because both use the same TheCoins store. The web's [FEATURES.md](../../atlas/docs/FEATURES.md) is the source of truth; this page lists them for mobile and adds the mobile-only points.
 See also: [FLOW.md](FLOW.md) · [PROGRESS-UI.md](PROGRESS-UI.md) · [PROGRESS-API.md](PROGRESS-API.md)
 
-**Last checked:** 2026-12-21 (Cairo)
+**Last checked:** 2026-12-22 (Cairo)
 
 **Legend:** ✅ wired and seen working · 🟡 wired, not tested end to end · 🔌 needs the store or TheCoins · 📦 still fixed in the code · ⬜ not started
 
@@ -40,7 +40,7 @@ See also: [FLOW.md](FLOW.md) · [PROGRESS-UI.md](PROGRESS-UI.md) · [PROGRESS-AP
 | Catalog | Category listing with filters (`get-category-products`) | 🟡 shop and stationery listings |
 | Catalog | Product details (`get-menu-items`) | 🟡 basic screen |
 | Catalog | Search, trending, recent searches | 🟡 endpoint only |
-| Catalog | Favourites | 🟡 endpoints only |
+| Catalog | Favourites | ✅ heart button (signed in only) and the `/favorites` list screen |
 | Cart | Add, update, remove, clear, campaigns, shipping | 🟡 cart screen |
 | Cart | Promo codes | ⬜ no endpoint |
 | Checkout | Create order, payment methods, online payment | 🟡 checkout screen |

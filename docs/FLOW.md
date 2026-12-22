@@ -3,7 +3,7 @@
 How the app is organised and how a user moves through it. The web's [FLOW.md](../../atlas/docs/FLOW.md) describes the same journeys for the browser.
 See also: [FEATURES.md](FEATURES.md) · [PROGRESS-UI.md](PROGRESS-UI.md)
 
-**Last checked:** 2026-12-21 (Cairo)
+**Last checked:** 2026-12-22 (Cairo)
 
 ## Navigation today
 
@@ -35,7 +35,7 @@ The full list, with the web page each screen copies and its status, is the scree
 | `/sign-in` | Phone number, then SMS code (built) | Checkout (not wired yet). The Profile tab, Favourites and My library show the same form in place (`SignInGate`) when signed out. |
 | `/category/[slug]` | Category listing with filters | Home, menu |
 | `/shop/[id]` and `/stationery/[id]` | Product details (`ProductDetailScreen`, built) | Listing, home rails |
-| `/search` | Search with trending and recent | Home search bar |
+| `/search` | Search tab: suggestions while typing, recent searches, category chips. Submit opens `/shop?q=`. | Tab bar. The Book Shop and Stationery search bars show the same suggestions; submitting from Stationery opens `/shop?q=` (store-wide results). |
 | `/check-out?type=hard\|soft` | Contact, address, delivery, payment (built, step 1) | Cart |
 | `/payment-result` | Result after online payment (deep link) | Payment browser |
 | `/orders` and `/orders/[id]` | Order list and tracking | Account |
@@ -66,9 +66,13 @@ The full list, with the web page each screen copies and its status, is the scree
 4. Option at any step: send the cart to a parent on WhatsApp.
 
 ### 3. After the order
-- Account → Orders: list, details, status tracking, return or cancel.
+- Account → Order History (`/orders`): status tabs, order cards, View order opens `/orders/[id]` with the progress steps, items and total. Return or cancel is not built yet.
 - Library: soft copies the customer bought, with the reader and up to 2 prints.
-- Account → Rewards: tier and points earned from orders.
+- Account → My Rewards (`/rewards`): available points, progress to the next tier or reward, points activity and coupon codes.
+
+### Favourites
+- Signed in only: a heart shows on book cards, stationery cards and the product image. Tap adds the product to favourites, tap again removes it (`customer-favorites`). Guests see no heart, unlike the web's sign-in popup.
+- Profile menu → Favorites → `/favorites`: the saved products as a 2-column grid. Tap a card to open the product. Tap its heart to remove it; the list refreshes. Empty list: "Browse books" opens the Book Shop (`/shop`). Signed out: the sign-in form in place.
 
 ### Log out
 - Account tab (signed in) → Log out. Same as the web `useLogout()`: no confirmation; the token and `customer_id` are removed, the guest `session_id` stays, every API cache is reset, and the app goes to Home. The tab turns back into "Sign in".

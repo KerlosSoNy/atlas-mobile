@@ -5,10 +5,16 @@ import { useIsSignedIn } from '@/hooks/useIsSignedIn';
 import { LoginForm } from '@/components/auth/LoginForm';
 import { ProfileMenu } from '@/components/ProfileMenu';
 import { LogoutButton } from '@/components/auth/LogoutButton';
+import { useGetProfileQuery } from '@/redux/slices/ProfileSlice';
+
+// Same as the web dashboard `firstName()`: the first word of the full name.
+const firstName = (name?: string | null) => name?.trim().split(/\s+/)[0] ?? '';
 
 export default function ProfileScreen() {
   const { t } = useTranslation('dashboard');
   const signedIn = useIsSignedIn();
+  const { data } = useGetProfileQuery(undefined, { skip: !signedIn });
+  const name = firstName(data?.customer?.full_name);
 
   if (signedIn === null) {
     return (
@@ -33,9 +39,6 @@ export default function ProfileScreen() {
             keyboardShouldPersistTaps="handled"
           >
             <LoginForm />
-            <View className="mt-8">
-              <ProfileMenu />
-            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
@@ -45,13 +48,13 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white">
       <ScrollView className="flex-1">
-        <View className="border-b border-gray-100 p-6">
-          <Text className="text-2xl font-bold text-gray-800">{t('welcome', 'Welcome!')}</Text>
+        <View className="border-b border-line p-6">
+          <Text className="text-2xl font-bold text-ink">
+            {name ? t('welcome', { name }) : t('welcomeGuest')}
+          </Text>
         </View>
         <View className="p-4">
-          <Text className="text-lg font-semibold text-gray-800">
-            {t('overview.title', 'Your learning, at a glance')}
-          </Text>
+          <Text className="text-lg font-semibold text-ink">{t('overview.title')}</Text>
         </View>
         <View className="px-4 pb-6">
           <ProfileMenu />

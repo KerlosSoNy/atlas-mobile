@@ -32,6 +32,9 @@ export default function TabLayout() {
             case 'stationery':
               iconName = 'pencil';
               break;
+            case 'search':
+              iconName = 'search';
+              break;
             case 'profile':
               iconName = 'person';
               break;
@@ -57,6 +60,12 @@ export default function TabLayout() {
         name="stationery"
         options={{
           title: t('links.stationery', 'Stationery'),
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          title: t('search.title'),
         }}
       />
       <Tabs.Screen

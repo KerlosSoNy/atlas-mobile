@@ -833,10 +833,15 @@
       "close": "Close search",
       "recent": "Your Recent Search",
       "featured": "Featured Categories",
-      "suggestions": "Suggestions",
+      "suggestions": "Search results for \"{q}\"",
       "noSuggestions": "No matches for “{q}”. Press Enter to search all books.",
       "removeRecent": "Remove {q} from recent searches",
-      "clear": "Clear search"
+      "clear": "Clear search",
+      "title": "Search",
+      "placeholder": "Search by subject or teacher",
+      "noRecent": "No recent searches",
+      "searchAll": "See all results for “{q}”",
+      "trending": "Trending"
     }
   },
   "catalog": {
@@ -925,7 +930,8 @@
       "max": "Max",
       "apply": "Apply",
       "label": "{min} – {max} EGP"
-    }
+    },
+    "results": "results"
   },
   "product": {
     "tags": {
@@ -1308,9 +1314,20 @@
       "saved": "Your details were saved",
       "saveFailed": "Couldn't save your details",
       "errors": {
+        "loadProfile": "Couldn't load your profile",
         "name": "Enter your name",
         "email": "Enter a valid email address"
-      }
+      },
+      "uploadMessage": "Please install expo-image-picker for avatar upload functionality",
+      "signIn": "Sign In",
+      "deleting": "Deleting..",
+      "deleteAccount": "Delete Account",
+      "deleteAccountTitle": "Delete your account?",
+      "deleteAccountText": "This will permanently delete your account and remove all your data. This action cannot be undone.",
+      "deleteAccountConfirm": "Yes, delete my account",
+      "deleteAccountFailed": "Couldn't delete your account",
+      "deleteAccountDeleted": "Account deleted",
+      "accountDeleted": "Your account has been deleted. Please restart the app."
     },
     "copyright": "©2026 - All Rights Reserved - Atlas BookShop",
     "overview": {
@@ -1516,7 +1533,9 @@
       },
       "added": "Address added",
       "updated": "Address updated",
-      "saveFailed": "Couldn't save the address. Please try again."
+      "saveFailed": "Couldn't save the address. Please try again.",
+      "noZones": "No delivery areas for this city.",
+      "signInText": "Sign in to see and manage your saved addresses."
     },
     "myAccount": "My account"
   },
@@ -1537,7 +1556,8 @@
       "phone": "Enter the mobile number you ordered with",
       "notFound": "We couldn't find an order with that number and mobile. Check both and try again.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "total": "Total"
   },
   "meta": {
     "siteName": "Atlas BookShop",

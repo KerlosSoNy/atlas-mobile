@@ -3,7 +3,7 @@
 The build plan, based on [MIGRATION_PLAN.md](../MIGRATION_PLAN.md), with the status of each step. The web's [PHASES.md](../../atlas/docs/PHASES.md) shows how the same features were built there.
 See also: [SETUP.md](SETUP.md) · [PROGRESS-UI.md](PROGRESS-UI.md) · [PROGRESS-API.md](PROGRESS-API.md)
 
-**Last checked:** 2026-12-21 (Cairo)
+**Last checked:** 2026-12-22 (Cairo)
 
 **Status:** ✅ done · 🟡 started or partly done · ⬜ not started
 
@@ -37,7 +37,7 @@ See also: [SETUP.md](SETUP.md) · [PROGRESS-UI.md](PROGRESS-UI.md) · [PROGRESS-
 | 3.2 | Home from CMS | 🟡 | Home API ✅, design |
 | 3.3 | Catalog: categories, listing, filters, product page | 🟡 | Shop and stationery listings done (`get-category-products`). Basic product page at `shop/[id]` and `stationery/[id]`. |
 | 3.4 | Search | ⬜ | Search API ✅ |
-| 3.5 | Favourites | ⬜ | Placeholder screen only (`/favorites`, from the Profile menu). Sign-in |
+| 3.5 | Favourites | ✅ | Heart button on cards and the product page, signed in only (`FavoriteButton`). The `/favorites` screen lists the saved products (not run on a device). Sign-in |
 | 3.6 | Cart (two carts, copy type, campaigns, promo codes) | 🟡 | `/cart`: two carts, quantity, remove, send to parent. No promo codes or soft-copy upsell yet. |
 | 3.7 | Checkout (hard then soft, delivery, COD, online payment, receipt upload) | 🟡 | `/check-out` built. Guests are not sent to sign-in yet. Step 2 (soft copies) and receipt upload not built. |
 | 3.8 | Orders and tracking | ⬜ | Sign-in |

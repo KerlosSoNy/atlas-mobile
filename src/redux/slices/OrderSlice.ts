@@ -43,6 +43,7 @@ type TrackedOrder = {
   discount: number;
   created_at: string;
   updated_at: string;
+  payment_status?: string;
   delivery_address?: string | null;
   items?: TrackedOrderItem[];
 };

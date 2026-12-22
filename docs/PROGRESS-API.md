@@ -3,7 +3,7 @@
 How the app talks to TheCoins, every endpoint defined in the RTK Query slices, what is missing compared with the web, and known issues. The web's [PROGRESS-API.md](../../atlas/docs/PROGRESS-API.md) and [THECOINS.md](../../atlas/docs/THECOINS.md) describe the same backend in more detail.
 See also: [SETUP.md](SETUP.md) · [PROGRESS-UI.md](PROGRESS-UI.md)
 
-**Last checked:** 2026-12-21 (Cairo). Checked by reading the code. No call was made against the live API from the app.
+**Last checked:** 2026-12-22 (Cairo). Checked by reading the code. No call was made against the live API from the app.
 
 **Legend:** ✅ wired and seen working · 🟡 wired, not tested end to end · 🔌 needs the store or TheCoins · 📦 still fixed in the code · ⬜ not started
 
@@ -37,15 +37,15 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 | Cart | `rest/v1/smart_campaigns` | GET | Campaigns |
 | Cart | `apply-cart-campaigns` | POST | Apply campaigns to the cart |
 | Cart | `calculate-shipping` | POST | Delivery fee |
-| Customer | `customer-favorites` | GET / POST / DELETE | Favourites |
-| Customer | `get-customer-tier` | GET | Loyalty tier |
-| Customer | `get-loyalty-transactions` | GET | Points history |
-| Customer | `rest/v1/rewards` | GET | Rewards |
+| Customer | `customer-favorites` | GET / POST / DELETE | Favourites. Used by `FavoriteButton` and the `/favorites` screen through `src/hooks/useFavorites.ts` (signed in only). The screen turns the ids into cards with the catalog index; no extra endpoint. |
+| Customer | `get-customer-tier` | GET | Loyalty tier. Used by `app/rewards.tsx`. |
+| Customer | `get-loyalty-transactions` | GET | Points history and coupons (`gift_card`). Used by `app/rewards.tsx`. |
+| Customer | `rest/v1/rewards` | GET | Rewards. Used by `app/rewards.tsx` for the next reward when there is no next tier. |
 | Home | `get-cms-pages?slug=` | GET | CMS page sections |
 | Navbar | `get-navigation-menu?location=` | GET | Menus |
 | Navbar | `get-product-attributes` | GET | Product attributes |
-| Order | `get-orders` | GET | Order list with paging and status filter |
-| Order | `get-orders?order_id=` | GET | Track one order |
+| Order | `get-orders` | GET | Order list with paging and status filter. Used by `app/orders/index.tsx`. `app/orders/[id].tsx` reads the order from this cached list first. |
+| Order | `get-orders?order_id=` | GET | Track one order. `app/orders/[id].tsx` falls back to it when the order is not in the cached list. The slice sends GET with a body; check this against the live API. |
 | Order | `create-order` | POST | Place an order |
 | Order | `get-orders` (return/cancel) | POST | Return or cancel. Check: the web uses a different endpoint for this. |
 | Payment | `get-payment-methods` | GET | Payment methods |
@@ -55,7 +55,7 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 | Profile | `update-customer-profile` | POST | Edit profile, remove avatar |
 | Profile | `upload-avatar` | POST (FormData) | Avatar |
 | Profile | `delete-account` | POST | Delete account |
-| Search | `storefront-search` (`action`: `search`, `trending`, `recent`) | POST | Search |
+| Search | `storefront-search` (`action`: `search`, `trending`, `recent`) | POST | Search. `SearchSlice` uses the shared normalizer in `src/lib/searchQuery.ts`. Not used by a screen yet: the search suggestions use `get-category-products?q=&per_page=6`. |
 
 ## Missing compared with the web
 
@@ -91,4 +91,5 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 - `CartSlice` exports `CartItem` and `CartResponse`. `CartItem` now has optional `price` and `variations` (copy type). These two fields are not yet checked against a real `cart/get` response.
 
 None of these were tested against the live API yet.
+- 2026-12-22: `app/rewards.tsx` reads `next_tier` from `get-customer-tier` and `gift_card.is_fully_used` from `get-loyalty-transactions`, like the web. Neither field is in `src/types/index.ts` yet; check them against a real response. Points come from `customer.loyalty_points` in `get-customer`.
 - 2026-12-21: the checkout screen uses `get-payment-methods`, `get-delivery-locations`, `get-public-branches`, `customer-addresses`, `calculate-shipping`, `create-order` and `create-payment`. `PaymentSlice.ts` now exports its `PaymentMethod` type (type only, no behaviour change). The `AddressesSlice` and `Address` types were fixed earlier to match the real response.

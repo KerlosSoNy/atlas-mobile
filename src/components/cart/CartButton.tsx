@@ -1,20 +1,20 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useGetCartQuery } from '@/redux/slices/CartSlice';
 import { bookCount } from '@/lib/cart';
+import { pushOnce } from '@/lib/navigation';
 
 /** Bag icon with the cart count; opens the cart screen. */
 export function CartButton() {
   const { t } = useTranslation('nav');
-  const router = useRouter();
   const { data } = useGetCartQuery();
   const count = data?.items ? bookCount(data.items) : 0;
 
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={t('cart')} onPress={() => router.push('/cart' as Href)} hitSlop={8} className="h-10 w-10 items-center justify-center rounded-full bg-surface">
+    <Pressable accessibilityRole="button" accessibilityLabel={t('cart')} onPress={() => pushOnce('/cart' as Href)} hitSlop={8} className="h-10 w-10 items-center justify-center rounded-full bg-surface">
       <Ionicons name="bag-outline" size={20} color="#101828" />
       {count > 0 ? (
         <View className="absolute -end-1 -top-1 min-w-[18px] items-center rounded-full bg-primary px-1">

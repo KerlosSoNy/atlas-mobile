@@ -3,7 +3,7 @@
 Checks to run on a real iOS device and a real Android device before each release. There are no automated tests yet. The web's [TESTS.md](../../atlas/docs/TESTS.md) lists the same journeys for the browser.
 See also: [FLOW.md](FLOW.md) · [FEATURES.md](FEATURES.md)
 
-**Last checked:** 2026-12-21 (Cairo). No device test has been run yet. Many screens are built now (home, listings, product, cart, checkout, sign-in). The automatic checks (types, lint, expo-doctor, iOS and Android bundle builds) pass; see [SETUP.md](SETUP.md#checks).
+**Last checked:** 2026-12-22 (Cairo). No device test has been run yet. Many screens are built now (home, listings, product, cart, checkout, sign-in). The automatic checks (types, lint, expo-doctor, iOS and Android bundle builds) pass; see [SETUP.md](SETUP.md#checks).
 
 Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 
@@ -27,6 +27,8 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Token is kept after the app is closed and opened again | | |
 | Log out (Account tab, signed in): no confirmation, goes to Home, tab turns back into "Sign in"; token and `customer_id` are cleared, guest `session_id` is kept | | |
 | Signed out: Favourites and My library show the sign-in form under their back header; after sign-in the screen shows its content | | |
+| Favourites list: signed in with saved products shows them as a 2-column grid; tapping a card opens the product; tapping a heart removes the card; with none saved shows the empty text and "Browse books" opens the Book Shop; works in Arabic (RTL) | | |
+| Favourite heart: hidden when signed out. Signed in: shows on book and stationery cards and the product image; tap fills it red, tap again clears it; state stays after reopening the app; hidden again after logout | | |
 | Edit profile and change avatar | | |
 
 ## Shopping
@@ -35,8 +37,11 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 |---|---|---|
 | Home shows CMS sections from the store, not fixed text | | |
 | Category listing loads and filters work | | |
-| Search returns results; trending and recent show | | |
-| Tab bar shows Home, Book Shop, Stationery, Profile | | |
+| Search tab opens and focuses the search box | | |
+| Typing shows product suggestions; tapping one opens the product | | |
+| Submitting a search (Search tab, Book Shop, Stationery) opens `/shop?q=` with results | | |
+| Recent searches are saved, shown on an empty box, and can be removed | | |
+| Tab bar shows Home, Book Shop, Stationery, Search, Profile | | |
 | Book Shop shows books only; Stationery tab shows stationery only | | |
 | Stationery listing opens from home and the tab, and filters work | | |
 | Profile menu opens Favourites and My library; back returns (signed in and out) | | |
@@ -66,5 +71,12 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Order appears in the list with the right status | | |
 | Order tracking shows the steps | | |
 | Soft copy appears in the Library and opens | | |
+| My library: a paid soft-copy order shows its book with cover, tags, teacher and "Bought {date}"; a cancelled order does not; tapping the cover opens the book; empty account shows "Browse books" | | |
 | Print limit (2 prints) is enforced | | |
 | Rewards points update after the order | | |
+| Account menu shows Order History and My Rewards when signed in | | |
+| Order History tabs filter the list and show the right counts | | |
+| View order opens the detail with the right step, items and total | | |
+| Rewards: earned / spent tabs filter points activity | | |
+| Rewards: tapping a coupon code copies it, shows a check and "Code copied" for 2 seconds | | |
+| Opening `/orders` or `/rewards` signed out asks to sign in | | |

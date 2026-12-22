@@ -3,7 +3,7 @@
 How to run the app, the setup problems that were fixed, and the checks that pass now.
 See also: [README](../README.md) · [PROGRESS-API.md](PROGRESS-API.md) · [PHASES.md](PHASES.md)
 
-**Last checked:** 2026-12-21 (Cairo). `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
+**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
 
 ## Run the app
 

@@ -2,7 +2,7 @@
 
 Rules for every AI agent or developer who changes this project. Read this file before you change code, and follow it. If a rule blocks your task, stop and ask the owner. Do not work around the rule.
 
-**Last checked:** 2026-12-21
+**Last checked:** 2026-12-22
 
 ## 1. What this project is
 
@@ -38,7 +38,7 @@ Rules for every AI agent or developer who changes this project. Read this file b
 | react-native-webview | `14.0.1` |
 | @expo/vector-icons | `^15.0.2` |
 | lucide-react-native | `^1.94.0` |
-| expo-* modules | `~58.x`, as `npx expo install` picks them |
+| expo-* modules (including `expo-clipboard ~58.0.4`) | `~58.x`, as `npx expo install` picks them |
 | eslint / eslint-config-expo | `^9.0.0` / `~58.0.4` (flat config) |
 
 `package.json` is the source of truth. If this table and `package.json` disagree, trust `package.json` and fix this table.

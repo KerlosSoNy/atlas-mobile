@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
+import { pushOnce } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 import { bookCount, formatMoney, type CartSplit } from '@/lib/cart';
 import { CartLine } from './CartLine';
@@ -9,7 +10,6 @@ import { CartLine } from './CartLine';
 /** One cart (soft or hard): header, lines, totals and its own checkout (web CartGroup). */
 export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }) {
   const { t } = useTranslation('nav', { keyPrefix: 'cartDrawer' });
-  const router = useRouter();
   const [open, setOpen] = useState(true);
   const typeLabel = t(`typeLabel.${group.type}`);
   const fee = group.deliveryFee === null ? t('atCheckout') : group.deliveryFee === 0 ? t('free') : t('price', { amount: formatMoney(group.deliveryFee) });
@@ -45,7 +45,7 @@ export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }
 
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.push((alone ? '/check-out' : `/check-out?type=${group.type}`) as Href)}
+        onPress={() => pushOnce((alone ? '/check-out' : `/check-out?type=${group.type}`) as Href)}
         className="mt-4 items-center rounded-full bg-ink py-3"
       >
         <Text className="font-semibold text-white">({typeLabel}) {t('checkout', { amount: formatMoney(group.total) })}</Text>

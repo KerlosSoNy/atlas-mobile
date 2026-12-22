@@ -1,19 +1,25 @@
 import { I18nManager, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { type Href, useRouter } from 'expo-router';
+import type { Href } from 'expo-router';
+import { pushOnce } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 
-type Row = { key: 'favourites' | 'library'; icon: keyof typeof Ionicons.glyphMap; href: Href };
+type Row = { key: string; ns: 'dashboard' | 'nav'; label: string; icon: keyof typeof Ionicons.glyphMap; href: Href };
 
+// Same links as the web DashboardNav (DASHBOARD_LINKS), limited to the screens the app has.
+// Guests track orders from `app/track-order.tsx`, which is not listed here.
 const ROWS: Row[] = [
-  { key: 'favourites', icon: 'heart-outline', href: '/favorites' as Href },
-  { key: 'library', icon: 'book-outline', href: '/library' as Href },
+  { key: 'account', ns: 'dashboard', label: 'nav.account', icon: 'person-outline', href: '/account' as Href },
+  { key: 'library', ns: 'dashboard', label: 'nav.library', icon: 'book-outline', href: '/library' as Href },
+  { key: 'favorites', ns: 'dashboard', label: 'nav.favorites', icon: 'heart-outline', href: '/favorites' as Href },
+  { key: 'orders', ns: 'dashboard', label: 'nav.orders', icon: 'receipt-outline', href: '/orders' as Href },
+  { key: 'rewards', ns: 'dashboard', label: 'nav.rewards', icon: 'gift-outline', href: '/rewards' as Href },
+  { key: 'addresses', ns: 'dashboard', label: 'nav.addresses', icon: 'location-outline', href: '/addresses' as Href },
 ];
 
-/** Profile menu: Favourites and My library (they were tabs before). */
+/** Signed-in profile menu: account, library, favourites, orders, rewards and addresses. */
 export function ProfileMenu() {
-  const { t } = useTranslation('nav');
-  const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <View className="overflow-hidden rounded-2xl border border-line bg-white">
@@ -21,11 +27,11 @@ export function ProfileMenu() {
         <Pressable
           key={row.key}
           accessibilityRole="button"
-          onPress={() => router.push(row.href)}
+          onPress={() => pushOnce(row.href)}
           className={`flex-row items-center gap-3 px-4 py-4 ${i ? 'border-t border-line' : ''}`}
         >
           <Ionicons name={row.icon} size={22} color="#D7141A" />
-          <Text className="flex-1 text-base font-semibold text-ink">{t(row.key)}</Text>
+          <Text className="flex-1 text-base font-semibold text-ink">{t(row.label, { ns: row.ns })}</Text>
           <Ionicons name={I18nManager.isRTL ? 'chevron-back' : 'chevron-forward'} size={18} color="#747982" />
         </Pressable>
       ))}

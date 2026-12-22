@@ -12,6 +12,7 @@ import { plain } from '@/lib/thecoins/cms';
 import type { Lang } from '@/lib/thecoins/types';
 import { useAddItem } from '@/components/cms/useAddItem';
 import { money } from '@/components/cms/format';
+import { FavoriteButton } from '@/components/FavoriteButton';
 
 /** Product page for /shop/[id] and /stationery/[id], like the web's TcProductPage (basic version). */
 export function ProductDetailScreen({ id }: { id: string }) {
@@ -47,10 +48,17 @@ export function ProductDetailScreen({ id }: { id: string }) {
       ) : (
         <>
           <ScrollView contentContainerClassName="pb-6">
-            <View className="mx-4 aspect-square overflow-hidden rounded-2xl bg-surface">
+            <View className="mx-4 aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-surface p-6">
               {product.image_url ? (
                 <Image source={{ uri: product.image_url }} style={{ width: '100%', height: '100%' }} contentFit="contain" transition={150} />
               ) : null}
+              <FavoriteButton
+                productId={product.id}
+                addLabel={t('product.gallery.addFavourite')}
+                removeLabel={t('product.gallery.removeFavourite')}
+                className="absolute end-4 top-4"
+                size={22}
+              />
             </View>
             <View className="gap-2 px-4 pt-4">
               <Text className="text-xl font-bold text-ink">{localized(product.name, product.translations, lang)}</Text>

@@ -5,16 +5,9 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';
 
 import { TENANT_ID } from '../../config/env';
+import { normalizeSearchQuery } from '@/lib/searchQuery';
 
 export const SEARCH_SUGGESTIONS_LIMIT = 6;
-
-function normalizeSearchQuery(searchTerm: string): string {
-  return searchTerm
-    .toLowerCase()
-    .replace(/[^\w\s]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 export const SearchSlice = createApi({
   reducerPath: 'SearchSlice',

@@ -1,5 +1,6 @@
 import { Linking } from 'react-native';
-import { router, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
+import { pushOnce } from '@/lib/navigation';
 
 /**
  * Opens a CMS link. External links go to the browser; site paths ("/shop?subject=Maths")
@@ -14,5 +15,5 @@ export function openLink(href: string | undefined | null) {
   }
   // Strip the hash: routes have no anchors.
   const path = h.split('#')[0] || '/';
-  router.push((path.startsWith('/') ? path : `/${path}`) as Href);
+  pushOnce((path.startsWith('/') ? path : `/${path}`) as Href);
 }

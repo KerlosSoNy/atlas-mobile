@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CartButton } from '@/components/cart/CartButton';
-import { FlashList } from '@shopify/flash-list';
+import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { type Href, router, useLocalSearchParams } from 'expo-router';
+import { pushOnce } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 import type { Lang, TcProduct } from '@/lib/thecoins/types';
 import { COPY_TYPES } from '@/lib/copyType';
@@ -38,6 +39,8 @@ import { useCatalogIndex } from '@/hooks/useCatalogIndex';
 import { BookCardView } from '@/components/cms/BookRail';
 import { StationeryCardView } from '@/components/cms/StationeryRail';
 import { CmsPageView } from '@/components/cms/CmsPageView';
+import { SearchPanel } from '@/components/search/SearchPanel';
+import { rememberSearch } from '@/lib/recentSearches';
 import { FilterSheet, filterKeys } from './FilterSheet';
 
 const PAD = 16;
@@ -64,8 +67,30 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
     setQuery(urlQuery);
   }
 
+  // Any change to the listing (filter, sort, search, page) starts again at the top.
+  const listRef = useRef<FlashListRef<TcProduct>>(null);
+  const paramsKey = JSON.stringify(params);
+  useEffect(() => {
+    listRef.current?.scrollToOffset({ offset: 0, animated: true });
+  }, [paramsKey]);
+
   /** Every change but paging returns to page 1. */
   const update = (changes: Changes) => router.setParams({ page: undefined, ...changes } as never);
+
+  /** A search always shows its results in the Book Shop, which lists the whole store (as on the web). */
+  const [focused, setFocused] = useState(false);
+  const submit = (raw: string) => {
+    const q = raw.trim();
+    setFocused(false);
+    if (!q) {
+      update({ q: undefined });
+      return;
+    }
+    setQuery(q);
+    void rememberSearch(q);
+    if (isBookShop) update({ q });
+    else pushOnce({ pathname: '/shop', params: { q } } as Href);
+  };
 
   const attributes = useGetProductAttributesQuery();
   const vendors = useGetVendorsQuery(undefined, { skip: !isBookShop });
@@ -171,10 +196,14 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
         <TextInput
           value={query}
           onChangeText={setQuery}
-          onSubmitEditing={() => update({ q: query.trim() || undefined })}
+          onSubmitEditing={() => submit(query)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           placeholder={t('home.hero.searchPlaceholder')}
+          placeholderTextColor="#747982"
+          numberOfLines={1}
           returnKeyType="search"
-          className="flex-1 py-3 text-ink"
+          className="flex-1 py-3 text-sm text-ink"
         />
         {query ? (
           <Pressable onPress={() => { setQuery(''); update({ q: undefined }); }} hitSlop={8} accessibilityRole="button">
@@ -184,6 +213,8 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
       </View>
       <CartButton />
       </View>
+
+      {focused ? <SearchPanel query={query} onSearch={submit} onNavigate={() => setFocused(false)} /> : null}
 
       {title ? <Text className="text-2xl font-bold text-ink">{title}</Text> : null}
 
@@ -273,12 +304,14 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-page">
       <FlashList
+        ref={listRef}
         data={empty || loading || failed ? [] : res?.products ?? []}
         keyExtractor={(p) => p.id}
         numColumns={2}
         renderItem={renderItem}
         contentContainerStyle={{ padding: PAD }}
         ListHeaderComponent={header}
+        keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
           loading ? (
             <View className="items-center py-24">
