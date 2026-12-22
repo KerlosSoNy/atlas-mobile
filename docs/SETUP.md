@@ -41,7 +41,7 @@ If lint shows `import/no-unresolved` errors for packages that are installed, the
 | 8 | No `PersistGate` | `app/_layout.tsx` wraps the app in `<PersistGate>`. |
 | 9 | i18n namespace mismatch | Each top-level key of `en.json` / `ar.json` is registered as a namespace. All keys used by the screens were checked against the files. |
 | 10 | `Localization.locale` removed | Uses `Localization.getLocales()[0].languageCode`. The saved language is loaded at start (`loadSavedLanguage`). |
-| 11 | RTL needs a restart | `setAppLanguage()` saves the language and reloads in development. In release builds it returns `true` when the user must restart the app. The screen must show that message. |
+| 11 | RTL switches at once | The root `DirectionRoot` in `app/_layout.tsx` sets the Yoga `direction` (`rtl` or `ltr`) from the i18n language, so the layout flips at once with no reload, in Expo Go and in release builds. Use `useIsRTL()` (`src/i18n/useIsRTL.ts`) instead of `I18nManager.isRTL`, for example to pick a chevron. `setAppLanguage()` also calls `I18nManager.allowRTL`/`forceRTL`, so native parts (keyboard, system alerts) follow from the next launch. `app.json` sets `["expo-localization", { "supportsRTL": true }]`. The old `rtl_reload` key is only removed at startup. |
 | 12 | Screens used `StyleSheet` | The tab screens and the not-found screen were rewritten with NativeWind `className`. The `[not-found]/` folder became `app/+not-found.tsx`. |
 
 ## Other bugs fixed on the way
@@ -65,7 +65,7 @@ These were not imported anywhere in `app/` or `src/`: `axios`, `@tanstack/react-
 - `tailwind.config.js` uses `darkMode: 'class'`. Colour tokens such as `background`, `page`, `surface`, `ink`, `muted` and `line` read CSS variables from `global.css`: `:root` holds light values and `.dark:root` holds dark values.
 - Use `bg-background` for screen and card backgrounds, not `bg-white`.
 - `src/lib/theme.ts` saves the choice (`app_theme`: `system`, `light` or `dark`) and sets NativeWind `colorScheme`. `app/_layout.tsx` loads it at start.
-- Where a prop needs a raw colour (icons, `ActivityIndicator`, navigation), use `useThemeColors()` from `src/lib/theme.ts`. Many older screens still pass hex values and do not change in dark mode yet.
+- Where a prop needs a raw colour (icons, `ActivityIndicator`, navigation), use `useThemeColors()` from `src/lib/theme.ts`. Status colours (red, green) and white text on primary buttons stay fixed.
 
 ## Still to do
 

@@ -1,9 +1,10 @@
-import { I18nManager, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { Href } from 'expo-router';
 import { pushOnce } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '@/lib/theme';
+import { useIsRTL } from '@/i18n/useIsRTL';
 
 type Row = { key: string; ns: 'dashboard' | 'nav'; label: string; icon: keyof typeof Ionicons.glyphMap; href: Href };
 
@@ -24,6 +25,7 @@ const ROWS: Row[] = [
 export function ProfileMenu() {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const isRTL = useIsRTL();
 
   return (
     <View className="overflow-hidden rounded-2xl border border-line bg-background">
@@ -36,7 +38,7 @@ export function ProfileMenu() {
         >
           <Ionicons name={row.icon} size={22} color={colors.primary} />
           <Text className="flex-1 text-base font-semibold text-ink">{t(row.label, { ns: row.ns })}</Text>
-          <Ionicons name={I18nManager.isRTL ? 'chevron-back' : 'chevron-forward'} size={18} color={colors.muted} />
+          <Ionicons name={isRTL ? 'chevron-back' : 'chevron-forward'} size={18} color={colors.muted} />
         </Pressable>
       ))}
     </View>

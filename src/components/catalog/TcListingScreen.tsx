@@ -42,6 +42,7 @@ import { CmsPageView } from '@/components/cms/CmsPageView';
 import { SearchPanel } from '@/components/search/SearchPanel';
 import { rememberSearch } from '@/lib/recentSearches';
 import { FilterSheet, filterKeys } from './FilterSheet';
+import { useThemeColors } from '@/lib/theme';
 
 const PAD = 16;
 const GAP = 12;
@@ -50,6 +51,7 @@ type Changes = Record<string, string | undefined>;
 
 /** Port of the web TcListing: a category listing driven by the URL params, the store's filters[] and a CMS footer. */
 export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug: string; cmsSlug: string; perPage?: number }) {
+  const colors = useThemeColors();
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const params = useLocalSearchParams() as SearchParams;
@@ -192,7 +194,7 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
     <View className="gap-3 pb-4">
       <View className="flex-row items-center gap-2">
       <View className="flex-1 flex-row items-center gap-2 rounded-full border border-line bg-surface px-4">
-        <Ionicons name="search" size={18} color="#747982" />
+        <Ionicons name="search" size={18} color={colors.muted} />
         <TextInput
           value={query}
           onChangeText={setQuery}
@@ -200,14 +202,14 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder={t('home.hero.searchPlaceholder')}
-          placeholderTextColor="#747982"
+          placeholderTextColor={colors.muted}
           numberOfLines={1}
           returnKeyType="search"
           className="flex-1 py-3 text-sm text-ink"
         />
         {query ? (
           <Pressable onPress={() => { setQuery(''); update({ q: undefined }); }} hitSlop={8} accessibilityRole="button">
-            <Ionicons name="close-circle" size={18} color="#747982" />
+            <Ionicons name="close-circle" size={18} color={colors.muted} />
           </Pressable>
         ) : null}
       </View>
@@ -222,12 +224,12 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
         <Text className="flex-1 text-sm text-muted">{total ? t('catalog.showing', { from, to, total }) : ''}</Text>
         <View className="flex-row gap-2">
           <Pressable onPress={() => setSortOpen((o) => !o)} accessibilityRole="button" className="flex-row items-center gap-1 rounded-full border border-line bg-surface px-3 py-2">
-            <Ionicons name="swap-vertical" size={16} color="#101828" />
+            <Ionicons name="swap-vertical" size={16} color={colors.ink} />
             <Text className="text-sm text-ink">{t(`catalog.sort.${sort}`)}</Text>
           </Pressable>
           {filters.length ? (
             <Pressable onPress={() => setFiltersOpen(true)} accessibilityRole="button" className="flex-row items-center gap-1 rounded-full border border-line bg-surface px-3 py-2">
-              <Ionicons name="options-outline" size={16} color="#101828" />
+              <Ionicons name="options-outline" size={16} color={colors.ink} />
               <Text className="text-sm text-ink">{t('catalog.filter')}</Text>
               {filtered ? <View className="h-2 w-2 rounded-full bg-primary" /> : null}
             </Pressable>
@@ -281,7 +283,7 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
             accessibilityLabel={t('catalog.previous')}
             className={`h-10 w-10 items-center justify-center rounded-full border border-line bg-surface ${page <= 1 ? 'opacity-40' : ''}`}
           >
-            <Ionicons name={lang === 'ar' ? 'chevron-forward' : 'chevron-back'} size={18} color="#101828" />
+            <Ionicons name={lang === 'ar' ? 'chevron-forward' : 'chevron-back'} size={18} color={colors.ink} />
           </Pressable>
           <Text className="text-ink">
             {page} / {pg.total_pages}
@@ -293,7 +295,7 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
             accessibilityLabel={t('catalog.next')}
             className={`h-10 w-10 items-center justify-center rounded-full border border-line bg-surface ${page >= pg.total_pages ? 'opacity-40' : ''}`}
           >
-            <Ionicons name={lang === 'ar' ? 'chevron-back' : 'chevron-forward'} size={18} color="#101828" />
+            <Ionicons name={lang === 'ar' ? 'chevron-back' : 'chevron-forward'} size={18} color={colors.ink} />
           </Pressable>
         </View>
       ) : null}
@@ -315,7 +317,7 @@ export function TcListingScreen({ rootSlug, cmsSlug, perPage = 16 }: { rootSlug:
         ListEmptyComponent={
           loading ? (
             <View className="items-center py-24">
-              <ActivityIndicator color="#D7141A" />
+              <ActivityIndicator color={colors.primary} />
             </View>
           ) : failed ? (
             <View className="items-center gap-4 py-16">

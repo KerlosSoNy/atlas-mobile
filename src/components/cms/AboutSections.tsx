@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { CopyType } from '@/lib/copyType';
 import { FaqList, type Faq } from './FaqList';
 import { openLink } from './openLink';
+import { useThemeColors } from '@/lib/theme';
 
 /** Sections of the About, Compare and Print pages. Every string comes from the CMS widget. */
 
@@ -19,12 +20,13 @@ function Title({ text }: { text?: string }) {
 const isUrl = (s: string) => /^https?:\/\//.test(s);
 
 function Icon({ icon }: { icon: string }) {
+  const colors = useThemeColors();
   return (
     <View className="h-10 w-10 items-center justify-center rounded-full bg-red-soft">
       {isUrl(icon) ? (
         <Image source={{ uri: icon }} style={{ width: 22, height: 22 }} contentFit="contain" />
       ) : (
-        <Ionicons name="star-outline" size={20} color="#D7141A" />
+        <Ionicons name="star-outline" size={20} color={colors.primary} />
       )}
     </View>
   );
@@ -83,6 +85,7 @@ export function Values({ eyebrow, title, cards }: { eyebrow?: string; title?: st
 }
 
 export function AppDownload(p: { chip?: string; title: string; text?: string; googlePlayUrl: string; appStoreUrl: string }) {
+  const colors = useThemeColors();
   const stores = [
     { url: p.appStoreUrl, icon: 'logo-apple' as const, label: 'App Store' },
     { url: p.googlePlayUrl, icon: 'logo-google-playstore' as const, label: 'Google Play' },
@@ -95,7 +98,7 @@ export function AppDownload(p: { chip?: string; title: string; text?: string; go
       <View className="flex-row gap-2">
         {stores.map((s) => (
           <Pressable key={s.label} onPress={() => openLink(s.url)} className="flex-row items-center gap-2 rounded-xl bg-background px-3 py-2">
-            <Ionicons name={s.icon} size={18} color="#101828" />
+            <Ionicons name={s.icon} size={18} color={colors.ink} />
             <Text className="text-sm font-semibold text-ink">{s.label}</Text>
           </Pressable>
         ))}

@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFavorites } from '@/hooks/useFavorites';
+import { useThemeColors } from '@/lib/theme';
 
 type Props = {
   productId: string;
@@ -16,6 +17,7 @@ type Props = {
  * still being read) get nothing.
  */
 export function FavoriteButton({ productId, addLabel, removeLabel, className, size = 18 }: Props) {
+  const colors = useThemeColors();
   const { signedIn, isFavorite, toggle, pendingId } = useFavorites();
   if (!signedIn) return null;
 
@@ -37,7 +39,7 @@ export function FavoriteButton({ productId, addLabel, removeLabel, className, si
       className={`items-center justify-center rounded-full bg-background p-2 ${busy ? 'opacity-50' : ''} ${className ?? ''}`}
     >
       {/* Raw hex = the `primary` / `ink` tokens in tailwind.config.js. */}
-      <Ionicons name={active ? 'heart' : 'heart-outline'} size={size} color={active ? '#D7141A' : '#101828'} />
+      <Ionicons name={active ? 'heart' : 'heart-outline'} size={size} color={active ? colors.primary : colors.ink} />
     </Pressable>
   );
 }

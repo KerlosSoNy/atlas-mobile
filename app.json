@@ -51,7 +51,7 @@
         }
       ],
       "expo-secure-store",
-      "expo-localization",
+      ["expo-localization", { "supportsRTL": true }],
       "expo-tracking-transparency",
       "expo-font"
     ],

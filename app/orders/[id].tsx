@@ -9,6 +9,7 @@ import { OrderStatusBadge } from '@/components/dashboard/OrderStatusBadge';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
 import { useGetOrdersQuery, useTrackOrderQuery } from '@/redux/slices/OrderSlice';
 import { ORDER_STEPS, formatMoney, orderStep, useFormatDate, type OrderItemView, type OrderView } from '@/lib/orders';
+import { useThemeColors } from '@/lib/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 const STEP_ICONS: Record<(typeof ORDER_STEPS)[number], IconName> = {
@@ -20,6 +21,7 @@ const STEP_ICONS: Record<(typeof ORDER_STEPS)[number], IconName> = {
 
 /** Order details (web order dialog in `dashboard/orders.tsx`). */
 export default function OrderDetailScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const { id } = useLocalSearchParams<{ id: string }>();
   const signedIn = useIsSignedIn();
@@ -42,11 +44,11 @@ export default function OrderDetailScreen() {
         <OrderDetail order={order} />
       ) : loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color="#D7141A" />
+          <ActivityIndicator color={colors.primary} />
         </View>
       ) : (
         <View className="flex-1 items-center justify-center px-8">
-          <Ionicons name="receipt-outline" size={40} color="#747982" />
+          <Ionicons name="receipt-outline" size={40} color={colors.muted} />
           <Text className="mt-3 text-center text-base font-bold text-ink">{t('orders.errorTitle')}</Text>
           <Text className="mt-1 text-center text-sm text-muted">{t('orders.errorText')}</Text>
         </View>
@@ -56,6 +58,7 @@ export default function OrderDetailScreen() {
 }
 
 function OrderDetail({ order }: { order: OrderView }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const formatDate = useFormatDate();
   const step = orderStep(order.status);
@@ -105,7 +108,7 @@ function OrderDetail({ order }: { order: OrderView }) {
                   <Ionicons
                     name={STEP_ICONS[key]}
                     size={18}
-                    color={first && reached ? '#FFFFFF' : reached ? '#D7141A' : '#747982'}
+                    color={first && reached ? '#FFFFFF' : reached ? colors.primary : colors.muted}
                   />
                 </View>
                 <Text
@@ -124,7 +127,7 @@ function OrderDetail({ order }: { order: OrderView }) {
       {/* Items */}
       <View className="mt-6 flex-row items-center justify-between">
         <View className="flex-row items-center gap-2">
-          <Ionicons name="bus-outline" size={18} color="#101828" />
+          <Ionicons name="bus-outline" size={18} color={colors.ink} />
           <Text className="text-base font-bold text-ink">{t('orders.itemsTitle')}</Text>
         </View>
         <Text className="text-sm text-muted">{t('orders.itemsCount', { count: items.length })}</Text>
@@ -139,7 +142,7 @@ function OrderDetail({ order }: { order: OrderView }) {
       {methodLabel ? (
         <View className="mt-4 flex-row items-center justify-between rounded-2xl bg-page p-4">
           <View className="flex-row items-center gap-2">
-            <Ionicons name="card-outline" size={18} color="#101828" />
+            <Ionicons name="card-outline" size={18} color={colors.ink} />
             <Text className="text-sm text-ink">{t('orders.info.payment')}</Text>
           </View>
           <Text className="text-sm font-semibold text-ink">{methodLabel}</Text>
@@ -159,7 +162,7 @@ function OrderDetail({ order }: { order: OrderView }) {
           onPress={() => Linking.openURL(receipt)}
           className="mt-5 h-11 flex-row items-center justify-center gap-2 rounded-xl border border-line bg-background active:opacity-80"
         >
-          <Ionicons name="document-text-outline" size={18} color="#101828" />
+          <Ionicons name="document-text-outline" size={18} color={colors.ink} />
           <Text className="text-sm font-semibold text-ink">{t('orders.invoice')}</Text>
         </Pressable>
       ) : null}
@@ -168,6 +171,7 @@ function OrderDetail({ order }: { order: OrderView }) {
 }
 
 function ItemRow({ item }: { item: OrderItemView }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const price = item.total_price ?? item.unit_price * item.quantity;
   return (
@@ -177,7 +181,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
           <Image source={{ uri: item.image_url }} style={{ width: 57, height: 80 }} contentFit="contain" />
         ) : (
           <View style={{ width: 57, height: 80 }} className="items-center justify-center">
-            <Ionicons name="book-outline" size={22} color="#747982" />
+            <Ionicons name="book-outline" size={22} color={colors.muted} />
           </View>
         )}
       </View>

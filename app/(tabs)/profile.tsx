@@ -14,11 +14,13 @@ import { LoginForm } from '@/components/auth/LoginForm';
 import { ProfileMenu } from '@/components/ProfileMenu';
 import { LogoutButton } from '@/components/auth/LogoutButton';
 import { useGetProfileQuery } from '@/redux/slices/ProfileSlice';
+import { useThemeColors } from '@/lib/theme';
 
 // Same as the web dashboard `firstName()`: the first word of the full name.
 const firstName = (name?: string | null) => name?.trim().split(/\s+/)[0] ?? '';
 
 export default function ProfileScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const signedIn = useIsSignedIn();
   const { data, isLoading, isError, refetch } = useGetProfileQuery(undefined, {
@@ -61,7 +63,7 @@ export default function ProfileScreen() {
       <ScrollView className="flex-1">
         <View className="border-b border-line p-6">
           {isLoading ? (
-            <ActivityIndicator color="#D7141A" className="self-start" />
+            <ActivityIndicator color={colors.primary} className="self-start" />
           ) : (
             <Text className="text-2xl font-bold text-ink">
               {name ? t('welcome', { name }) : t('welcomeGuest')}

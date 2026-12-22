@@ -6,9 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { useRemoveItemMutation, useUpdateCartMutation, type CartItem } from '@/redux/slices/CartSlice';
 import { displayName, type CopyType } from '@/lib/copyType';
 import { cartLineTotal, formatMoney } from '@/lib/cart';
+import { useThemeColors } from '@/lib/theme';
 
 /** One cart line: cover, title, copy type, quantity stepper and price (web CartLine). */
 export function CartLine({ line, type }: { line: CartItem; type: CopyType }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('nav', { keyPrefix: 'cartDrawer' });
   const [updateCart, { isLoading: updating }] = useUpdateCartMutation();
   const [removeItem, { isLoading: removing }] = useRemoveItemMutation();
@@ -40,7 +42,7 @@ export function CartLine({ line, type }: { line: CartItem; type: CopyType }) {
           <Image source={{ uri: line.image_url }} contentFit="cover" style={{ width: '100%', height: '100%' }} />
         ) : (
           <View className="flex-1 items-center justify-center">
-            <Ionicons name="book-outline" size={28} color="#747982" />
+            <Ionicons name="book-outline" size={28} color={colors.muted} />
           </View>
         )}
       </View>
@@ -49,7 +51,7 @@ export function CartLine({ line, type }: { line: CartItem; type: CopyType }) {
         <View className="flex-row items-start gap-2">
           <Text numberOfLines={2} className="flex-1 text-sm font-semibold text-ink">{name}</Text>
           <Pressable accessibilityRole="button" accessibilityLabel={t('remove', { name })} onPress={remove} disabled={busy} hitSlop={8}>
-            <Ionicons name="trash-outline" size={18} color="#747982" />
+            <Ionicons name="trash-outline" size={18} color={colors.muted} />
           </Pressable>
         </View>
         <Text className="text-xs text-muted">{t(`typeLabel.${type}`)} - {line.quantity}</Text>
@@ -57,13 +59,13 @@ export function CartLine({ line, type }: { line: CartItem; type: CopyType }) {
         <View className="mt-auto flex-row items-center justify-between">
           <View className="flex-row items-center rounded-full border border-line">
             <Pressable accessibilityRole="button" accessibilityLabel={t('decrease')} onPress={() => setQty(line.quantity - 1)} disabled={busy || line.quantity <= 1} className="h-8 w-8 items-center justify-center">
-              <Ionicons name="remove" size={16} color={line.quantity <= 1 ? '#EAECF0' : '#101828'} />
+              <Ionicons name="remove" size={16} color={line.quantity <= 1 ? colors.line : colors.ink} />
             </Pressable>
             <View className="w-8 items-center">
-              {busy ? <ActivityIndicator size="small" color="#D7141A" /> : <Text className="text-sm font-semibold text-ink">{line.quantity}</Text>}
+              {busy ? <ActivityIndicator size="small" color={colors.primary} /> : <Text className="text-sm font-semibold text-ink">{line.quantity}</Text>}
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={t('increase')} onPress={() => setQty(line.quantity + 1)} disabled={busy} className="h-8 w-8 items-center justify-center">
-              <Ionicons name="add" size={16} color="#101828" />
+              <Ionicons name="add" size={16} color={colors.ink} />
             </Pressable>
           </View>
           <Text className="text-sm font-bold text-primary">{t('price', { amount: formatMoney(cartLineTotal(line)) })}</Text>

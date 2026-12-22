@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { type FilterDef, type SearchParams, paramList, paramOne } from '@/lib/thecoins/listing';
+import { useThemeColors } from '@/lib/theme';
 
 /** The keys a filter group writes to the URL. */
 export function filterKeys(def: FilterDef): string[] {
@@ -34,6 +35,7 @@ export function FilterSheet({
   onClose: () => void;
   onApply: (changes: Draft) => void;
 }) {
+  const colors = useThemeColors();
   const { t } = useTranslation();
   const [draft, setDraft] = useState<Draft>({});
   // Reset the draft from the params each time the sheet opens.
@@ -71,7 +73,7 @@ export function FilterSheet({
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-page">
         <View className="flex-row items-center justify-between border-b border-line px-4 py-3">
           <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('catalog.filterDrawer.close')} hitSlop={8}>
-            <Ionicons name="close" size={24} color="#101828" />
+            <Ionicons name="close" size={24} color={colors.ink} />
           </Pressable>
           <Text className="text-lg font-bold text-ink">{t('catalog.filterDrawer.title')}</Text>
           <Pressable onPress={clearAll} accessibilityRole="button" hitSlop={8}>

@@ -6,6 +6,7 @@ import type { Lang } from '@/lib/thecoins/types';
 import { useGetCmsPageQuery } from '@/redux/slices/CatalogSlice';
 import { useCatalogIndex } from '@/hooks/useCatalogIndex';
 import { CmsPageView } from './CmsPageView';
+import { useThemeColors } from '@/lib/theme';
 
 /** Renders a TheCoins CMS page by slug, with loading / error / pull-to-refresh states. */
 export function CmsScreen({
@@ -17,6 +18,7 @@ export function CmsScreen({
   edges?: Edge[];
   header?: React.ReactNode;
 }) {
+  const colors = useThemeColors();
   const { t, i18n } = useTranslation('common');
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const page = useGetCmsPageQuery({ slug, lang });
@@ -31,7 +33,7 @@ export function CmsScreen({
   if (page.isLoading) {
     body = (
       <View className="flex-1 items-center justify-center py-24">
-        <ActivityIndicator color="#D7141A" />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   } else if (page.isError || !page.data) {

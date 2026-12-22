@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, I18nManager, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { CartButton } from '@/components/cart/CartButton';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
@@ -13,9 +13,13 @@ import type { Lang } from '@/lib/thecoins/types';
 import { useAddItem } from '@/components/cms/useAddItem';
 import { money } from '@/components/cms/format';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { useThemeColors } from '@/lib/theme';
+import { useIsRTL } from '@/i18n/useIsRTL';
 
 /** Product page for /shop/[id] and /stationery/[id], like the web's TcProductPage (basic version). */
 export function ProductDetailScreen({ id }: { id: string }) {
+  const colors = useThemeColors();
+  const isRTL = useIsRTL();
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const { data: product, isLoading, isError, refetch } = useGetMenuItemQuery(id, { skip: !id });
@@ -30,14 +34,14 @@ export function ProductDetailScreen({ id }: { id: string }) {
     <SafeAreaView edges={['top']} className="flex-1 bg-page">
       <View className="flex-row items-center px-4 py-2">
         <Pressable accessibilityRole="button" accessibilityLabel={t('nav.back')} onPress={back} hitSlop={8} className="h-10 w-10 items-center justify-center rounded-full bg-surface">
-          <Ionicons name={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} size={22} color="#101828" />
+          <Ionicons name={isRTL ? 'chevron-forward' : 'chevron-back'} size={22} color={colors.ink} />
         </Pressable>
         <View className="flex-1" />
         <CartButton />
       </View>
 
       {isLoading ? (
-        <View className="flex-1 items-center justify-center"><ActivityIndicator color="#D7141A" /></View>
+        <View className="flex-1 items-center justify-center"><ActivityIndicator color={colors.primary} /></View>
       ) : isError || !product ? (
         <View className="flex-1 items-center justify-center gap-3 px-6">
           <Text className="text-center text-base text-muted">{t('common.loadFailed')}</Text>

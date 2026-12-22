@@ -32,6 +32,7 @@ import {
 } from '@/redux/slices/AddressesSlice';
 import { sortedCities, subZonesOf } from '@/lib/delivery';
 import type { Address } from '@/types';
+import { useThemeColors } from '@/lib/theme';
 
 type FormValues = { address: string; city: string; zone: string };
 type PickerKind = 'city' | 'zone' | null;
@@ -39,6 +40,7 @@ type PickerKind = 'city' | 'zone' | null;
 const EMPTY: FormValues = { address: '', city: '', zone: '' };
 
 export default function AddressesScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const { t: tc } = useTranslation('common');
   const insets = useSafeAreaInsets();
@@ -161,13 +163,13 @@ export default function AddressesScreen() {
   );
 
   if (signedIn === null || (signedIn && isLoading)) {
-    return centered(<ActivityIndicator size="large" color="#D7141A" />);
+    return centered(<ActivityIndicator size="large" color={colors.primary} />);
   }
 
   if (!signedIn) {
     return centered(
       <>
-        <Ionicons name="location-outline" size={48} color="#9DA0A7" />
+        <Ionicons name="location-outline" size={48} color={colors.iconMuted} />
         <Text className="mt-4 text-center text-base text-muted">{t('addresses.signInText')}</Text>
         <View className="mt-6 w-full">
           <Button title={t('account.signIn')} onPress={() => pushOnce('/sign-in')} />
@@ -214,7 +216,7 @@ export default function AddressesScreen() {
 
       {addresses.length === 0 ? (
         <View className="flex-1 items-center justify-center px-6">
-          <Ionicons name="location-outline" size={48} color="#9DA0A7" />
+          <Ionicons name="location-outline" size={48} color={colors.iconMuted} />
           <Text className="mt-4 text-lg font-bold text-ink">{t('addresses.emptyTitle')}</Text>
           <Text className="mt-2 text-center text-muted">{t('addresses.emptyText')}</Text>
           <View className="mt-6 w-full">
@@ -240,7 +242,7 @@ export default function AddressesScreen() {
                 </View>
                 <View className="flex-row">
                   <Pressable className="me-2 p-2" onPress={() => openEdit(item)} accessibilityLabel={t('addresses.change')}>
-                    <Ionicons name="create-outline" size={20} color="#101828" />
+                    <Ionicons name="create-outline" size={20} color={colors.ink} />
                   </Pressable>
                   <Pressable className="p-2" onPress={() => confirmDelete(item.id)} accessibilityLabel={t('addresses.delete')}>
                     <Ionicons name="trash-outline" size={20} color="#EF4444" />
@@ -291,7 +293,7 @@ export default function AddressesScreen() {
             <TextInput
               className="rounded-lg border border-line px-3 py-3 text-ink"
               placeholder={t('addresses.fields.addressPlaceholder')}
-              placeholderTextColor="#747982"
+              placeholderTextColor={colors.muted}
               value={formik.values.address}
               onChangeText={formik.handleChange('address')}
               onBlur={formik.handleBlur('address')}
@@ -310,7 +312,7 @@ export default function AddressesScreen() {
               <Text className={formik.values.city ? 'text-ink' : 'text-muted'}>
                 {formik.values.city || (deliveryData ? t('addresses.select') : t('addresses.loading'))}
               </Text>
-              <Ionicons name="chevron-down" size={18} color="#747982" />
+              <Ionicons name="chevron-down" size={18} color={colors.muted} />
             </Pressable>
             {fieldError('city')}
 
@@ -327,7 +329,7 @@ export default function AddressesScreen() {
               <Text className={formik.values.zone ? 'text-ink' : 'text-muted'}>
                 {formik.values.zone || t('addresses.select')}
               </Text>
-              <Ionicons name="chevron-down" size={18} color="#747982" />
+              <Ionicons name="chevron-down" size={18} color={colors.muted} />
             </Pressable>
             {fieldError('zone')}
 

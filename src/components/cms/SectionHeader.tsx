@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { openLink } from './openLink';
+import { useThemeColors } from '@/lib/theme';
 
 export type SectionHeading = {
   eyebrow?: string;
@@ -13,6 +14,7 @@ export type SectionHeading = {
 
 /** A home section's heading: eyebrow, title, subtitle and an optional "View all" link (all from the CMS). */
 export function SectionHeader({ heading, fallbackTitle }: { heading?: SectionHeading; fallbackTitle?: string }) {
+  const colors = useThemeColors();
   const { i18n } = useTranslation();
   const rtl = i18n.language === 'ar';
   const title = heading?.title || fallbackTitle;
@@ -32,7 +34,7 @@ export function SectionHeader({ heading, fallbackTitle }: { heading?: SectionHea
             hitSlop={8}
           >
             <Text className="text-sm font-semibold text-primary">{heading.viewAll.label}</Text>
-            <Ionicons name={rtl ? 'chevron-back' : 'chevron-forward'} size={14} color="#D7141A" />
+            <Ionicons name={rtl ? 'chevron-back' : 'chevron-forward'} size={14} color={colors.primary} />
           </Pressable>
         ) : null}
       </View>

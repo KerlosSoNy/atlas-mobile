@@ -8,8 +8,10 @@ import { useTranslation } from 'react-i18next';
 import { useTrackOrderQuery } from '@/redux/slices/OrderSlice';
 import { formatMoney } from '@/lib/cart';
 import { Button } from '@/components/Button';
+import { useThemeColors } from '@/lib/theme';
 
 export default function PaymentResult() {
+  const colors = useThemeColors();
   const { t } = useTranslation('paymentResult');
   const { t: tConfirmed } = useTranslation('checkout');
 
@@ -54,7 +56,7 @@ export default function PaymentResult() {
     return (
       <SafeAreaView edges={['top']} className="bg-page flex-1">
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#007AFF" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -124,7 +126,7 @@ export default function PaymentResult() {
         </View>
       ) : orderStatus === 'pending' ? (
         <View className="flex-1 items-center justify-center text-center">
-          <ActivityIndicator size="large" color="#007AFF" className="mb-6" />
+          <ActivityIndicator size="large" color={colors.primary} className="mb-6" />
           <Text className="text-ink text-xl font-bold mb-2">{tConfirmed('outcome.checking.title')}</Text>
           <Text className="text-muted text-base mb-8">{tConfirmed('outcome.checking.text')}</Text>
 
@@ -137,7 +139,7 @@ export default function PaymentResult() {
         </View>
       ) : (
         <View className="flex-1 items-center justify-center text-center">
-          <Ionicons name="help-circle" size={64} color="#6B7280" className="mb-6" />
+          <Ionicons name="help-circle" size={64} color={colors.muted} className="mb-6" />
           <Text className="text-ink text-xl font-bold mb-2">{tConfirmed('outcome.missing.title')}</Text>
           <Text className="text-muted text-base mb-8">{tConfirmed('outcome.missing.text')}</Text>
 

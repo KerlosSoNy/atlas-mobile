@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -68,10 +68,7 @@ export default function SettingsScreen() {
 
   const chooseLanguage = async (value: AppLanguage) => {
     if (value === language) return;
-    const needsRestart = await setAppLanguage(value);
-    if (needsRestart) {
-      Alert.alert(t('settings.restartTitle'), t('settings.restartBody'));
-    }
+    await setAppLanguage(value);
   };
 
   const themeOptions: Option<AppTheme>[] = APP_THEMES.map((value) => ({

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { I18nManager, Pressable, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useDispatch } from 'react-redux';
@@ -7,12 +7,16 @@ import { useTranslation } from 'react-i18next';
 import { clearAccessToken, clearCustomerId } from '@/lib/sessionStorage';
 import { resetAllApiState, type AppDispatch } from '@/redux/store';
 import { notifyAuthChanged } from '@/hooks/useIsSignedIn';
+import { useThemeColors } from '@/lib/theme';
+import { useIsRTL } from '@/i18n/useIsRTL';
 
 /**
  * Log out, like the web's `useLogout()`: no confirmation, clear the session,
  * drop every cached API response, then go to Home.
  */
 export function LogoutButton() {
+  const colors = useThemeColors();
+  const isRTL = useIsRTL();
   const { t } = useTranslation('dashboard');
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
@@ -41,8 +45,8 @@ export function LogoutButton() {
       <Ionicons
         name="log-out-outline"
         size={22}
-        color="#D7141A"
-        style={I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : undefined}
+        color={colors.primary}
+        style={isRTL ? { transform: [{ scaleX: -1 }] } : undefined}
       />
       <Text className="flex-1 text-base font-semibold text-primary">{t('logout')}</Text>
     </Pressable>

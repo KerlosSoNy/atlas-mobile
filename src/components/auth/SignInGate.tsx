@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
 import { LoginForm } from './LoginForm';
+import { useThemeColors } from '@/lib/theme';
 
 /**
  * Shows its children only to a signed-in customer. A guest sees the sign-in form in their place;
@@ -9,12 +10,13 @@ import { LoginForm } from './LoginForm';
  * Web: the favourites and library drawers are "Sign-in required".
  */
 export function SignInGate({ children }: { children: ReactNode }) {
+  const colors = useThemeColors();
   const signedIn = useIsSignedIn();
 
   if (signedIn === null) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color="#D7141A" />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   }

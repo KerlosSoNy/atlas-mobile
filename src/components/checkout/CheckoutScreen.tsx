@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -18,6 +18,8 @@ import { displayName, getCartItemCopyType, type CopyType } from '@/lib/copyType'
 import { subZonesOf } from '@/lib/delivery';
 import type { Address, DeliveryCity } from '@/types';
 import { isOnlineMethod, useCheckoutForm, type CheckoutForm } from './useCheckoutForm';
+import { useThemeColors } from '@/lib/theme';
+import { useIsRTL } from '@/i18n/useIsRTL';
 
 type Props = { type?: CopyType; first?: CopyType };
 
@@ -35,6 +37,8 @@ const stripTags = (s: string) => s.replace(/<\/?(link|req)>/g, '');
 
 /** Mobile port of the web AtlasCheckout page (`/check-out`). */
 export function CheckoutScreen({ type, first = 'hard' }: Props) {
+  const colors = useThemeColors();
+  const isRTL = useIsRTL();
   const router = useRouter();
   const { t } = useTranslation('checkout');
   const { t: tCommon } = useTranslation('common');
@@ -76,7 +80,7 @@ export function CheckoutScreen({ type, first = 'hard' }: Props) {
     <SafeAreaView edges={['top']} className="flex-1 bg-page">
       <View className="flex-row items-center gap-3 px-4 py-3">
         <Pressable onPress={back} className="h-10 w-10 items-center justify-center rounded-full bg-surface" accessibilityRole="button" accessibilityLabel={t('back')}>
-          <Ionicons name={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} size={22} color="#101828" />
+          <Ionicons name={isRTL ? 'chevron-forward' : 'chevron-back'} size={22} color={colors.ink} />
         </Pressable>
         <Text className="flex-1 text-lg font-bold text-ink">{t('title')}</Text>
         {items.length ? <Text className="text-sm text-muted">{t('items', { count: items.length })}</Text> : null}
@@ -84,7 +88,7 @@ export function CheckoutScreen({ type, first = 'hard' }: Props) {
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color="#D7141A" />
+          <ActivityIndicator color={colors.primary} />
         </View>
       ) : cartQ.isError || !cartQ.data ? (
         <View className="flex-1 items-center justify-center gap-3 px-6">
@@ -95,7 +99,7 @@ export function CheckoutScreen({ type, first = 'hard' }: Props) {
         </View>
       ) : !items.length ? (
         <View className="flex-1 items-center justify-center gap-3 px-6">
-          <Ionicons name="bag-outline" size={48} color="#747982" />
+          <Ionicons name="bag-outline" size={48} color={colors.muted} />
           <Text className="text-lg font-bold text-ink">{t('emptyTitle')}</Text>
           <Text className="text-center text-muted">{t('emptyText')}</Text>
           <Pressable onPress={() => router.replace('/')} className="rounded-full bg-primary px-6 py-2">
@@ -202,6 +206,7 @@ function Section({ title, text, children }: { title: string; text?: string; chil
 }
 
 function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: CopyType) => void }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('checkout', { keyPrefix: 'steps' });
   const soft = first === 'soft';
   return (
@@ -222,7 +227,7 @@ function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: CopyTyp
               accessibilityRole="button"
               accessibilityState={{ selected }}
             >
-              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? '#FFFFFF' : '#747982'} />
+              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? '#FFFFFF' : colors.muted} />
               <Text className={`text-sm font-semibold ${selected ? 'text-white' : 'text-muted'}`}>{t(option === 'soft' ? 'softOption' : 'hardOption')}</Text>
             </Pressable>
           );
@@ -270,6 +275,7 @@ function ContactSection({ form }: { form: CheckoutForm }) {
 }
 
 function RadioCard({ checked, onPress, title, text }: { checked: boolean; onPress: () => void; title: string; text?: string }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       onPress={onPress}
@@ -277,7 +283,7 @@ function RadioCard({ checked, onPress, title, text }: { checked: boolean; onPres
       accessibilityRole="radio"
       accessibilityState={{ checked }}
     >
-      <Ionicons name={checked ? 'radio-button-on' : 'radio-button-off'} size={20} color={checked ? '#101828' : '#747982'} />
+      <Ionicons name={checked ? 'radio-button-on' : 'radio-button-off'} size={20} color={checked ? colors.ink : colors.muted} />
       <View className="flex-1">
         <Text className="font-semibold text-ink">{title}</Text>
         {text ? <Text className="text-xs text-muted">{text}</Text> : null}
@@ -303,6 +309,7 @@ function PickerList<T>({
   onSelect: (o: T) => void;
   error?: string;
 }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('checkout');
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => getKey(o) === value);
@@ -314,7 +321,7 @@ function PickerList<T>({
         className={`h-12 flex-row items-center justify-between rounded-md border bg-background px-3 ${error ? 'border-primary' : 'border-line'}`}
       >
         <Text className={selected ? 'text-ink' : 'text-muted'}>{selected ? getLabel(selected) : t('fields.select')}</Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color="#747982" />
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={colors.muted} />
       </Pressable>
       {open ? (
         <View className="max-h-64 overflow-hidden rounded-md border border-line bg-background">
@@ -416,6 +423,7 @@ function DeliverySection({ form, addresses }: { form: CheckoutForm; addresses: A
 }
 
 function PaymentSection({ form }: { form: CheckoutForm }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('checkout', { keyPrefix: 'payment' });
   const { formik, methods } = form;
   const selected = formik.values.payment_method;
@@ -447,7 +455,7 @@ function PaymentSection({ form }: { form: CheckoutForm }) {
       ) : null}
       {showError(formik, 'payment_method') ? <Text className="text-xs text-primary">{showError(formik, 'payment_method')}</Text> : null}
       <View className="flex-row items-center gap-2">
-        <Ionicons name="lock-closed-outline" size={14} color="#747982" />
+        <Ionicons name="lock-closed-outline" size={14} color={colors.muted} />
         <Text className="text-xs text-muted">{t('secure')}</Text>
       </View>
     </Section>

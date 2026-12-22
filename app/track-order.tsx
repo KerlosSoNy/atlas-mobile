@@ -9,8 +9,10 @@ import { useTrackOrderQuery } from '@/redux/slices/OrderSlice';
 import { BackHeader } from '@/components/BackHeader';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { useThemeColors } from '@/lib/theme';
 
 export default function TrackOrderScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('trackOrder');
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -45,7 +47,7 @@ export default function TrackOrderScreen() {
       <SafeAreaView className="flex-1 bg-page">
         <BackHeader title={t('title')} />
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#007AFF" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );

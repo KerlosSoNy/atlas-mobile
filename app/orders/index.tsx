@@ -13,12 +13,14 @@ import { Button } from '@/components/Button';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
 import { useGetOrdersQuery } from '@/redux/slices/OrderSlice';
 import { formatMoney, orderGroup, orderStep, useFormatDate, type OrderView } from '@/lib/orders';
+import { useThemeColors } from '@/lib/theme';
 
 type Tab = 'all' | 'completed' | 'shipping';
 const TABS: Tab[] = ['all', 'completed', 'shipping'];
 
 /** Order history (web `/profile/orders`, `OrderHistory.tsx`). */
 export default function OrdersScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const signedIn = useIsSignedIn();
   const [tab, setTab] = useState<Tab>('all');
@@ -62,7 +64,7 @@ export default function OrdersScreen() {
 
       {isLoading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#D7141A" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : isError ? (
         <StateMessage icon="alert-circle-outline" title={t('orders.errorTitle')} text={t('orders.errorText')} />
@@ -72,7 +74,7 @@ export default function OrdersScreen() {
           keyExtractor={(o) => o.id}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
           ItemSeparatorComponent={() => <View className="h-3" />}
-          refreshControl={<RefreshControl refreshing={isFetching && !isLoading} onRefresh={() => void refetch()} tintColor="#D7141A" />}
+          refreshControl={<RefreshControl refreshing={isFetching && !isLoading} onRefresh={() => void refetch()} tintColor={colors.primary} />}
           renderItem={({ item }) => <OrderCard order={item} />}
           ListEmptyComponent={<EmptyOrders />}
         />
@@ -153,10 +155,11 @@ function OrderCard({ order }: { order: OrderView }) {
 }
 
 function EmptyOrders() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   return (
     <View className="items-center px-4 py-16">
-      <Ionicons name="receipt-outline" size={56} color="#747982" />
+      <Ionicons name="receipt-outline" size={56} color={colors.muted} />
       <Text className="mt-4 text-lg font-bold text-ink">{t('orders.emptyTitle')}</Text>
       <Text className="mb-6 mt-1 text-center text-sm text-muted">{t('orders.emptyText')}</Text>
       <Button title={t('orders.startShopping')} onPress={() => pushOnce('/shop' as Href)} />
@@ -165,9 +168,10 @@ function EmptyOrders() {
 }
 
 function StateMessage({ icon, title, text }: { icon: keyof typeof Ionicons.glyphMap; title: string; text: string }) {
+  const colors = useThemeColors();
   return (
     <View className="flex-1 items-center justify-center px-4">
-      <Ionicons name={icon} size={56} color="#747982" />
+      <Ionicons name={icon} size={56} color={colors.muted} />
       <Text className="mt-4 text-center text-lg font-bold text-ink">{title}</Text>
       <Text className="mt-1 text-center text-sm text-muted">{text}</Text>
     </View>

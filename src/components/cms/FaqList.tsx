@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SectionHeader } from './SectionHeader';
 import { openLink } from './openLink';
+import { useThemeColors } from '@/lib/theme';
 
 export type Faq = {
   eyebrow?: string;
@@ -13,6 +14,7 @@ export type Faq = {
 };
 
 export function FaqList({ faq }: { faq: Faq }) {
+  const colors = useThemeColors();
   const [open, setOpen] = useState<number | null>(0);
   if (!faq.items.length) return null;
   return (
@@ -23,7 +25,7 @@ export function FaqList({ faq }: { faq: Faq }) {
           <View key={i} className="overflow-hidden rounded-xl border border-line bg-surface">
             <Pressable onPress={() => setOpen(open === i ? null : i)} className="flex-row items-center justify-between gap-3 p-4">
               <Text className="flex-1 text-sm font-semibold text-ink">{item.question}</Text>
-              <Ionicons name={open === i ? 'remove' : 'add'} size={18} color="#D7141A" />
+              <Ionicons name={open === i ? 'remove' : 'add'} size={18} color={colors.primary} />
             </Pressable>
             {open === i ? <Text className="px-4 pb-4 text-sm leading-5 text-muted">{item.answer}</Text> : null}
           </View>

@@ -117,7 +117,7 @@ docs/                     Project docs (keep them updated, see section 8)
 - Add every new key to **both** `src/i18n/locales/en.json` and `src/i18n/locales/ar.json`, with a real Arabic translation.
 - Each top-level key in the locale files is a namespace, for example `useTranslation('nav')` and then `t('links.home')`. The strings use ICU syntax (`{name}`, plural, select), the same as the web.
 - The locale files come from the web app. Before you add a key, check whether the web already has one for the same text.
-- Change the language only with `setAppLanguage()` from `src/i18n/i18n.ts`, because it also handles RTL. In release builds it can return `true`, and then the screen must tell the user to restart the app.
+- Change the language only with `setAppLanguage()` from `src/i18n/i18n.ts`, because it also handles RTL. The layout flips at once; no restart message is needed. Read the direction with `useIsRTL()` from `src/i18n/useIsRTL.ts`, not `I18nManager.isRTL`.
 
 ### API and data (TheCoins)
 - **Do not hard-code store content.** Products, categories, banners, prices, texts and menus come from the API.
@@ -132,7 +132,7 @@ docs/                     Project docs (keep them updated, see section 8)
 
 ### Storage
 - Keep tokens in `expo-secure-store` (key `access_token`). Use the helpers in `src/lib/sessionStorage.ts`.
-- Keep other local values in AsyncStorage. These keys are in use: `app_locale`, `app_theme`, `session_id`, `customer_id`.
+- Keep other local values in AsyncStorage. These keys are in use: `app_locale`, `app_theme`, `session_id`, `customer_id`. (`rtl_reload` is old and is only removed at startup.)
 - redux-persist does not save API caches. Its whitelist is empty, so add a key there only for real local state.
 
 ### Forms

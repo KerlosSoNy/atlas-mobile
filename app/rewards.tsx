@@ -13,6 +13,7 @@ import {
 } from '@/redux/slices/CustomerSlice';
 import { useGetProfileQuery } from '@/redux/slices/ProfileSlice';
 import type { CustomerTier, LoyaltyTransaction, Reward } from '@/types';
+import { useThemeColors } from '@/lib/theme';
 
 // The web reads `next_tier` and `gift_card.is_fully_used`; the hand-written types do not list them yet.
 type TierWithNext = CustomerTier & { next_tier?: { name: string; min_points: number } | null };
@@ -33,6 +34,7 @@ export default function RewardsScreen() {
 }
 
 function RewardsContent() {
+  const colors = useThemeColors();
   const signedIn = useIsSignedIn();
   const skip = signedIn !== true;
 
@@ -73,7 +75,7 @@ function RewardsContent() {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color="#D7141A" />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   }
@@ -81,7 +83,7 @@ function RewardsContent() {
   return (
     <ScrollView
       contentContainerClassName="gap-4 p-4 pb-10"
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#D7141A" />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.primary} />}
     >
       <PointsCard points={points} />
       <NextRewardProgress points={points} tier={tier.data as TierWithNext | null | undefined} rewards={rewards.data ?? []} />
@@ -214,6 +216,7 @@ function PointsActivity({ transactions }: { transactions: LoyaltyTransaction[] }
 }
 
 function RewardsActivity({ coupons }: { coupons: Coupon[] }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const formatDate = useFormatDate();
   const [tab, setTab] = useState<'all' | 'active' | 'redeemed'>('all');
@@ -239,7 +242,7 @@ function RewardsActivity({ coupons }: { coupons: Coupon[] }) {
         shown.map((c) => (
           <View key={c.id} className={`flex-row items-start gap-3 rounded-xl p-3 ${c.active ? 'bg-red-soft' : 'bg-page'}`}>
             <View className={`h-10 w-10 items-center justify-center rounded-full ${c.active ? 'bg-primary' : 'bg-line'}`}>
-              <Ionicons name="ticket-outline" size={20} color={c.active ? '#FFFFFF' : '#747982'} />
+              <Ionicons name="ticket-outline" size={20} color={c.active ? '#FFFFFF' : colors.muted} />
             </View>
             <View className="flex-1">
               <Text className={`text-sm font-bold ${c.active ? 'text-ink' : 'text-muted'}`} numberOfLines={2}>
@@ -267,6 +270,7 @@ function RewardsActivity({ coupons }: { coupons: Coupon[] }) {
 
 /** Tap to copy a reward code, like the web `CopyCode` button: the icon turns into a check for 2 seconds. */
 function CopyCode({ code }: { code: string }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -297,7 +301,7 @@ function CopyCode({ code }: { code: string }) {
         className="flex-row items-center gap-2"
       >
         <Text className="text-sm font-semibold text-primary">{t('rewards.code', { code })}</Text>
-        <Ionicons name={state === 'copied' ? 'checkmark' : 'copy-outline'} size={18} color="#D7141A" />
+        <Ionicons name={state === 'copied' ? 'checkmark' : 'copy-outline'} size={18} color={colors.primary} />
       </Pressable>
       {state !== 'idle' ? (
         <Text accessibilityLiveRegion="polite" className={`mt-0.5 text-xs ${state === 'copied' ? 'text-muted' : 'text-primary'}`}>

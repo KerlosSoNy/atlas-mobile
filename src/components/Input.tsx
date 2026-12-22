@@ -1,6 +1,7 @@
 import React from 'react';
 import { TextInput, Text, StyleSheet, View, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useThemeColors } from '@/lib/theme';
 
 interface InputProps {
   label?: string;
@@ -39,15 +40,16 @@ export const Input: React.FC<InputProps> = ({
   containerStyle,
   inputStyle,
 }) => {
+  const colors = useThemeColors();
   return (
     <View style={[styles.container, containerStyle]}>
-      {label && <Text style={styles.label}>{label}</Text>}
-      <View style={styles.inputContainer}>
+      {label && <Text style={[styles.label, { color: colors.ink }]}>{label}</Text>}
+      <View style={[styles.inputContainer, { borderColor: colors.line, backgroundColor: colors.background }]}>
         {leftIcon && (
           <Ionicons
             name={leftIcon}
             size={20}
-            color={error ? '#FF3B30' : '#8E8E93'}
+            color={error ? '#FF3B30' : colors.muted}
             style={styles.leftIcon}
           />
         )}
@@ -55,10 +57,12 @@ export const Input: React.FC<InputProps> = ({
           testID={testID}
           style={[
             styles.input,
+            { color: colors.ink },
             leftIcon && styles.inputWithLeftIcon,
             rightIcon && styles.inputWithRightIcon,
             error && styles.inputError,
             disabled && styles.inputDisabled,
+            disabled && { backgroundColor: colors.page },
             inputStyle,
           ]}
           placeholder={placeholder}
@@ -75,7 +79,7 @@ export const Input: React.FC<InputProps> = ({
             <Ionicons
               name={rightIcon}
               size={20}
-              color={error ? '#FF3B30' : '#8E8E93'}
+              color={error ? '#FF3B30' : colors.muted}
             />
           </TouchableOpacity>
         )}
@@ -92,21 +96,17 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#000000',
     marginBottom: 8,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#D1D1D6',
     borderRadius: 8,
-    backgroundColor: '#FFFFFF',
   },
   input: {
     flex: 1,
     fontSize: 16,
-    color: '#000000',
     paddingVertical: 12,
     paddingHorizontal: 16,
   },
@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
     borderColor: '#FF3B30',
   },
   inputDisabled: {
-    backgroundColor: '#F2F2F7',
     opacity: 0.6,
   },
   leftIcon: {

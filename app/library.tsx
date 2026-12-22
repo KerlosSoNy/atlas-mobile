@@ -15,11 +15,13 @@ import { useFormatDate } from '@/lib/orders';
 import { pushOnce } from '@/lib/navigation';
 import { toBookCard, type BookCard } from '@/lib/thecoins/catalog';
 import type { Lang } from '@/lib/thecoins/types';
+import { useThemeColors } from '@/lib/theme';
 
 type Row = { book: BookCard; boughtAt: string };
 
 /** My Library (web `/profile/library`, `LibraryAndFavorites.tsx`): soft copies from owned orders. */
 export default function LibraryScreen() {
+  const colors = useThemeColors();
   const { t, i18n } = useTranslation('dashboard');
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const signedIn = useIsSignedIn();
@@ -45,7 +47,7 @@ export default function LibraryScreen() {
     <SignedInScreen title={t('library.title')}>
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#D7141A" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : failed ? (
         <View className="flex-1 items-center justify-center gap-4 px-6">
@@ -54,7 +56,7 @@ export default function LibraryScreen() {
         </View>
       ) : rows.length === 0 ? (
         <View className="flex-1 items-center justify-center gap-3 px-6">
-          <Ionicons name="library-outline" size={64} color="#747982" />
+          <Ionicons name="library-outline" size={64} color={colors.muted} />
           <Text className="text-center text-lg font-bold text-ink">{t('library.emptyTitle')}</Text>
           <Text className="text-center text-sm text-muted">{t('library.emptyText')}</Text>
           <Button title={t('library.browse')} onPress={() => pushOnce('/shop' as Href)} />
@@ -65,7 +67,7 @@ export default function LibraryScreen() {
           keyExtractor={(row) => row.book.id}
           contentContainerStyle={{ padding: 16 }}
           ItemSeparatorComponent={() => <View className="h-3" />}
-          refreshControl={<RefreshControl refreshing={orders.isFetching && !orders.isLoading} onRefresh={retry} tintColor="#D7141A" />}
+          refreshControl={<RefreshControl refreshing={orders.isFetching && !orders.isLoading} onRefresh={retry} tintColor={colors.primary} />}
           renderItem={({ item }) => <LibraryBook book={item.book} boughtAt={item.boughtAt} />}
         />
       )}

@@ -20,6 +20,7 @@ import {
   useDeleteProfileMutation,
 } from '@/redux/slices/ProfileSlice';
 import type { Customer } from '@/types';
+import { useThemeColors } from '@/lib/theme';
 
 // Same limits as the web AccountDetails: JPG or PNG, up to 5 MB.
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -35,6 +36,7 @@ function errorMessage(err: unknown): string | undefined {
 }
 
 export default function AccountScreen() {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const { t: tc } = useTranslation('common');
   const signedIn = useIsSignedIn();
@@ -49,13 +51,13 @@ export default function AccountScreen() {
   if (signedIn === null || (signedIn && isLoading)) {
     body = (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color="#D7141A" />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   } else if (!signedIn) {
     body = (
       <View className="flex-1 items-center justify-center px-6">
-        <Ionicons name="lock-closed-outline" size={40} color="#9DA0A7" />
+        <Ionicons name="lock-closed-outline" size={40} color={colors.iconMuted} />
         <Text className="mt-3 text-center text-muted">{t('account.private')}</Text>
         <View className="mt-4 w-full">
           <Button title={t('account.signIn')} onPress={() => pushOnce('/sign-in')} />
@@ -90,6 +92,7 @@ export default function AccountScreen() {
 }
 
 function AccountForm({ customer, showToast }: { customer: Customer; showToast: ShowToast }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const router = useRouter();
   const [updateProfile, { isLoading: saving }] = useUpdateProfileMutation();
@@ -168,12 +171,12 @@ function AccountForm({ customer, showToast }: { customer: Customer; showToast: S
 
           <Field label={t('account.email')} error={errors.email}>
             <View className="flex-row items-center rounded-lg border border-line bg-background px-3">
-              <Ionicons name="mail-outline" size={18} color="#9DA0A7" />
+              <Ionicons name="mail-outline" size={18} color={colors.iconMuted} />
               <TextInput
                 value={email}
                 onChangeText={setEmail}
                 placeholder="example@info.com"
-                placeholderTextColor="#9DA0A7"
+                placeholderTextColor={colors.iconMuted}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -202,7 +205,7 @@ function AccountForm({ customer, showToast }: { customer: Customer; showToast: S
       </View>
 
       <Pressable onPress={onDelete} disabled={deleting} className="mt-6 flex-row items-center gap-2 self-start">
-        <Ionicons name="trash-outline" size={18} color="#D7141A" />
+        <Ionicons name="trash-outline" size={18} color={colors.primary} />
         <Text className="font-semibold text-primary">
           {deleting ? t('account.deleting') : t('account.deleteAccount')}
         </Text>
@@ -217,6 +220,7 @@ function AccountForm({ customer, showToast }: { customer: Customer; showToast: S
 }
 
 function AvatarUpload({ avatarUrl, showToast }: { avatarUrl: string | null; showToast: ShowToast }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('dashboard');
   const [upload, { isLoading: uploading }] = useUpdateProfileAvatarMutation();
   const [preview, setPreview] = useState<string | null>(avatarUrl);
@@ -266,7 +270,7 @@ function AvatarUpload({ avatarUrl, showToast }: { avatarUrl: string | null; show
           {preview ? (
             <Image source={{ uri: preview }} style={{ width: 44, height: 44 }} contentFit="cover" />
           ) : (
-            <Ionicons name="person-outline" size={22} color="#9DA0A7" />
+            <Ionicons name="person-outline" size={22} color={colors.iconMuted} />
           )}
         </View>
         <View className="flex-1">

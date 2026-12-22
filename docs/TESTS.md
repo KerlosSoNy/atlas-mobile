@@ -14,7 +14,8 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | App starts with no red screen or warnings about missing env values | | |
 | NativeWind styles apply (`className` changes the look) | | |
 | Tabs open and show the right icons and titles | | |
-| Arabic device language: texts in Arabic, layout right-to-left after restart | | |
+| Arabic device language: texts in Arabic, layout right-to-left at first open |  |  |
+| App Settings → Language → العربية: texts and layout switch to right-to-left at once, with no reload; back chevrons point the right way; switching back to English returns to left-to-right |  |  |
 
 ## Account
 
@@ -80,3 +81,5 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Rewards: earned / spent tabs filter points activity | | |
 | Rewards: tapping a coupon code copies it, shows a check and "Code copied" for 2 seconds | | |
 | Opening `/orders` or `/rewards` signed out asks to sign in | | |
+| Settings → Language → العربية: the app reloads right-to-left (tabs, back arrows, rows mirrored); English switches back to left-to-right | | |
+| Settings → Theme → Dark: icons, spinners and placeholders on every screen are readable (no dark icons on dark background) | | |

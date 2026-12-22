@@ -1548,9 +1548,7 @@
       "light": "Light",
       "dark": "Dark",
       "english": "English",
-      "arabic": "العربية",
-      "restartTitle": "Restart needed",
-      "restartBody": "Close and reopen the app to apply the new language."
+      "arabic": "العربية"
     }
   },
   "trackOrder": {

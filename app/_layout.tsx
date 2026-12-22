@@ -1,5 +1,6 @@
 import '../global.css';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { View } from 'react-native';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -8,7 +9,17 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { persistor, store } from '../src/redux/store';
 import i18n, { loadSavedLanguage } from '../src/i18n/i18n';
+import { useIsRTL } from '../src/i18n/useIsRTL';
 import { loadSavedTheme, useThemeColors } from '../src/lib/theme';
+
+/**
+ * Sets the layout direction from the app language, so Arabic is RTL at once
+ * (no reload, works in Expo Go). Every child inherits it.
+ */
+function DirectionRoot({ children }: { children: ReactNode }) {
+  const isRTL = useIsRTL();
+  return <View style={{ flex: 1, direction: isRTL ? 'rtl' : 'ltr' }}>{children}</View>;
+}
 
 export default function RootLayout() {
   const colors = useThemeColors();
@@ -41,10 +52,12 @@ export default function RootLayout() {
           <SafeAreaProvider>
             <ThemeProvider value={navTheme}>
               <StatusBar style={colors.isDark ? 'light' : 'dark'} />
-              <Stack screenOptions={{ headerShown: false, animation: 'slide_from_bottom', contentStyle: { backgroundColor: colors.background } }}>
-                <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-                <Stack.Screen name="+not-found" options={{ animation: 'fade' }} />
-              </Stack>
+              <DirectionRoot>
+                <Stack screenOptions={{ headerShown: false, animation: 'slide_from_bottom', contentStyle: { backgroundColor: colors.background } }}>
+                  <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+                  <Stack.Screen name="+not-found" options={{ animation: 'fade' }} />
+                </Stack>
+              </DirectionRoot>
             </ThemeProvider>
           </SafeAreaProvider>
         </I18nextProvider>

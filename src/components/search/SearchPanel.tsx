@@ -12,6 +12,7 @@ import { loadRecentSearches, removeRecentSearch } from '@/lib/recentSearches';
 import { BOOK_SHOP, useGetCategoryProductsQuery, useGetListingBaseQuery } from '@/redux/slices/CatalogSlice';
 import { SEARCH_SUGGESTIONS_LIMIT } from '@/redux/slices/SearchSlice';
 import { useCatalogIndex } from '@/hooks/useCatalogIndex';
+import { useThemeColors } from '@/lib/theme';
 
 const DEBOUNCE_MS = 300;
 
@@ -30,6 +31,7 @@ function useDebounced<T>(value: T, ms: number) {
  * book-shop categories while the box is empty.
  */
 export function SearchPanel({ query, onSearch, onNavigate }: { query: string; onSearch: (q: string) => void; onNavigate?: () => void }) {
+  const colors = useThemeColors();
   const { t, i18n } = useTranslation('nav');
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const typed = query.trim();
@@ -67,7 +69,7 @@ export function SearchPanel({ query, onSearch, onNavigate }: { query: string; on
         <Text className="px-4 pb-1 pt-3 text-xs font-semibold uppercase text-muted">{t('search.suggestions', { q: typed })}</Text>
         {loading && !products.length ? (
           <View className="items-center py-6">
-            <ActivityIndicator color="#D7141A" />
+            <ActivityIndicator color={colors.primary} />
           </View>
         ) : !products.length ? (
           <Text className="px-4 py-4 text-sm text-muted">{t('search.noSuggestions')}</Text>
@@ -100,7 +102,7 @@ export function SearchPanel({ query, onSearch, onNavigate }: { query: string; on
           })
         )}
         <Pressable onPress={() => onSearch(typed)} accessibilityRole="button" className="flex-row items-center gap-2 border-t border-line px-4 py-3 active:bg-surface">
-          <Ionicons name="search" size={16} color="#D7141A" />
+          <Ionicons name="search" size={16} color={colors.primary} />
           <Text numberOfLines={1} className="flex-1 text-sm font-semibold text-primary">
             {t('search.searchAll', { q: typed })}
           </Text>
@@ -118,7 +120,7 @@ export function SearchPanel({ query, onSearch, onNavigate }: { query: string; on
           recent.map((q) => (
             <View key={q} className="flex-row items-center gap-3">
               <Pressable onPress={() => onSearch(q)} accessibilityRole="button" className="flex-1 flex-row items-center gap-3 py-2">
-                <Ionicons name="time-outline" size={18} color="#747982" />
+                <Ionicons name="time-outline" size={18} color={colors.muted} />
                 <Text numberOfLines={1} className="flex-1 text-sm text-ink">
                   {q}
                 </Text>
@@ -129,7 +131,7 @@ export function SearchPanel({ query, onSearch, onNavigate }: { query: string; on
                 accessibilityRole="button"
                 accessibilityLabel={t('search.removeRecent', { q })}
               >
-                <Ionicons name="close" size={18} color="#747982" />
+                <Ionicons name="close" size={18} color={colors.muted} />
               </Pressable>
             </View>
           ))

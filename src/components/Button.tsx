@@ -1,6 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useThemeColors } from '@/lib/theme';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -46,6 +47,16 @@ export const Button: React.FC<ButtonProps> = ({
   iconPosition = 'left',
   testID,
 }) => {
+  const colors = useThemeColors();
+  const variantColors = {
+    primary: { backgroundColor: colors.primary },
+    secondary: { backgroundColor: colors.page },
+    outline: { borderColor: colors.primary },
+    ghost: {},
+    danger: {},
+  }[variant];
+  const variantTextColor = variant === 'secondary' ? colors.ink : variant === 'outline' || variant === 'ghost' ? colors.primary : '#FFFFFF';
+
   const handlePress = async () => {
     if (!disabled && !loading) {
       await onPress();
@@ -55,6 +66,7 @@ export const Button: React.FC<ButtonProps> = ({
   const containerStyle = [
     styles.buttonContainer,
     variantStyles[variant].container,
+    variantColors,
     { height: sizeStyles[size].height, paddingHorizontal: sizeStyles[size].paddingHorizontal },
     disabled && styles.disabled,
   ];
@@ -62,6 +74,7 @@ export const Button: React.FC<ButtonProps> = ({
   const textStyle = [
     styles.buttonText,
     variantStyles[variant].text,
+    { color: variantTextColor },
     { fontSize: sizeStyles[size].fontSize },
   ];
 
@@ -76,7 +89,7 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <ActivityIndicator
           size="small"
-          color={variant === 'primary' ? '#FFFFFF' : '#007AFF'}
+          color={variant === 'primary' ? '#FFFFFF' : colors.primary}
         />
       ) : (
         <View style={styles.buttonContent}>
@@ -84,7 +97,7 @@ export const Button: React.FC<ButtonProps> = ({
             <Ionicons
               name={icon}
               size={size === 'lg' ? 20 : size === 'md' ? 18 : 16}
-              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#007AFF'}
+              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : colors.primary}
               style={styles.iconLeft}
             />
           )}
@@ -93,7 +106,7 @@ export const Button: React.FC<ButtonProps> = ({
             <Ionicons
               name={icon}
               size={size === 'lg' ? 20 : size === 'md' ? 18 : 16}
-              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#007AFF'}
+              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : colors.primary}
               style={styles.iconRight}
             />
           )}
@@ -129,35 +142,24 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   // Primary button styles
-  primaryContainer: {
-    backgroundColor: '#007AFF',
-  },
+  primaryContainer: {},
   primaryText: {
     color: '#FFFFFF',
   },
   // Secondary button styles
-  secondaryContainer: {
-    backgroundColor: '#F2F2F7',
-  },
-  secondaryText: {
-    color: '#000000',
-  },
+  secondaryContainer: {},
+  secondaryText: {},
   // Outline button styles
   outlineContainer: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: '#007AFF',
   },
-  outlineText: {
-    color: '#007AFF',
-  },
+  outlineText: {},
   // Ghost button styles
   ghostContainer: {
     backgroundColor: 'transparent',
   },
-  ghostText: {
-    color: '#007AFF',
-  },
+  ghostText: {},
   // Danger button styles
   dangerContainer: {
     backgroundColor: '#FF3B30',

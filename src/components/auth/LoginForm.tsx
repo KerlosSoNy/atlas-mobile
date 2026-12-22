@@ -9,6 +9,7 @@ import { resetAllApiState, type AppDispatch } from '@/redux/store';
 import { clearSessionId, storeCustomerId, storeToken } from '@/lib/sessionStorage';
 import { notifyAuthChanged } from '@/hooks/useIsSignedIn';
 import { Toast } from '@/components/Toast';
+import { useThemeColors } from '@/lib/theme';
 
 const RESEND_SECONDS = 120;
 const OTP_LENGTH = 6;
@@ -53,11 +54,12 @@ interface FieldProps {
 }
 
 function Field({ error, center, ...props }: FieldProps) {
+  const colors = useThemeColors();
   return (
     <View className="mb-4">
       <TextInput
         {...props}
-        placeholderTextColor="#9DA0A7"
+        placeholderTextColor={colors.iconMuted}
         textContentType={
           props.autoComplete === 'tel'
             ? 'telephoneNumber'

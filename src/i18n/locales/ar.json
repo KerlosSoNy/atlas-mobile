@@ -1548,9 +1548,7 @@
       "light": "فاتح",
       "dark": "داكن",
       "english": "English",
-      "arabic": "العربية",
-      "restartTitle": "لازم تعيد تشغيل التطبيق",
-      "restartBody": "اقفل التطبيق وافتحه تاني عشان اللغة الجديدة تتطبق."
+      "arabic": "العربية"
     }
   },
   "trackOrder": {

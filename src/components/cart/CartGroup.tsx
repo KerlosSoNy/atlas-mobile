@@ -6,9 +6,11 @@ import { pushOnce } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 import { bookCount, formatMoney, type CartSplit } from '@/lib/cart';
 import { CartLine } from './CartLine';
+import { useThemeColors } from '@/lib/theme';
 
 /** One cart (soft or hard): header, lines, totals and its own checkout (web CartGroup). */
 export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }) {
+  const colors = useThemeColors();
   const { t } = useTranslation('nav', { keyPrefix: 'cartDrawer' });
   const [open, setOpen] = useState(true);
   const typeLabel = t(`typeLabel.${group.type}`);
@@ -17,10 +19,10 @@ export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }
   return (
     <View className="rounded-2xl border border-line bg-background p-4">
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen((v) => !v)} className="flex-row items-center gap-2">
-        <Ionicons name={group.type === 'soft' ? 'flash-outline' : 'car-outline'} size={20} color="#D7141A" />
+        <Ionicons name={group.type === 'soft' ? 'flash-outline' : 'car-outline'} size={20} color={colors.primary} />
         <Text className="flex-1 text-base font-bold text-ink">{t(`${group.type}.title`)}</Text>
         <Text className="text-sm text-muted">{t('count', { count: bookCount(group.lines) })}</Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color="#747982" />
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={colors.muted} />
       </Pressable>
 
       {open ? (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ViewStyle, TouchableOpacity } from 'react-native';
+import { useThemeColors } from '@/lib/theme';
 
 interface CardProps {
   children: React.ReactNode;
@@ -18,8 +19,10 @@ export const Card: React.FC<CardProps> = ({
   elevated = true,
   padding = 'md',
 }) => {
+  const colors = useThemeColors();
   const containerStyle = [
     styles.card,
+    { backgroundColor: colors.background, borderColor: colors.line },
     elevated && styles.elevated,
     paddingStyles[padding],
     style,
@@ -54,10 +57,8 @@ const paddingStyles = {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E5E9',
   },
   elevated: {
     shadowColor: '#000000',

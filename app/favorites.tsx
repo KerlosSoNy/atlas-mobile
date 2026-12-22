@@ -14,12 +14,14 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { pushOnce } from '@/lib/navigation';
 import { isBook, toBookCard, toStationeryCard } from '@/lib/thecoins/catalog';
 import type { Lang, TcProduct } from '@/lib/thecoins/types';
+import { useThemeColors } from '@/lib/theme';
 
 const PAD = 16;
 const GAP = 12;
 
 /** Port of the web dashboard `Favorites()`: the saved products as a 2-column grid of book and stationery cards. */
 function FavoritesList() {
+  const colors = useThemeColors();
   const { t, i18n } = useTranslation('dashboard');
   const lang: Lang = i18n.language?.startsWith('ar') ? 'ar' : 'en';
   const { width } = useWindowDimensions();
@@ -36,7 +38,7 @@ function FavoritesList() {
   if (favorites.isLoading || (favorites.ids.length > 0 && catalog.isLoading)) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color="#D7141A" />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   }
@@ -55,7 +57,7 @@ function FavoritesList() {
   if (!products.length) {
     return (
       <View className="flex-1 items-center justify-center gap-3 p-6">
-        <Ionicons name="heart-outline" size={40} color="#D7141A" />
+        <Ionicons name="heart-outline" size={40} color={colors.primary} />
         <Text className="text-center text-lg font-bold text-ink">{t('favorites.emptyTitle')}</Text>
         <Text className="text-center text-sm text-muted">{t('favorites.emptyText')}</Text>
         <Pressable onPress={() => pushOnce('/shop' as Href)} accessibilityRole="button" className="mt-2 rounded-full bg-primary px-6 py-3">

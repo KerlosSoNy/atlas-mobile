@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Image as RNImage, ActivityIndicator, StyleSheet, View, ImageSourcePropType, ImageStyle, StyleProp } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useThemeColors } from '@/lib/theme';
 
 interface ImageProps {
   source: ImageSourcePropType;
@@ -17,19 +18,20 @@ export const Image: React.FC<ImageProps> = ({
   testID,
   placeholder,
 }) => {
+  const colors = useThemeColors();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   return (
     <View style={[styles.container, style as StyleProp<any>]}>
       {loading && !error && (
-        <View style={styles.loadingContainer}>
-          {placeholder || <ActivityIndicator size="large" color="#007AFF" />}
+        <View style={[styles.loadingContainer, { backgroundColor: colors.page }]}>
+          {placeholder || <ActivityIndicator size="large" color={colors.primary} />}
         </View>
       )}
       {error && (
-        <View style={styles.errorContainer}>
-          <Ionicons name="image-outline" size={48} color="#8E8E93" />
+        <View style={[styles.errorContainer, { backgroundColor: colors.background }]}>
+          <Ionicons name="image-outline" size={48} color={colors.muted} />
         </View>
       )}
       <RNImage
@@ -70,7 +72,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F2F2F7',
   },
   errorContainer: {
     position: 'absolute',
@@ -80,7 +81,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
   },
 });
 

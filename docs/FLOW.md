@@ -78,4 +78,5 @@ The full list, with the web page each screen copies and its status, is the scree
 - Account tab (signed in) → Log out. Same as the web `useLogout()`: no confirmation; the token and `customer_id` are removed, the guest `session_id` stays, every API cache is reset, and the app goes to Home. The tab turns back into "Sign in".
 
 ### 4. Language
-- The app starts in the device language (English or Arabic). Arabic turns on right-to-left layout, which needs an app restart.
+- The app starts in the device language (English or Arabic). Arabic turns on right-to-left layout.
+- Account → App Settings → Language changes it. The text and the layout direction change at once, with no reload or restart. Native parts such as the keyboard follow the new direction from the next launch.
