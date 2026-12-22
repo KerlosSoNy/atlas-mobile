@@ -1,60 +1,83 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Text, View, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useTrackOrderQuery } from '@/redux/slices/OrderSlice';
 import { formatMoney } from '@/lib/cart';
 import { Button } from '@/components/Button';
 import { useThemeColors } from '@/lib/theme';
+import { usePendingCart } from '@/hooks/usePendingCart';
 
+/** How long the screen keeps re-checking an unpaid online order before saying it's still waiting (same as the web). */
+const CHECK_FOR_MS = 60_000;
+const CHECK_EVERY_MS = 3_000;
+
+const FAILED_PAYMENT = new Set(['failed', 'declined', 'cancelled', 'expired']);
+const CASH_METHODS = new Set(['cod', 'cash']);
+
+type Outcome = 'confirmed' | 'checking' | 'pending' | 'failed' | 'missing';
+
+const isUuid = (v: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+
+const param = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
+
+/** Copy of the web `outcomeOf` in `components/checkout/OrderConfirmed.tsx`. */
+function outcomeOf(
+  order: { payment_status?: string; payment_method?: string } | undefined,
+  lookedUp: boolean,
+  failedHint: boolean,
+  timedOut: boolean,
+): Outcome {
+  const payment = String(order?.payment_status ?? '').toLowerCase();
+  if (payment === 'paid') return 'confirmed';
+  if (FAILED_PAYMENT.has(payment) || failedHint) return 'failed';
+  if (!order) return lookedUp ? 'missing' : 'confirmed';
+  // Cash on delivery: nothing to confirm online, the order is placed.
+  if (CASH_METHODS.has(String(order.payment_method ?? '').toLowerCase())) return 'confirmed';
+  return timedOut ? 'pending' : 'checking';
+}
+
+/**
+ * After placing an order or coming back from a payment provider (web: `/payment-result/success` and `/faild`).
+ * Params: `order_id` (or `merchant_ref_num` / `order_number`), `amount`, and `failed=1` for the failed return.
+ */
 export default function PaymentResult() {
   const colors = useThemeColors();
-  const { t } = useTranslation('paymentResult');
-  const { t: tConfirmed } = useTranslation('checkout');
+  const { t } = useTranslation('checkout');
 
   const params = useLocalSearchParams();
-  const orderId = (params.order_id as string | undefined) ?? '';
+  const orderId = param(params.order_id) || param(params.merchant_ref_num) || param(params.order_number);
+  const amount = param(params.amount);
+  const failedHint = param(params.failed) === '1' || param(params.status) === 'failed';
+  const validId = isUuid(orderId);
 
-  const { data: order, isLoading, error, refetch } = useTrackOrderQuery(
-    orderId,
-    { skip: !orderId }
-  );
+  const [timedOut, setTimedOut] = useState(false);
+  const { data, isLoading, isError } = useTrackOrderQuery(orderId, { skip: !validId });
+  const order = isError ? undefined : data?.orders?.[0];
+  const outcome = outcomeOf(order, validId, failedHint, timedOut);
+  // Second subscription to the same cached query: polls only while the payment is still being checked.
+  useTrackOrderQuery(orderId, {
+    skip: !validId || isLoading || outcome !== 'checking',
+    pollingInterval: CHECK_EVERY_MS,
+  });
+  // Refresh the cart (TheCoins emptied it) and add back the lines left out of a partial order.
+  usePendingCart(orderId, !(validId && isLoading) && (outcome === 'confirmed' || outcome === 'failed'));
 
   useEffect(() => {
-    if (orderId) {
-      void refetch();
-    }
-  }, [orderId, refetch]);
+    const timer = setTimeout(() => setTimedOut(true), CHECK_FOR_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
-  const orderStatus = useMemo(() => {
-    if (!order?.orders?.[0]) return 'missing';
-    const paymentStatus = order.orders[0].payment_status;
-    if (paymentStatus === 'paid') return 'confirmed';
-    if (
-      paymentStatus === 'failed' ||
-      paymentStatus === 'declined' ||
-      paymentStatus === 'cancelled' ||
-      paymentStatus === 'expired'
-    ) {
-      return 'failed';
-    }
-    if (paymentStatus === 'pending') return 'pending';
-    return 'checking';
-  }, [order]);
+  const goHome = () => router.replace('/' as Href);
+  const number = order?.order_number || (validId ? '' : orderId);
+  const total = order?.total ?? (amount ? Number(amount) : undefined);
 
-  const totalAmount = useMemo(() => {
-    if (!order?.orders?.[0]) return 0;
-    return order.orders[0].total ?? order.orders[0].subtotal ?? 0;
-  }, [order]);
-
-  const orderNumber = order?.orders?.[0]?.order_number ?? orderId;
-
-  if (isLoading || !orderId) {
+  if (validId && isLoading) {
     return (
-      <SafeAreaView edges={['top']} className="bg-page flex-1">
+      <SafeAreaView className="bg-page flex-1">
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="large" color={colors.primary} />
         </View>
@@ -62,95 +85,51 @@ export default function PaymentResult() {
     );
   }
 
-  if (error) {
-    return (
-      <SafeAreaView edges={['top']} className="bg-page flex-1 px-4">
-        <View className="flex-1 items-center justify-center px-4">
-          <Ionicons name="alert-circle" size={48} color="#EF4444" className="mb-4" />
-          <Text className="text-ink text-lg font-medium text-center mb-2">{t('errorTitle')}</Text>
-          <Text className="text-muted text-base text-center mb-6">{t('errorMessage')}</Text>
-          <Button
-            title={tConfirmed('tryAgain')}
-            onPress={() => void refetch()}
-          />
-        </View>
-      </SafeAreaView>
+  const icon =
+    outcome === 'confirmed' ? (
+      <Ionicons name="checkmark-circle" size={64} color="#10B981" />
+    ) : outcome === 'failed' ? (
+      <Ionicons name="close-circle" size={64} color="#EF4444" />
+    ) : outcome === 'missing' ? (
+      <Ionicons name="help-circle" size={64} color={colors.muted} />
+    ) : outcome === 'pending' ? (
+      <Ionicons name="time" size={64} color={colors.primary} />
+    ) : (
+      <ActivityIndicator size="large" color={colors.primary} />
     );
-  }
 
   return (
-    <SafeAreaView edges={['top']} className="bg-page flex-1 px-4 pb-6">
-      <View className="flex-row items-center justify-between mb-8">
-        <Text className="text-ink text-xl font-semibold">{t('orderConfirmation.title')}</Text>
-      </View>
+    <SafeAreaView className="bg-page flex-1">
+      <ScrollView contentContainerClassName="flex-grow items-center justify-center px-4 py-8">
+        <View className="mb-6">{icon}</View>
+        <Text className="text-ink mb-2 text-center text-2xl font-bold">{t(`confirmed.outcome.${outcome}.title`)}</Text>
+        <Text className="text-muted mb-6 text-center text-base">{t(`confirmed.outcome.${outcome}.text`)}</Text>
 
-      <View className="mb-6">
-        <Text className="text-muted text-sm mb-1">{tConfirmed('orderNumber')}</Text>
-        <Text className="text-ink text-base font-medium">{orderNumber}</Text>
-      </View>
+        {!!number && (
+          <Text className="text-ink mb-4 text-center text-base font-medium">{t('confirmed.orderId', { number })}</Text>
+        )}
 
-      {orderStatus === 'confirmed' ? (
-        <View className="flex-1 items-center justify-center text-center">
-          <Ionicons name="checkmark-circle" size={64} color="#10B981" className="mb-6" />
-          <Text className="text-ink text-2xl font-bold mb-2">{t('orderConfirmation.title')}</Text>
-          <Text className="text-muted text-base mb-8">{t('orderConfirmation.subtitle')}</Text>
-
-          <View className="w-full px-2 mb-8">
-            <View className="bg-surface border border-line rounded-xl p-4 mb-4">
-              <View className="flex-row justify-between mb-2">
-                <Text className="text-muted text-sm">{t('totalAmount')}</Text>
-                <Text className="text-ink text-lg font-bold">
-                  {formatMoney(totalAmount)} EGP
-                </Text>
-              </View>
-            </View>
-
-            <Button
-              title={t('orderConfirmation.continueShopping')}
-              onPress={() => {}}
-            />
+        {total != null && !Number.isNaN(total) && outcome !== 'missing' && (
+          <View className="border-line bg-surface mb-6 w-full flex-row items-center justify-between rounded-xl border p-4">
+            <Text className="text-muted text-sm">{t('confirmed.grandTotal')}</Text>
+            <Text className="text-ink text-lg font-bold">{formatMoney(total)} EGP</Text>
           </View>
-        </View>
-      ) : orderStatus === 'failed' ? (
-        <View className="flex-1 items-center justify-center text-center">
-          <Ionicons name="alert-circle" size={64} color="#EF4444" className="mb-6" />
-          <Text className="text-ink text-2xl font-bold mb-2">{t('errorTitle')}</Text>
-          <Text className="text-muted text-base mb-8">{t('errorMessage')}</Text>
+        )}
 
-          <View className="w-full px-2 mb-6">
-            <Button
-              title={t('backToHome')}
-              onPress={() => {}}
-            />
-          </View>
+        <View className="w-full gap-3">
+          {outcome === 'failed' && (
+            <Button title={t('confirmed.tryAgain')} onPress={() => router.replace('/cart' as Href)} />
+          )}
+          <Button title={t('confirmed.backHome')} variant={outcome === 'failed' ? 'outline' : 'primary'} onPress={goHome} />
+          <Button
+            title={t('confirmed.trackOrder')}
+            variant="outline"
+            onPress={() =>
+              router.push((number ? `/track-order?order=${encodeURIComponent(number)}` : '/track-order') as Href)
+            }
+          />
         </View>
-      ) : orderStatus === 'pending' ? (
-        <View className="flex-1 items-center justify-center text-center">
-          <ActivityIndicator size="large" color={colors.primary} className="mb-6" />
-          <Text className="text-ink text-xl font-bold mb-2">{tConfirmed('outcome.checking.title')}</Text>
-          <Text className="text-muted text-base mb-8">{tConfirmed('outcome.checking.text')}</Text>
-
-          <View className="w-full px-2 mb-6">
-            <Button
-              title={tConfirmed('tryAgain')}
-              onPress={() => void refetch()}
-            />
-          </View>
-        </View>
-      ) : (
-        <View className="flex-1 items-center justify-center text-center">
-          <Ionicons name="help-circle" size={64} color={colors.muted} className="mb-6" />
-          <Text className="text-ink text-xl font-bold mb-2">{tConfirmed('outcome.missing.title')}</Text>
-          <Text className="text-muted text-base mb-8">{tConfirmed('outcome.missing.text')}</Text>
-
-          <View className="w-full px-2 mb-6">
-            <Button
-              title={t('backToHome')}
-              onPress={() => {}}
-            />
-          </View>
-        </View>
-      )}
+      </ScrollView>
     </SafeAreaView>
   );
 }

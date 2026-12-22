@@ -17,7 +17,7 @@
     "sendOtp": "Sign In",
     "sendingOtp": "Sending code...",
     "phoneRequired": "Mobile number is required",
-    "validPhoneWithCode": "Enter a valid mobile number including the country code (e.g. +20)",
+    "validPhoneWithCode": "Enter a valid mobile number",
     "verificationTitle": "OTP Verification",
     "enterOtpDescription": "Enter the 6-digit OTP sent to your mobile number",
     "email": "email",
@@ -1256,7 +1256,7 @@
       "defaultSubject": "Message from the Atlas website",
       "required": "This field is required",
       "invalidEmail": "Enter a valid email address",
-      "invalidPhone": "Enter a valid Egyptian mobile number",
+      "invalidPhone": "Enter a valid mobile number",
       "sent": "Your email app should open with the message ready. If it doesn't, email us at {email}."
     }
   },
@@ -1664,7 +1664,7 @@
     },
     "errors": {
       "name": "Enter your full name",
-      "phone": "Enter a valid Egyptian mobile number",
+      "phone": "Enter a valid mobile number",
       "payment": "Choose a payment method",
       "address": "Enter your street address",
       "city": "Choose your city",
@@ -1754,5 +1754,11 @@
         "nextCta": "Pay for my printed copies"
       }
     }
+  },
+  "phoneInput": {
+    "selectCountry": "Select country",
+    "searchCountry": "Search country",
+    "noCountries": "No results",
+    "close": "Close"
   }
 }

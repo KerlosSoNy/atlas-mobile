@@ -95,16 +95,17 @@ function RewardsContent() {
 
 function PointsCard({ points }: { points: number }) {
   const { t } = useTranslation('dashboard');
+  const colors = useThemeColors();
   return (
     <View className="rounded-2xl bg-ink p-5">
       <View className="flex-row items-center justify-between">
-        <Text className="text-sm text-white/80">{t('rewards.available')}</Text>
-        <Ionicons name="gift-outline" size={22} color="#FFFFFF" />
+        <Text className="text-sm text-background/80">{t('rewards.available')}</Text>
+        <Ionicons name="gift-outline" size={22} color={colors.background} />
       </View>
-      <Text className="mt-2 text-3xl font-bold text-white">
+      <Text className="mt-2 text-3xl font-bold text-background">
         {fmt(points)} <Text className="text-base font-medium">{t('rewards.pts')}</Text>
       </Text>
-      <Text className="mt-2 text-sm text-white/80">{t('rewards.tagline')}</Text>
+      <Text className="mt-2 text-sm text-background/80">{t('rewards.tagline')}</Text>
     </View>
   );
 }

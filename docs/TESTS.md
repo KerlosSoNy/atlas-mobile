@@ -22,6 +22,7 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Check | iOS | Android |
 |---|---|---|
 | Sign in with a phone number; SMS code arrives; wrong code shows an error | | |
+| Phone fields (sign-in, checkout, track order): the country list opens, search works in English and Arabic, picking a country changes the code, a non-Egyptian number is accepted, a wrong number shows an error | | |
 | Signed out: Account tab is labelled "Sign in" and shows the sign-in form, not the dashboard | | |
 | After the code is accepted, the Account tab turns into the dashboard and is labelled "My account" | | |
 | Resend code is locked for 2 minutes, then sends a new code | | |
@@ -63,12 +64,16 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Checkout: cash on delivery places the order and opens the result | | |
 | Checkout: online payment opens the payment page in the browser | | |
 | Online payment opens and returns to the result screen | | |
+| Result screen (not the 404 page) after pressing pay: cash shows confirmed; a failed payment shows Try again | | |
+| Result screen: Back to home and Track my order buttons work | | |
 | Send to parent opens WhatsApp with the right text | | |
 
 ## After the order
 
 | Check | iOS | Android |
 |---|---|---|
+| After placing an order, the cart badge and cart screen are empty (no paid items left) | | |
+| Partial order (cart has hard and soft copies, order one type): after the result screen, the other type is back in the cart | | |
 | Order appears in the list with the right status | | |
 | Order tracking shows the steps | | |
 | Soft copy appears in the Library and opens | | |

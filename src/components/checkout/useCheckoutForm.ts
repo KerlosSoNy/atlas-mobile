@@ -5,7 +5,8 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useTranslation } from 'react-i18next';
 import type { CartItem, CartResponse } from '@/redux/slices/CartSlice';
-import { useCalculateShippingMutation } from '@/redux/slices/CartSlice';
+import { useDispatch } from 'react-redux';
+import { CartSlice, useCalculateShippingMutation } from '@/redux/slices/CartSlice';
 import { useCreateOrderMutation } from '@/redux/slices/OrderSlice';
 import { useCreatePaymentMutation } from '@/redux/slices/PaymentSlice';
 import type { PaymentMethod } from '@/redux/slices/PaymentSlice';
@@ -13,11 +14,12 @@ import type { Address, DeliveryCity } from '@/types';
 import { getCartItemCopyType, type CopyType } from '@/lib/copyType';
 import { splitCart } from '@/lib/cart';
 import { sortedCities, subZonesOf } from '@/lib/delivery';
+import { isValidPhone, toE164 } from '@/lib/phone';
+import { clearPendingCart, savePendingCart, tagPendingCart } from '@/lib/pendingCart';
 
 export type CheckoutMode = 'delivery' | 'digital' | 'both';
 export type ToastState = { message: string; type: 'success' | 'error' } | null;
 
-export const EG_PHONE = /^(\+?20|0)?1[0125]\d{8}$/;
 export const isOnlineMethod = (type: string) => type !== 'cod';
 
 /** Web `checkoutMode`: soft + hard → both, soft only → digital, else delivery. */
@@ -72,6 +74,7 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
   const [calculateShipping] = useCalculateShippingMutation();
   const [createOrder] = useCreateOrderMutation();
   const [createPayment] = useCreatePaymentMutation();
+  const dispatch = useDispatch();
   const [toast, setToast] = useState<ToastState>(null);
   const [calculating, setCalculating] = useState(false);
 
@@ -90,7 +93,7 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
   const initialValues: CheckoutValues = {
     customer_name: profile?.name || '',
     customer_email: profile?.email || '',
-    customer_phone: profile?.phone || '',
+    customer_phone: toE164(profile?.phone || ''),
     discount: isSubset ? 0 : Number(cart.cart.discount) || 0,
     shipping: null,
     subtotal: isSubset ? subset?.subtotal ?? 0 : Number(cart.cart.subtotal) || 0,
@@ -119,7 +122,7 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
   const newAddress = (v: { address_mode?: string }) => needsDelivery && v.address_mode === 'new';
   const validationSchema = Yup.object({
     customer_name: Yup.string().trim().min(2, t('errors.name')).required(t('errors.name')),
-    customer_phone: Yup.string().required(t('errors.phone')).matches(EG_PHONE, t('errors.phone')),
+    customer_phone: Yup.string().required(t('errors.phone')).test('phone', t('errors.phone'), (v) => isValidPhone(v)),
     payment_method: Yup.string().oneOf(methods.map((m) => m.type), t('errors.payment')).required(t('errors.payment')),
     delivery_address: Yup.string().when('address_mode', {
       is: (m: string) => newAddress({ address_mode: m }),
@@ -158,14 +161,18 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
   const submit = async (values: CheckoutValues) => {
     const grandTotal = grandTotalOf(values);
     try {
+      // Same as the web: TheCoins empties the whole cart on an order, so keep the lines left out of it.
+      await savePendingCart(cart.items.filter((i) => !items.includes(i)));
       const orderRes = await createOrder({ ...values, ...deliveryAddress(values) });
       const order = orderRes.data as { success?: boolean; order_id?: string } | undefined;
       if (!order?.success || !order.order_id) {
+        await clearPendingCart();
         const err = (orderRes.error as { data?: { error?: string } } | undefined)?.data?.error;
         setToast({ message: err || tCart('toasts.orderCreationFailed'), type: 'error' });
         return;
       }
       const order_id = order.order_id;
+      await tagPendingCart(order_id);
       const paymentRes = await createPayment({
         amount: grandTotal,
         method: values.payment_method,
@@ -179,9 +186,12 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
         | { success?: boolean; payment_id?: string; provider_type?: string; status?: string; checkout_url?: string; redirect_url?: string; message?: string; payment_info?: Record<string, unknown> }
         | undefined;
       refetchCart();
+      // Refresh every cart view (badge, cart screen), not only the checkout screen.
+      dispatch(CartSlice.util.invalidateTags(['Cart']));
       if (!pay?.success) {
-        const ok = values.payment_method === 'cod' ? 'success' : 'faild';
-        router.replace(`/payment-result/${ok}?order_id=${order_id}` as Href);
+        // Same as the web: cash on delivery goes to "success", anything else to "faild" (a hint the order can override).
+        const failed = values.payment_method === 'cod' ? '' : '&failed=1';
+        router.replace(`/payment-result?order_id=${order_id}&amount=${grandTotal}${failed}` as Href);
         return;
       }
       if (pay.checkout_url) {
@@ -201,7 +211,7 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
       } else if (pay.redirect_url) {
         await Linking.openURL(pay.redirect_url);
       } else {
-        router.replace(`/payment-result/success?order_id=${order_id}&amount=${grandTotal}&currency=EGP` as Href);
+        router.replace(`/payment-result?order_id=${order_id}&amount=${grandTotal}&currency=EGP` as Href);
       }
       setToast({ message: tCart('toasts.orderCreatedSuccess'), type: 'success' });
     } catch {

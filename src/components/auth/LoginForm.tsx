@@ -10,21 +10,15 @@ import { clearSessionId, storeCustomerId, storeToken } from '@/lib/sessionStorag
 import { notifyAuthChanged } from '@/hooks/useIsSignedIn';
 import { Toast } from '@/components/Toast';
 import { useThemeColors } from '@/lib/theme';
+import { PhoneInput } from '@/components/PhoneInput';
+import { isValidPhone, toE164 } from '@/lib/phone';
 
 const RESEND_SECONDS = 120;
 const OTP_LENGTH = 6;
-const E164 = /^\+[1-9]\d{7,14}$/;
 
-/**
- * Turns what the user typed into E.164, with Egypt as the default country
- * (the web uses libphonenumber with defaultCountry EG). "010..." → "+2010...".
- */
+/** Turns the phone value into E.164 (the field already emits E.164; this is a safety net). */
 export function normalizePhone(raw: string): string {
-  let v = raw.replace(/[\s\-().]/g, '');
-  if (v.startsWith('00')) v = `+${v.slice(2)}`;
-  else if (v.startsWith('0')) v = `+20${v.slice(1)}`;
-  else if (v && !v.startsWith('+')) v = `+${v}`;
-  return v;
+  return toE164(raw);
 }
 
 /** Reads `message` from an API response body or an RTK Query error. */
@@ -134,7 +128,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       name: Yup.string().trim(),
       phone: Yup.string()
         .required(t('phoneRequired'))
-        .test('e164', t('validPhoneWithCode'), (v) => !!v && E164.test(normalizePhone(v))),
+        .test('e164', t('validPhoneWithCode'), (v) => isValidPhone(v)),
     }),
     onSubmit: async (values, helpers) => {
       const phone = normalizePhone(values.phone);
@@ -230,15 +224,15 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             autoComplete="name"
             error={phoneForm.touched.name ? phoneForm.errors.name : undefined}
           />
-          <Field
-            value={phoneForm.values.phone}
-            onChangeText={phoneForm.handleChange('phone')}
-            onBlur={() => phoneForm.setFieldTouched('phone')}
-            placeholder={t('phonePlaceholder')}
-            keyboardType="phone-pad"
-            autoComplete="tel"
-            error={phoneForm.touched.phone ? phoneForm.errors.phone : undefined}
-          />
+          <View className="mb-4">
+            <PhoneInput
+              value={phoneForm.values.phone}
+              onChangeText={(v) => phoneForm.setFieldValue('phone', v)}
+              onBlur={() => phoneForm.setFieldTouched('phone')}
+              placeholder={t('phonePlaceholder')}
+              error={phoneForm.touched.phone ? phoneForm.errors.phone : undefined}
+            />
+          </View>
 
           <PrimaryButton
             label={sending ? t('sendingOtp') : t('sendOtp')}

@@ -50,7 +50,7 @@ export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }
         onPress={() => pushOnce((alone ? '/check-out' : `/check-out?type=${group.type}`) as Href)}
         className="mt-4 items-center rounded-full bg-ink py-3"
       >
-        <Text className="font-semibold text-white">({typeLabel}) {t('checkout', { amount: formatMoney(group.total) })}</Text>
+        <Text className="font-semibold text-background">({typeLabel}) {t('checkout', { amount: formatMoney(group.total) })}</Text>
       </Pressable>
     </View>
   );

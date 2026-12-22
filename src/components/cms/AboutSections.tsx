@@ -93,8 +93,8 @@ export function AppDownload(p: { chip?: string; title: string; text?: string; go
   return (
     <View className="mx-4 my-6 gap-3 rounded-3xl bg-ink p-5">
       {p.chip ? <Text className="self-start rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">{p.chip}</Text> : null}
-      <Text className="text-xl font-bold text-white">{p.title}</Text>
-      {p.text ? <Text className="text-sm leading-5 text-white/80">{p.text}</Text> : null}
+      <Text className="text-xl font-bold text-background">{p.title}</Text>
+      {p.text ? <Text className="text-sm leading-5 text-background/80">{p.text}</Text> : null}
       <View className="flex-row gap-2">
         {stores.map((s) => (
           <Pressable key={s.label} onPress={() => openLink(s.url)} className="flex-row items-center gap-2 rounded-xl bg-background px-3 py-2">

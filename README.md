@@ -60,7 +60,7 @@ The values are read in one place, `src/config/env.ts`. There are no fallback val
 
 ## Stack
 
-Expo SDK 58 · React Native 0.88 · React 19 · TypeScript · expo-router (file-based routes in `app/`) · Redux Toolkit + RTK Query + redux-persist · NativeWind 4 (Tailwind) · i18next (English and Arabic, RTL) · expo-secure-store · expo-image · expo-image-picker · expo-clipboard · Formik + Yup · FlashList.
+Expo SDK 58 · React Native 0.88 · React 19 · TypeScript · expo-router (file-based routes in `app/`) · Redux Toolkit + RTK Query + redux-persist · NativeWind 4 (Tailwind) · i18next (English and Arabic, RTL) · expo-secure-store · expo-image · expo-image-picker · expo-clipboard · Formik + Yup · FlashList · libphonenumber-js + i18n-iso-countries (phone input with country picker).
 
 ## Project structure
 

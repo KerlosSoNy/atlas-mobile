@@ -32,12 +32,12 @@ The full list, with the web page each screen copies and its status, is the scree
 
 | Route | Screen | Opened from |
 |---|---|---|
-| `/sign-in` | Phone number, then SMS code (built) | Checkout (not wired yet). The Profile tab, Favourites and My library show the same form in place (`SignInGate`) when signed out. |
+| `/sign-in` | Phone number (any country, picked from a list), then SMS code (built) | Checkout (not wired yet). The Profile tab, Favourites and My library show the same form in place (`SignInGate`) when signed out. |
 | `/category/[slug]` | Category listing with filters | Home, menu |
 | `/shop/[id]` and `/stationery/[id]` | Product details (`ProductDetailScreen`, built) | Listing, home rails |
 | `/search` | Search tab: suggestions while typing, recent searches, category chips. Submit opens `/shop?q=`. | Tab bar. The Book Shop and Stationery search bars show the same suggestions; submitting from Stationery opens `/shop?q=` (store-wide results). |
 | `/check-out?type=hard\|soft` | Contact, address, delivery, payment (built, step 1) | Cart |
-| `/payment-result` | Result after online payment (deep link) | Payment browser |
+| `/payment-result` | Order result after placing an order (cash or online) | Checkout, payment browser |
 | `/orders` and `/orders/[id]` | Order list and tracking | Account |
 | `/addresses` | Saved addresses | Account, checkout |
 | `/rewards` | Tier, points, rewards | Account |
@@ -62,8 +62,9 @@ The full list, with the web page each screen copies and its status, is the scree
 ### 2. Checkout
 1. **Hard copies first:** choose an address and governorate, see the delivery fee (free over 1000 EGP), choose cash on delivery (Egypt only) or online payment, place the order.
 2. **Then soft copies:** online payment only. GCC customers only see this step.
-3. Online payment opens the payment page in the system browser (the app has no in-app browser package). It returns to `/payment-result` by deep link.
-4. Option at any step: send the cart to a parent on WhatsApp.
+3. Online payment opens the payment page in the system browser (the app has no in-app browser package). It returns to `/payment-result` by deep link. Cash on delivery goes to `/payment-result` straight away. The screen re-checks an unpaid online order every 3 s for 60 s.
+4. After the order: TheCoins empties the whole server cart. The app refreshes the cart badge and cart screen at once. If the order held only part of the cart (one copy type), the lines left out are saved first (`pending_cart`) and added back when `/payment-result` shows confirmed or failed, the same as the web.
+5. Option at any step: send the cart to a parent on WhatsApp.
 
 ### 3. After the order
 - Account → Order History (`/orders`): status tabs, order cards, View order opens `/orders/[id]` with the progress steps, items and total. Return or cancel is not built yet.

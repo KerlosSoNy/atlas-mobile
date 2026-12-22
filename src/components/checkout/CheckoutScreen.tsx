@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { PhoneInput } from '@/components/PhoneInput';
 import { Toast } from '@/components/Toast';
 import { useGetCartQuery, type CartItem, type CartResponse } from '@/redux/slices/CartSlice';
 import { useGetPaymentMethodsQuery, type PaymentMethod } from '@/redux/slices/PaymentSlice';
@@ -227,8 +228,8 @@ function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: CopyTyp
               accessibilityRole="button"
               accessibilityState={{ selected }}
             >
-              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? '#FFFFFF' : colors.muted} />
-              <Text className={`text-sm font-semibold ${selected ? 'text-white' : 'text-muted'}`}>{t(option === 'soft' ? 'softOption' : 'hardOption')}</Text>
+              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? (option === 'soft' ? '#FFFFFF' : colors.background) : colors.muted} />
+              <Text className={`text-sm font-semibold ${selected ? (option === 'soft' ? 'text-white' : 'text-background') : 'text-muted'}`}>{t(option === 'soft' ? 'softOption' : 'hardOption')}</Text>
             </Pressable>
           );
         })}
@@ -240,7 +241,6 @@ function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: CopyTyp
 function ContactSection({ form }: { form: CheckoutForm }) {
   const { t } = useTranslation('checkout');
   const { formik } = form;
-  const phoneDigits = formik.values.customer_phone.replace(/^\+20/, '');
   return (
     <Section title={t('contactTitle')} text={t('contactText')}>
       <Input
@@ -250,26 +250,13 @@ function ContactSection({ form }: { form: CheckoutForm }) {
         onChangeText={(v) => formik.setFieldValue('customer_name', v)}
         error={showError(formik, 'customer_name')}
       />
-      <View className="gap-1">
-        <Text className="text-sm font-medium text-ink">{t('fields.phone')}</Text>
-        <View className="flex-row items-start gap-2">
-          <View className="h-12 justify-center rounded-md border border-line bg-surface px-3">
-            <Text className="font-semibold text-ink">+20</Text>
-          </View>
-          <View className="flex-1">
-            <Input
-              placeholder="1X XXXX XXXX"
-              keyboardType="phone-pad"
-              value={phoneDigits}
-              onChangeText={(v) => {
-                const digits = v.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
-                formik.setFieldValue('customer_phone', digits ? `+20${digits}` : '');
-              }}
-              error={showError(formik, 'customer_phone')}
-            />
-          </View>
-        </View>
-      </View>
+      <PhoneInput
+        label={t('fields.phone')}
+        value={formik.values.customer_phone}
+        onChangeText={(v) => formik.setFieldValue('customer_phone', v)}
+        onBlur={() => formik.setFieldTouched('customer_phone')}
+        error={showError(formik, 'customer_phone')}
+      />
     </Section>
   );
 }

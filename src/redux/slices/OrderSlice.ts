@@ -44,6 +44,8 @@ type TrackedOrder = {
   created_at: string;
   updated_at: string;
   payment_status?: string;
+  /** "cod" / "cash" for cash on delivery (the web reads the same field). */
+  payment_method?: string;
   delivery_address?: string | null;
   items?: TrackedOrderItem[];
 };

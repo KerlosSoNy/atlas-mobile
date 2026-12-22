@@ -179,6 +179,7 @@ export const CartSlice = createApi({
 
 export const {
   useGetCartQuery,
+  useLazyGetCartQuery,
   useAddToCartMutation,
   useUpdateCartMutation,
   useClearCartMutation,

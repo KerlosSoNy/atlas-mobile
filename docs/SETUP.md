@@ -3,7 +3,7 @@
 How to run the app, the setup problems that were fixed, and the checks that pass now.
 See also: [README](../README.md) · [PROGRESS-API.md](PROGRESS-API.md) · [PHASES.md](PHASES.md)
 
-**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `expo-image-picker` (~58.0.10) was added the same way for the profile photo upload. It works in Expo Go and needs no `app.json` plugin. `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
+**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `expo-image-picker` (~58.0.10) was added the same way for the profile photo upload. It works in Expo Go and needs no `app.json` plugin. `libphonenumber-js` (^1.13.19) and `i18n-iso-countries` (^7.14.0) were added with `npm install` (plain JS) for the international phone input (`src/components/PhoneInput.tsx`). `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
 
 ## Run the app
 

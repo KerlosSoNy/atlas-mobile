@@ -88,6 +88,7 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 
 - Guest add to cart: `baseQuery` creates the `session_id` if it is missing (`getOrCreateSessionId`) and puts it in the body. `CartSlice` sends `customer_id` as `undefined` for guests, not `null`.
 
+- `CartSlice` also exports `useLazyGetCartQuery` (used by `usePendingCart` to read a fresh cart before adding lines back). Checkout and `/payment-result` call `CartSlice.util.invalidateTags(['Cart'])` after an order, because TheCoins empties the cart on `create-order`.
 - `CartSlice` exports `CartItem` and `CartResponse`. `CartItem` now has optional `price` and `variations` (copy type). These two fields are not yet checked against a real `cart/get` response.
 
 None of these were tested against the live API yet.

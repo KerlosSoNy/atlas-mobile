@@ -19,8 +19,10 @@ export function CartButton() {
     <Pressable accessibilityRole="button" accessibilityLabel={t('cart')} onPress={() => pushOnce('/cart' as Href)} hitSlop={8} className="h-10 w-10 items-center justify-center rounded-full bg-surface">
       <Ionicons name="bag-outline" size={20} color={colors.ink} />
       {count > 0 ? (
-        <View className="absolute -end-1 -top-1 min-w-[18px] items-center rounded-full bg-primary px-1">
-          <Text className="text-[10px] font-bold text-white">{count}</Text>
+        <View className="absolute -end-1 -top-1 h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1">
+          <Text className="text-center text-[10px] font-bold leading-[12px] text-white" style={{ includeFontPadding: false }}>
+            {count > 99 ? '99+' : count}
+          </Text>
         </View>
       ) : null}
     </Pressable>

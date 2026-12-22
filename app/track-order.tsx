@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,6 +9,7 @@ import { useTrackOrderQuery } from '@/redux/slices/OrderSlice';
 import { BackHeader } from '@/components/BackHeader';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
+import { PhoneInput } from '@/components/PhoneInput';
 import { useThemeColors } from '@/lib/theme';
 
 export default function TrackOrderScreen() {
@@ -116,18 +117,7 @@ export default function TrackOrderScreen() {
         </View>
 
         <View className="mb-6">
-          <View className="flex-row items-center border border-line rounded-xl bg-surface px-3">
-            <Text className="text-muted ms-2">+20/</Text>
-            <TextInput
-              className="flex-1 px-2"
-              placeholder={t('phonePlaceholder')}
-              value={phone}
-              onChangeText={setPhone}
-              keyboardType="phone-pad"
-              autoCapitalize="none"
-              maxLength={11}
-            />
-          </View>
+          <PhoneInput value={phone} onChangeText={setPhone} placeholder={t('phonePlaceholder')} />
         </View>
 
         <Button title={t('find')} onPress={handleSubmit} disabled={isLoading || !orderNumber.trim()} />
