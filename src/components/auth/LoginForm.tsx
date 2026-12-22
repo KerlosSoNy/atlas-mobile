@@ -67,7 +67,7 @@ function Field({ error, center, ...props }: FieldProps) {
                 ? 'name'
                 : 'none'
         }
-        className={`h-12 rounded-xl border bg-white px-4 text-base text-ink ${
+        className={`h-12 rounded-xl border bg-background px-4 text-base text-ink ${
           error ? 'border-danger' : 'border-line'
         } ${center ? 'text-center tracking-[8px]' : 'text-start'}`}
       />

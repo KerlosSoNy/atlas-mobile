@@ -34,7 +34,7 @@ export function FavoriteButton({ productId, addLabel, removeLabel, className, si
         e.stopPropagation();
         void toggle(productId);
       }}
-      className={`items-center justify-center rounded-full bg-white p-2 ${busy ? 'opacity-50' : ''} ${className ?? ''}`}
+      className={`items-center justify-center rounded-full bg-background p-2 ${busy ? 'opacity-50' : ''} ${className ?? ''}`}
     >
       {/* Raw hex = the `primary` / `ink` tokens in tailwind.config.js. */}
       <Ionicons name={active ? 'heart' : 'heart-outline'} size={size} color={active ? '#D7141A' : '#101828'} />

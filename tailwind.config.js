@@ -1,4 +1,9 @@
+// Neutral tokens read CSS variables from global.css so they switch with the app theme
+// (light / dark). Brand colours stay fixed.
+const v = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 module.exports = {
+  darkMode: 'class',
   content: [
     './app/**/*.{js,jsx,ts,tsx}',
     './src/**/*.{js,jsx,ts,tsx}',
@@ -12,25 +17,25 @@ module.exports = {
         secondary: '#02AF66',
         danger: '#EF4444',
         warning: '#E3C205',
-        background: '#FFFFFF',
-        page: '#F9FAFB',
-        surface: '#F9FAFB',
-        ink: '#101828',
-        muted: '#747982',
-        'icon-muted': '#9DA0A7',
-        line: '#EAECF0',
-        'red-soft': '#FBE8E8',
+        background: v('background'),
+        page: v('page'),
+        surface: v('surface'),
+        ink: v('ink'),
+        muted: v('muted'),
+        'icon-muted': v('icon-muted'),
+        line: v('line'),
+        'red-soft': v('red-soft'),
         'red-soft-line': '#EF9FA1',
         green: '#02AF66',
-        'green-soft': '#E6F7F0',
+        'green-soft': v('green-soft'),
         success: '#00A991',
         yellow: '#E3C205',
-        'soft-copy': { DEFAULT: '#175CD3', bg: '#E8EFFB' },
-        'hard-copy': { DEFAULT: '#344054', bg: '#EBECEE' },
+        'soft-copy': { DEFAULT: '#175CD3', bg: v('soft-copy-bg') },
+        'hard-copy': { DEFAULT: v('hard-copy'), bg: v('hard-copy-bg') },
         text: {
-          primary: '#101828',
-          secondary: '#747982',
-          tertiary: '#9DA0A7',
+          primary: v('ink'),
+          secondary: v('muted'),
+          tertiary: v('icon-muted'),
         },
       },
       fontFamily: {

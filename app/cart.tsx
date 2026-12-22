@@ -56,7 +56,7 @@ export default function CartScreen() {
         </ScrollView>
       )}
 
-      <SafeAreaView edges={['bottom']} className="gap-2 border-t border-line bg-white px-4 pt-3">
+      <SafeAreaView edges={['bottom']} className="gap-2 border-t border-line bg-background px-4 pt-3">
         {groups.length ? (
           <Pressable accessibilityRole="button" onPress={sendToParent} className="flex-row items-center justify-center gap-2 rounded-full border border-line py-3">
             <Ionicons name="logo-whatsapp" size={18} color="#101828" />

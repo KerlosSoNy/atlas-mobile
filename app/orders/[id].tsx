@@ -90,7 +90,7 @@ function OrderDetail({ order }: { order: OrderView }) {
 
       {/* Progress */}
       {step > 0 ? (
-        <View className="mt-5 flex-row gap-2 rounded-2xl border border-line bg-white p-3">
+        <View className="mt-5 flex-row gap-2 rounded-2xl border border-line bg-background p-3">
           {ORDER_STEPS.map((key, i) => {
             const reached = i < step;
             const first = i === 0;
@@ -157,7 +157,7 @@ function OrderDetail({ order }: { order: OrderView }) {
       {receipt ? (
         <Pressable
           onPress={() => Linking.openURL(receipt)}
-          className="mt-5 h-11 flex-row items-center justify-center gap-2 rounded-xl border border-line bg-white active:opacity-80"
+          className="mt-5 h-11 flex-row items-center justify-center gap-2 rounded-xl border border-line bg-background active:opacity-80"
         >
           <Ionicons name="document-text-outline" size={18} color="#101828" />
           <Text className="text-sm font-semibold text-ink">{t('orders.invoice')}</Text>
@@ -172,7 +172,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
   const price = item.total_price ?? item.unit_price * item.quantity;
   return (
     <View className="flex-row items-center gap-3 rounded-2xl bg-page p-3">
-      <View className="overflow-hidden rounded-lg bg-white">
+      <View className="overflow-hidden rounded-lg bg-background">
         {item.image_url ? (
           <Image source={{ uri: item.image_url }} style={{ width: 57, height: 80 }} contentFit="contain" />
         ) : (

@@ -49,7 +49,7 @@ export default function OrdersScreen() {
               accessibilityRole="tab"
               accessibilityState={{ selected: active }}
               onPress={() => setTab(key)}
-              className={`rounded-full border px-3 py-1.5 ${active ? 'border-primary bg-primary' : 'border-line bg-white'}`}
+              className={`rounded-full border px-3 py-1.5 ${active ? 'border-primary bg-primary' : 'border-line bg-background'}`}
             >
               <Text className={`text-sm font-medium ${active ? 'text-white' : 'text-ink'}`}>
                 {t(`orders.tabs.${key}`, { count: counts[key] })}
@@ -92,7 +92,7 @@ function OrderCard({ order }: { order: OrderView }) {
   const statusText = step === 1 ? t('orders.statusLine.preparing') : t(`orders.statusLine.${group}`);
 
   return (
-    <View className="rounded-xl border border-line bg-white p-4">
+    <View className="rounded-xl border border-line bg-background p-4">
       <View className="flex-row items-start justify-between gap-2 border-b border-line pb-3">
         <View className="flex-1">
           <Text className="text-base font-bold text-ink">{t('orders.orderNumber', { number: order.order_number || order.id })}</Text>
@@ -134,7 +134,7 @@ function OrderCard({ order }: { order: OrderView }) {
           accessibilityRole="link"
           disabled={!invoice}
           onPress={() => invoice && Linking.openURL(invoice)}
-          className={`flex-1 items-center justify-center rounded-lg border px-3 py-2.5 ${invoice ? 'border-line bg-white' : 'border-line bg-surface'}`}
+          className={`flex-1 items-center justify-center rounded-lg border px-3 py-2.5 ${invoice ? 'border-line bg-background' : 'border-line bg-surface'}`}
         >
           <Text className={`text-center text-sm font-semibold ${invoice ? 'text-ink' : 'text-muted'}`} numberOfLines={1}>
             {invoice ? t('orders.invoice') : t('orders.noInvoice')}

@@ -60,7 +60,7 @@ export function CheckoutScreen({ type, first = 'hard' }: Props) {
 
   const pickupBranchId = (branchesQ.data ?? []).find((b) => b.can_pickup && b.is_active !== false)?.id ?? null;
   const customer = profileQ.data?.customer;
-  const profile = customer ? { name: customer.full_name ?? '', email: customer.email ?? '', phone: customer.phone_number ?? '' } : undefined;
+  const profile = customer ? { name: customer.name ?? '', email: customer.email ?? '', phone: customer.phone ?? '' } : undefined;
 
   const loading =
     authenticated === null ||
@@ -165,7 +165,7 @@ function CheckoutBody({ step, ...input }: BodyProps) {
         </View>
       </ScrollView>
 
-      <SafeAreaView edges={['bottom']} className="border-t border-line bg-white px-4 pt-3">
+      <SafeAreaView edges={['bottom']} className="border-t border-line bg-background px-4 pt-3">
         <View className="mb-3 flex-row items-center justify-between">
           <Text className="font-semibold text-ink">{t('summary.grandTotal')}</Text>
           <Text className="text-lg font-bold text-ink">{t('summary.price', { amount: formatMoney(form.grandTotal) })}</Text>
@@ -210,7 +210,7 @@ function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: CopyTyp
       <Text className="text-base font-bold text-ink">{t(`${first}First.title1`)}</Text>
       <Text className="text-sm text-muted">{t(`${first}First.text1`)}</Text>
       <Text className="mt-1 text-xs font-semibold text-ink">{t('pickFirst')}</Text>
-      <View className="flex-row rounded-lg border border-line bg-white p-1">
+      <View className="flex-row rounded-lg border border-line bg-background p-1">
         {(['hard', 'soft'] as const).map((option) => {
           const selected = option === first;
           const on = option === 'soft' ? 'bg-soft-copy' : 'bg-ink';
@@ -273,7 +273,7 @@ function RadioCard({ checked, onPress, title, text }: { checked: boolean; onPres
   return (
     <Pressable
       onPress={onPress}
-      className={`flex-row items-center gap-3 rounded-md border bg-white px-4 py-3 ${checked ? 'border-ink' : 'border-line'}`}
+      className={`flex-row items-center gap-3 rounded-md border bg-background px-4 py-3 ${checked ? 'border-ink' : 'border-line'}`}
       accessibilityRole="radio"
       accessibilityState={{ checked }}
     >
@@ -311,13 +311,13 @@ function PickerList<T>({
       <Text className="text-sm font-medium text-ink">{label}</Text>
       <Pressable
         onPress={() => setOpen((o) => !o)}
-        className={`h-12 flex-row items-center justify-between rounded-md border bg-white px-3 ${error ? 'border-primary' : 'border-line'}`}
+        className={`h-12 flex-row items-center justify-between rounded-md border bg-background px-3 ${error ? 'border-primary' : 'border-line'}`}
       >
         <Text className={selected ? 'text-ink' : 'text-muted'}>{selected ? getLabel(selected) : t('fields.select')}</Text>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color="#747982" />
       </Pressable>
       {open ? (
-        <View className="max-h-64 overflow-hidden rounded-md border border-line bg-white">
+        <View className="max-h-64 overflow-hidden rounded-md border border-line bg-background">
           <ScrollView nestedScrollEnabled keyboardShouldPersistTaps="handled">
             {options.map((o) => {
               const key = getKey(o);
@@ -462,7 +462,7 @@ function SummarySection({ form }: { form: CheckoutForm }) {
 
   return (
     <Section title={t(`title.${form.mode}`)}>
-      <View className="gap-3 rounded-lg border border-line bg-white p-4">
+      <View className="gap-3 rounded-lg border border-line bg-background p-4">
         {v.items.map((line) => {
           const copy = getCartItemCopyType(line);
           return (
@@ -506,7 +506,7 @@ function CheckRow({ checked, onToggle, label, error }: { checked: boolean; onTog
     <View className="gap-1">
       <Pressable onPress={onToggle} className="flex-row items-start gap-3" accessibilityRole="checkbox" accessibilityState={{ checked }}>
         <View
-          className={`size-6 items-center justify-center rounded ${checked ? 'bg-primary' : `border ${error ? 'border-primary' : 'border-line'} bg-white`}`}
+          className={`size-6 items-center justify-center rounded ${checked ? 'bg-primary' : `border ${error ? 'border-primary' : 'border-line'} bg-background`}`}
         >
           {checked ? <Ionicons name="checkmark" size={16} color="#FFFFFF" /> : null}
         </View>

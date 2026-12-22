@@ -123,7 +123,7 @@ function NextRewardProgress({ points, tier, rewards }: { points: number; tier?: 
   const pct = Math.min(100, Math.max(0, target.pct));
 
   return (
-    <View className="rounded-2xl border border-line bg-white p-4">
+    <View className="rounded-2xl border border-line bg-background p-4">
       <Text className="text-sm text-ink">
         {t('rewards.next')} <Text className="font-bold text-primary">{target.label}</Text>
       </Text>
@@ -148,7 +148,7 @@ function Tabs<K extends string>({ tabs, active, onChange }: { tabs: { key: K; la
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             onPress={() => onChange(tab.key)}
-            className={`rounded-full border px-3 py-1.5 ${on ? 'border-primary bg-primary' : 'border-line bg-white'}`}
+            className={`rounded-full border px-3 py-1.5 ${on ? 'border-primary bg-primary' : 'border-line bg-background'}`}
           >
             <Text className={`text-sm font-medium ${on ? 'text-white' : 'text-ink'}`}>{tab.label}</Text>
           </Pressable>
@@ -161,7 +161,7 @@ function Tabs<K extends string>({ tabs, active, onChange }: { tabs: { key: K; la
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   const { t } = useTranslation('dashboard');
   return (
-    <View className="gap-3 rounded-2xl border border-line bg-white p-4">
+    <View className="gap-3 rounded-2xl border border-line bg-background p-4">
       <View>
         <Text className="text-lg font-bold text-ink">{title}</Text>
         <Text className="text-xs text-muted">{t('rewards.recentFirst')}</Text>

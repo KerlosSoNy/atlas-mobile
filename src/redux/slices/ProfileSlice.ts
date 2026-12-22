@@ -5,7 +5,6 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';
 import { Customer } from '../../types';
 
-import { TENANT_ID } from '../../config/env';
 
 export interface CustomerProfileResult {
   success: boolean;
@@ -13,9 +12,8 @@ export interface CustomerProfileResult {
 }
 
 export interface UpdateProfilePayload {
-  full_name?: string;
-  email?: string;
-  phone_number?: string;
+  name?: string;
+  email?: string | null;
 }
 
 export interface AvatarUploadResponse {
@@ -31,14 +29,14 @@ export const ProfileSlice = createApi({
     getProfile: builder.query<CustomerProfileResult, void>({
       providesTags: ['Profile'],
       query: () => ({
-        url: `/functions/v1/get-customer?tenant_id=${TENANT_ID}`,
+        url: `/functions/v1/get-customer`,
         method: 'GET',
       }),
     }),
     updateProfile: builder.mutation<CustomerProfileResult, UpdateProfilePayload>({
       invalidatesTags: ['Profile'],
       query: (values) => ({
-        url: `/functions/v1/update-customer-profile?tenant_id=${TENANT_ID}`,
+        url: `/functions/v1/update-customer-profile`,
         method: 'POST',
         body: {
           updates: values,
@@ -48,7 +46,7 @@ export const ProfileSlice = createApi({
     updateProfileAvatar: builder.mutation<AvatarUploadResponse, string>({
       invalidatesTags: ['Profile'],
       query: (imageBase64) => ({
-        url: `/functions/v1/upload-avatar?tenant_id=${TENANT_ID}`,
+        url: `/functions/v1/upload-avatar`,
         method: 'POST',
         body: {
           image_base64: imageBase64,
@@ -58,7 +56,7 @@ export const ProfileSlice = createApi({
     deleteProfileAvatar: builder.mutation<CustomerProfileResult, void>({
       invalidatesTags: ['Profile'],
       query: () => ({
-        url: `/functions/v1/update-customer-profile?tenant_id=${TENANT_ID}`,
+        url: `/functions/v1/update-customer-profile`,
         method: 'POST',
         body: {
           updates: { avatar_url: null },
@@ -67,7 +65,7 @@ export const ProfileSlice = createApi({
     }),
     deleteProfile: builder.mutation<CustomerProfileResult, void>({
       query: () => ({
-        url: `/functions/v1/delete-account?tenant_id=${TENANT_ID}`,
+        url: `/functions/v1/delete-account`,
         method: 'POST',
       }),
     }),

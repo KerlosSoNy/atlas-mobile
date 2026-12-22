@@ -63,7 +63,7 @@ export function SearchPanel({ query, onSearch, onNavigate }: { query: string; on
     const products = (results.data?.products ?? []).slice(0, SEARCH_SUGGESTIONS_LIMIT);
     const loading = pending || results.isFetching;
     return (
-      <View className="overflow-hidden rounded-2xl border border-line bg-white">
+      <View className="overflow-hidden rounded-2xl border border-line bg-background">
         <Text className="px-4 pb-1 pt-3 text-xs font-semibold uppercase text-muted">{t('search.suggestions', { q: typed })}</Text>
         {loading && !products.length ? (
           <View className="items-center py-6">

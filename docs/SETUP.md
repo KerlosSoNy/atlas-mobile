@@ -3,7 +3,7 @@
 How to run the app, the setup problems that were fixed, and the checks that pass now.
 See also: [README](../README.md) · [PROGRESS-API.md](PROGRESS-API.md) · [PHASES.md](PHASES.md)
 
-**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
+**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `expo-image-picker` (~58.0.10) was added the same way for the profile photo upload. It works in Expo Go and needs no `app.json` plugin. `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
 
 ## Run the app
 
@@ -59,6 +59,13 @@ If lint shows `import/no-unresolved` errors for packages that are installed, the
 ## Packages removed
 
 These were not imported anywhere in `app/` or `src/`: `axios`, `@tanstack/react-query`, `react-otp-input`, `react-phone-number-input`, `sonner`, `uuid`, `rn-toastify`, `react-native-vector-icons` (use `@expo/vector-icons`), `expo-av` (flagged by expo-doctor), and `react-native-paper`. `react-dom` is kept for `npm run web`.
+
+## Dark mode
+
+- `tailwind.config.js` uses `darkMode: 'class'`. Colour tokens such as `background`, `page`, `surface`, `ink`, `muted` and `line` read CSS variables from `global.css`: `:root` holds light values and `.dark:root` holds dark values.
+- Use `bg-background` for screen and card backgrounds, not `bg-white`.
+- `src/lib/theme.ts` saves the choice (`app_theme`: `system`, `light` or `dark`) and sets NativeWind `colorScheme`. `app/_layout.tsx` loads it at start.
+- Where a prop needs a raw colour (icons, `ActivityIndicator`, navigation), use `useThemeColors()` from `src/lib/theme.ts`. Many older screens still pass hex values and do not change in dark mode yet.
 
 ## Still to do
 

@@ -71,6 +71,11 @@ async function getCustomerId(): Promise<string | undefined> {
   return (await AsyncStorage.getItem('customer_id')) ?? undefined;
 }
 
+/** `&customer_id=...` when known (web: appendCustomerIdParam in lib/session.ts). */
+function customerParam(customerId: string | undefined): string {
+  return customerId ? `&customer_id=${encodeURIComponent(customerId)}` : '';
+}
+
 export const OrderSlice = createApi({
   reducerPath: 'OrderSlice',
   baseQuery,
@@ -87,15 +92,15 @@ export const OrderSlice = createApi({
         order_by?: string;
         status?: string;
       }) => {
+        // React Native's fetch rejects a body on GET, so (like the web's
+        // appendCustomerIdParam) customer_id goes in the query string.
         const customerId = await getCustomerId();
-        const context = await withAcquisitionContext({
-          tenant_id: TENANT_ID,
-          customer_id: customerId,
-        });
+        const dateRange = order_by
+          ? `&date_from=${new Date(`${order_by}-01-01`).toISOString().slice(0, 10)}&date_to=${new Date().toISOString().slice(0, 10)}`
+          : '';
         return {
-          url: `/functions/v1/get-orders?tenant_id=${TENANT_ID}&limit=${limit || 10}&offset=${offset || 0}${status ? `&status=${status}` : ''}${order_by ? `&order_by=${order_by}` : ''}`,
+          url: `/functions/v1/get-orders?tenant_id=${TENANT_ID}&limit=${limit || 10}&offset=${offset || 0}${status ? `&status=${status}` : ''}${dateRange}${customerParam(customerId)}`,
           method: 'GET',
-          body: context,
         };
       },
     }),
@@ -118,14 +123,9 @@ export const OrderSlice = createApi({
     trackOrder: builder.query<TrackOrderResponse, string>({
       async query(orderId) {
         const customerId = await getCustomerId();
-        const context = await withAcquisitionContext({
-          tenant_id: TENANT_ID,
-          customer_id: customerId,
-        });
         return {
-          url: `/functions/v1/get-orders?tenant_id=${TENANT_ID}&order_id=${orderId}`,
+          url: `/functions/v1/get-orders?tenant_id=${TENANT_ID}&order_id=${encodeURIComponent(orderId)}${customerParam(customerId)}`,
           method: 'GET',
-          body: context,
         };
       },
     }),

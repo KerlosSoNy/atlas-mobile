@@ -94,7 +94,7 @@ export function AppDownload(p: { chip?: string; title: string; text?: string; go
       {p.text ? <Text className="text-sm leading-5 text-white/80">{p.text}</Text> : null}
       <View className="flex-row gap-2">
         {stores.map((s) => (
-          <Pressable key={s.label} onPress={() => openLink(s.url)} className="flex-row items-center gap-2 rounded-xl bg-white px-3 py-2">
+          <Pressable key={s.label} onPress={() => openLink(s.url)} className="flex-row items-center gap-2 rounded-xl bg-background px-3 py-2">
             <Ionicons name={s.icon} size={18} color="#101828" />
             <Text className="text-sm font-semibold text-ink">{s.label}</Text>
           </Pressable>
@@ -152,7 +152,7 @@ export function CompareSection({ content }: { content: Compare }) {
               </View>
             ))}
             {c.browse ? (
-              <Pressable onPress={() => openLink(c.browse!.href)} className="mt-1 items-center rounded-xl bg-white py-2.5">
+              <Pressable onPress={() => openLink(c.browse!.href)} className="mt-1 items-center rounded-xl bg-background py-2.5">
                 <Text className="text-sm font-semibold text-ink">{c.browse.label}</Text>
               </Pressable>
             ) : null}

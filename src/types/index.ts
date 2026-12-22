@@ -72,9 +72,9 @@ export interface CustomerAddressResult {
 
 export interface Customer {
   id: string;
-  full_name: string;
-  phone_number: string;
-  email?: string;
+  name: string;
+  phone: string;
+  email?: string | null;
   avatar_url?: string | null;
   favorites: string[];
   tier?: CustomerTier;

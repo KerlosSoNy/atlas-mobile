@@ -7,7 +7,7 @@ export default function NotFoundScreen() {
   const { t } = useTranslation('NotFound');
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-background">
       <Stack.Screen options={{ title: 'Not found' }} />
       <View className="flex-1 items-center justify-center p-6">
         <Text className="mb-6 text-center text-lg text-gray-500">

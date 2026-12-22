@@ -1272,7 +1272,8 @@
       "orders": "Order History",
       "rewards": "My Rewards",
       "addresses": "Saved Address",
-      "account": "Account Details"
+      "account": "Account Details",
+      "settings": "App Settings"
     },
     "desktopApp": {
       "title": "Do you want to open Dashboard on your desktop?",
@@ -1537,7 +1538,20 @@
       "noZones": "No delivery areas for this city.",
       "signInText": "Sign in to see and manage your saved addresses."
     },
-    "myAccount": "My account"
+    "myAccount": "My account",
+    "settings": {
+      "title": "App Settings",
+      "language": "Language",
+      "theme": "Theme",
+      "themeHint": "Choose how the app looks.",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "english": "English",
+      "arabic": "العربية",
+      "restartTitle": "Restart needed",
+      "restartBody": "Close and reopen the app to apply the new language."
+    }
   },
   "trackOrder": {
     "title": "Track Your Order",

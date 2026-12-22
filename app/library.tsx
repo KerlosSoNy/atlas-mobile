@@ -83,7 +83,7 @@ function LibraryBook({ book, boughtAt }: Row) {
     <View className="gap-4 rounded-2xl border border-line bg-surface p-4">
       <View className="flex-row gap-4">
         <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={book.title}>
-          <View className="h-[145px] w-[95px] overflow-hidden rounded-e-xl bg-white">
+          <View className="h-[145px] w-[95px] overflow-hidden rounded-e-xl bg-background">
             {book.cover ? (
               <Image source={{ uri: book.cover }} style={{ width: '100%', height: '100%' }} contentFit="contain" transition={150} />
             ) : null}
@@ -95,7 +95,7 @@ function LibraryBook({ book, boughtAt }: Row) {
               {book.syllabus ? <Text className="text-[10px] text-muted">{tHome('bookCard.syllabus', { code: book.syllabus })}</Text> : null}
               {book.syllabus && book.edition ? <Text className="text-[10px] text-muted">/</Text> : null}
               {book.edition ? (
-                <View className="rounded-full bg-white px-3 py-1">
+                <View className="rounded-full bg-background px-3 py-1">
                   <Text className="text-[10px] text-muted">{tHome('bookCard.edition', { year: book.edition })}</Text>
                 </View>
               ) : null}
@@ -119,7 +119,7 @@ function LibraryBook({ book, boughtAt }: Row) {
           {boughtAt ? <Text className="text-[10px] text-muted">{t('library.bought', { date: formatDate(boughtAt) })}</Text> : null}
         </View>
       </View>
-      <Text className="rounded-md bg-white p-3 text-xs text-ink">{t('library.appHint')}</Text>
+      <Text className="rounded-md bg-background p-3 text-xs text-ink">{t('library.appHint')}</Text>
     </View>
   );
 }

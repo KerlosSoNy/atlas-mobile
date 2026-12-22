@@ -2,21 +2,23 @@ import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
+import { useThemeColors } from '@/lib/theme';
 
 export default function TabLayout() {
   const { t } = useTranslation('nav');
   const { t: tAuth } = useTranslation('auth');
   const signedIn = useIsSignedIn();
+  const colors = useThemeColors();
 
   return (
     <Tabs
       screenOptions={({ route }) => ({
         tabBarActiveTintColor: '#007AFF',
-        tabBarInactiveTintColor: '#8E8E93',
+        tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: colors.background,
           borderTopWidth: 1,
-          borderTopColor: '#E5E5E9',
+          borderTopColor: colors.line,
         },
         headerShown: false,
         tabBarIcon: ({ color, size }) => {

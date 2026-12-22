@@ -1,4 +1,12 @@
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
@@ -13,12 +21,15 @@ const firstName = (name?: string | null) => name?.trim().split(/\s+/)[0] ?? '';
 export default function ProfileScreen() {
   const { t } = useTranslation('dashboard');
   const signedIn = useIsSignedIn();
-  const { data } = useGetProfileQuery(undefined, { skip: !signedIn });
-  const name = firstName(data?.customer?.full_name);
+  const { data, isLoading, isError, refetch } = useGetProfileQuery(undefined, {
+    skip: !signedIn,
+  });
+  const name = firstName(data?.customer?.name);
+  const failed = isError || (data !== undefined && !data.success);
 
   if (signedIn === null) {
     return (
-      <SafeAreaView edges={['top']} className="flex-1 items-center justify-center bg-white">
+      <SafeAreaView edges={['top']} className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator />
       </SafeAreaView>
     );
@@ -29,7 +40,7 @@ export default function ProfileScreen() {
   // notifyAuthChanged() flips `signedIn` and the dashboard below renders.
   if (!signedIn) {
     return (
-      <SafeAreaView edges={['top']} className="flex-1 bg-white">
+      <SafeAreaView edges={['top']} className="flex-1 bg-background">
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           className="flex-1"
@@ -46,12 +57,28 @@ export default function ProfileScreen() {
   }
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-white">
+    <SafeAreaView edges={['top']} className="flex-1 bg-background">
       <ScrollView className="flex-1">
         <View className="border-b border-line p-6">
-          <Text className="text-2xl font-bold text-ink">
-            {name ? t('welcome', { name }) : t('welcomeGuest')}
-          </Text>
+          {isLoading ? (
+            <ActivityIndicator color="#D7141A" className="self-start" />
+          ) : (
+            <Text className="text-2xl font-bold text-ink">
+              {name ? t('welcome', { name }) : t('welcomeGuest')}
+            </Text>
+          )}
+          {failed ? (
+            <View className="mt-3 flex-row items-center gap-3">
+              <Text className="flex-1 text-sm text-muted">
+                {t('loadFailed', { ns: 'common' })}
+              </Text>
+              <Pressable onPress={() => { refetch(); }} hitSlop={8}>
+                <Text className="text-sm font-semibold text-primary">
+                  {t('retry', { ns: 'common' })}
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
         </View>
         <View className="p-4">
           <Text className="text-lg font-semibold text-ink">{t('overview.title')}</Text>

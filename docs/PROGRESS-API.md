@@ -44,8 +44,8 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 | Home | `get-cms-pages?slug=` | GET | CMS page sections |
 | Navbar | `get-navigation-menu?location=` | GET | Menus |
 | Navbar | `get-product-attributes` | GET | Product attributes |
-| Order | `get-orders` | GET | Order list with paging and status filter. Used by `app/orders/index.tsx`. `app/orders/[id].tsx` reads the order from this cached list first. |
-| Order | `get-orders?order_id=` | GET | Track one order. `app/orders/[id].tsx` falls back to it when the order is not in the cached list. The slice sends GET with a body; check this against the live API. |
+| Order | `get-orders` | GET | Order list with paging and status filter. Plain GET with no body; `customer_id` goes in the query string, like the web's `appendCustomerIdParam`. (A body on GET made React Native's fetch throw, so order history never loaded.) Used by `app/orders/index.tsx`. `app/orders/[id].tsx` reads the order from this cached list first. |
+| Order | `get-orders?order_id=` | GET | Track one order. `app/orders/[id].tsx` falls back to it when the order is not in the cached list. Plain GET; `customer_id` is in the query string. |
 | Order | `create-order` | POST | Place an order |
 | Order | `get-orders` (return/cancel) | POST | Return or cancel. Check: the web uses a different endpoint for this. |
 | Payment | `get-payment-methods` | GET | Payment methods |
@@ -53,7 +53,7 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 | Products | `get-menu-items?id=` | GET | Product details (`useGetMenuItemQuery`, first item of `data`) |
 | Profile | `get-customer` | GET | Profile |
 | Profile | `update-customer-profile` | POST | Edit profile, remove avatar |
-| Profile | `upload-avatar` | POST (FormData) | Avatar |
+| Profile | `upload-avatar` | POST (JSON `{ image_base64 }`, a full `data:image/...;base64,` URL, like the web) | Avatar |
 | Profile | `delete-account` | POST | Delete account |
 | Search | `storefront-search` (`action`: `search`, `trending`, `recent`) | POST | Search. `SearchSlice` uses the shared normalizer in `src/lib/searchQuery.ts`. Not used by a screen yet: the search suggestions use `get-category-products?q=&per_page=6`. |
 
@@ -91,5 +91,7 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 - `CartSlice` exports `CartItem` and `CartResponse`. `CartItem` now has optional `price` and `variations` (copy type). These two fields are not yet checked against a real `cart/get` response.
 
 None of these were tested against the live API yet.
+- 2026-12-22: `get-customer` returns `name` and `phone` (not `full_name` / `phone_number`). The `Customer` type, Profile tab, checkout and Account screen now use `name` and `phone`. `update-customer-profile` gets `{ name, email }`, with `email: null` when empty, like the web.
+- 2026-12-22: `ProfileSlice` no longer adds `?tenant_id=` to its URLs (`get-customer`, `update-customer-profile`, `upload-avatar`, `delete-account`), to match the web `ProfileSlice`. `baseQuery` already sends the `tenant_id` header.
 - 2026-12-22: `app/rewards.tsx` reads `next_tier` from `get-customer-tier` and `gift_card.is_fully_used` from `get-loyalty-transactions`, like the web. Neither field is in `src/types/index.ts` yet; check them against a real response. Points come from `customer.loyalty_points` in `get-customer`.
 - 2026-12-21: the checkout screen uses `get-payment-methods`, `get-delivery-locations`, `get-public-branches`, `customer-addresses`, `calculate-shipping`, `create-order` and `create-payment`. `PaymentSlice.ts` now exports its `PaymentMethod` type (type only, no behaviour change). The `AddressesSlice` and `Address` types were fixed earlier to match the real response.

@@ -24,7 +24,7 @@ export function SearchScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-page">
       <View className="gap-4 px-4 pb-3 pt-2">
         <Text className="text-2xl font-bold text-ink">{t('search.title')}</Text>
-        <View className="flex-row items-center gap-2 rounded-full border border-line bg-white px-4">
+        <View className="flex-row items-center gap-2 rounded-full border border-line bg-background px-4">
           <Ionicons name="search" size={18} color="#747982" />
           <TextInput
             value={query}

@@ -38,7 +38,7 @@ Rules for every AI agent or developer who changes this project. Read this file b
 | react-native-webview | `14.0.1` |
 | @expo/vector-icons | `^15.0.2` |
 | lucide-react-native | `^1.94.0` |
-| expo-* modules (including `expo-clipboard ~58.0.4`) | `~58.x`, as `npx expo install` picks them |
+| expo-* modules (including `expo-clipboard ~58.0.4`, `expo-image-picker ~58.0.10`) | `~58.x`, as `npx expo install` picks them |
 | eslint / eslint-config-expo | `^9.0.0` / `~58.0.4` (flat config) |
 
 `package.json` is the source of truth. If this table and `package.json` disagree, trust `package.json` and fix this table.
@@ -132,7 +132,7 @@ docs/                     Project docs (keep them updated, see section 8)
 
 ### Storage
 - Keep tokens in `expo-secure-store` (key `access_token`). Use the helpers in `src/lib/sessionStorage.ts`.
-- Keep other local values in AsyncStorage. These keys are in use: `app_locale`, `session_id`, `customer_id`.
+- Keep other local values in AsyncStorage. These keys are in use: `app_locale`, `app_theme`, `session_id`, `customer_id`.
 - redux-persist does not save API caches. Its whitelist is empty, so add a key there only for real local state.
 
 ### Forms

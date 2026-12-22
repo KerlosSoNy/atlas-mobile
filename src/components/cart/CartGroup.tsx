@@ -15,7 +15,7 @@ export function CartGroup({ group, alone }: { group: CartSplit; alone: boolean }
   const fee = group.deliveryFee === null ? t('atCheckout') : group.deliveryFee === 0 ? t('free') : t('price', { amount: formatMoney(group.deliveryFee) });
 
   return (
-    <View className="rounded-2xl border border-line bg-white p-4">
+    <View className="rounded-2xl border border-line bg-background p-4">
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen((v) => !v)} className="flex-row items-center gap-2">
         <Ionicons name={group.type === 'soft' ? 'flash-outline' : 'car-outline'} size={20} color="#D7141A" />
         <Text className="flex-1 text-base font-bold text-ink">{t(`${group.type}.title`)}</Text>

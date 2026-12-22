@@ -19,7 +19,7 @@ export default function SignInScreen() {
   };
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white">
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-background">
       <View className="flex-row justify-end px-4 pt-2">
         <Pressable accessibilityRole="button" accessibilityLabel={t('close')} onPress={close} hitSlop={12}>
           <Ionicons name="close" size={26} color="#101828" />

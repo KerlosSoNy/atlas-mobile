@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, Alert, Pressable } from 'react-native';
+import { View, Text, ScrollView, ActivityIndicator, Alert, Pressable, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { Image } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
 import { pushOnce } from '@/lib/navigation';
 
 import { BackHeader } from '@/components/BackHeader';
 import { Button } from '@/components/Button';
-import { Input } from '@/components/Input';
+import { Toast } from '@/components/Toast';
 import { useIsSignedIn } from '@/hooks/useIsSignedIn';
 import { LogoutButton } from '@/components/auth/LogoutButton';
 import {
@@ -17,279 +19,292 @@ import {
   useUpdateProfileAvatarMutation,
   useDeleteProfileMutation,
 } from '@/redux/slices/ProfileSlice';
-import { Image } from 'expo-image';
+import type { Customer } from '@/types';
 
+// Same limits as the web AccountDetails: JPG or PNG, up to 5 MB.
+const MAX_BYTES = 5 * 1024 * 1024;
+const TYPES = ['image/jpeg', 'image/png'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type ToastState = { message: string; type: 'success' | 'error' };
+type ShowToast = (message: string, type: 'success' | 'error') => void;
+
+function errorMessage(err: unknown): string | undefined {
+  const data = (err as { data?: { message?: unknown } } | undefined)?.data;
+  return typeof data?.message === 'string' && data.message ? data.message : undefined;
+}
 
 export default function AccountScreen() {
   const { t } = useTranslation('dashboard');
-  const router = useRouter();
+  const { t: tc } = useTranslation('common');
   const signedIn = useIsSignedIn();
+  const { data, isLoading, isError, refetch } = useGetProfileQuery(undefined, { skip: !signedIn });
 
-  // Fetch customer profile
-  const { data, isLoading, isError } = useGetProfileQuery(undefined, {
-    skip: !signedIn,
-  });
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const showToast: ShowToast = (message, type) => setToast({ message, type });
 
-  // Mutate profile
-  const [updateProfile, { isLoading: isSaving }] = useUpdateProfileMutation();
-
-  // Mutate avatar
-  const [, { isLoading: isUploading }] = useUpdateProfileAvatarMutation();
-
-  // Delete account
-  const [deleteAccount, { isLoading: isDeleting }] = useDeleteProfileMutation();
-
-  // Form state - initialized from profile data
-  const [name, setName] = useState<string>(data?.customer?.full_name ?? '');
-  const [email, setEmail] = useState<string>(data?.customer?.email ?? '');
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
-
-  // Derived state
   const customer = data?.customer;
-  const avatar = data?.customer?.avatar_url ?? null;
-  const profileData = data?.customer;
-  const dirty = name !== (profileData?.full_name ?? '') || email !== (profileData?.email ?? '');
 
-  // Update form state when profile data changes (e.g., after successful save or password reset)
-  const updateFormFromProfile = React.useCallback(() => {
-    if (profileData) {
-      setName(profileData.full_name ?? '');
-      setEmail(profileData.email ?? '');
-      setErrors({});
-    }
-  }, [profileData]);
-
-  // Loading states
-  if (signedIn === null) {
-    return (
-      <SafeAreaView className="flex-1 bg-page">
-        <BackHeader title={t('account.title')} />
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#D7141A" />
+  let body: React.ReactNode;
+  if (signedIn === null || (signedIn && isLoading)) {
+    body = (
+      <View className="flex-1 items-center justify-center">
+        <ActivityIndicator color="#D7141A" />
+      </View>
+    );
+  } else if (!signedIn) {
+    body = (
+      <View className="flex-1 items-center justify-center px-6">
+        <Ionicons name="lock-closed-outline" size={40} color="#9DA0A7" />
+        <Text className="mt-3 text-center text-muted">{t('account.private')}</Text>
+        <View className="mt-4 w-full">
+          <Button title={t('account.signIn')} onPress={() => pushOnce('/sign-in')} />
         </View>
-      </SafeAreaView>
+      </View>
     );
+  } else if (isError || !customer) {
+    body = (
+      <View className="flex-1 items-center justify-center px-6">
+        <Text className="text-center text-muted">{t('account.errors.loadProfile')}</Text>
+        <Pressable onPress={() => { refetch(); }} className="mt-4 rounded-lg bg-primary px-5 py-2.5">
+          <Text className="font-semibold text-white">{tc('retry')}</Text>
+        </Pressable>
+      </View>
+    );
+  } else {
+    body = <AccountForm key={customer.id} customer={customer} showToast={showToast} />;
   }
-
-  if (!signedIn) {
-    return (
-      <SafeAreaView className="flex-1 bg-page">
-        <BackHeader title={t('account.title')} />
-        <View className="flex-1 items-center justify-center px-4">
-          <Ionicons name="lock-closed" size={64} color="#6B7280" className="mb-4" />
-          <Text className="text-ink text-lg font-medium text-center mb-2">
-            {t('account.personalText')}
-          </Text>
-          <Text className="text-muted text-base text-center mb-6">
-            {t('account.signIn')}
-          </Text>
-          <Button
-            title={t('account.signIn')}
-            onPress={() => pushOnce('/sign-in')}
-          />
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <SafeAreaView className="flex-1 bg-page">
-        <BackHeader title={t('account.title')} />
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#D7141A" />
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  if (isError || !customer) {
-    return (
-      <SafeAreaView className="flex-1 bg-page">
-        <BackHeader title={t('account.title')} />
-        <View className="flex-1 items-center justify-center px-4">
-          <Ionicons name="alert-circle" size={64} color="#EF4444" className="mb-4" />
-          <Text className="text-ink text-lg font-medium text-center mb-2">
-            {t('account.errors.loadProfile')}
-          </Text>
-          <Text className="text-muted text-base text-center mb-6">
-            {t('account.errors.loadProfile')}
-          </Text>
-          <Button
-            title={t('account.errors.loadProfile')}
-            onPress={() => {}}
-          />
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  const handleSave = async () => {
-    const next: typeof errors = {};
-    if (name.trim().length < 2) next.name = t('account.errors.name');
-    if (email && !EMAIL_RE.test(email.trim())) next.email = t('account.errors.email');
-    setErrors(next);
-
-    if (Object.keys(next).length) return;
-
-    try {
-      await updateProfile({
-        full_name: name.trim(),
-        email: email.trim() || undefined,
-      }).unwrap();
-      Alert.alert(t('account.saved'), t('account.saved'));
-      updateFormFromProfile();
-    } catch (err: any) {
-      Alert.alert(t('account.saveFailed'), err?.data?.message || t('account.saveFailed'));
-    }
-  };
-
-  const handleAvatarUpload = () => {
-    // Note: Full avatar upload requires expo-image-picker or similar
-    // For now, show a message explaining how to upload
-    Alert.alert(
-      t('account.photoTitle'),
-      t('account.photoText'),
-      [
-        { text: t('account.cancel'), style: 'cancel' },
-        {
-          text: t('account.upload'),
-          onPress: () => {
-            // This would open the image picker
-            // For now, we'll need to install expo-image-picker
-            Alert.alert(t('account.uploadMessage'), '');
-          }
-        }
-      ]
-    );
-  };
-
-  const isSavingOrUploading = isSaving || isUploading;
 
   return (
-    <SafeAreaView className="flex-1 bg-page">
+    <SafeAreaView className="flex-1 bg-background" edges={['top']}>
       <BackHeader title={t('account.title')} />
-      <ScrollView className="flex-1 px-4">
-        {/* Personal Information Section */}
-        <View className="pt-6 pb-4 border-b border-line">
-          <Text className="text-ink text-2xl font-bold text-center">{t('account.title')}</Text>
-        </View>
+      {body}
+      <Toast
+        message={toast?.message ?? ''}
+        type={toast?.type ?? 'success'}
+        visible={!!toast}
+        onVisibleChange={(v) => { if (!v) setToast(null); }}
+      />
+    </SafeAreaView>
+  );
+}
 
-        <View className="py-4">
-          <Text className="text-ink font-semibold mb-3">{t('account.personalTitle')}</Text>
-          <Text className="text-muted text-sm mb-4">{t('account.personalText')}</Text>
+function AccountForm({ customer, showToast }: { customer: Customer; showToast: ShowToast }) {
+  const { t } = useTranslation('dashboard');
+  const router = useRouter();
+  const [updateProfile, { isLoading: saving }] = useUpdateProfileMutation();
+  const [deleteAccount, { isLoading: deleting }] = useDeleteProfileMutation();
 
-          <View className="space-y-3">
-            <View>
-              <Text className="text-muted text-xs mb-1">{t('account.name')}</Text>
-              <Input
-                value={name}
-                onChangeText={setName}
-                placeholder={t('account.name')}
-                error={errors.name}
-              />
+  const [name, setName] = useState(customer.name ?? '');
+  const [email, setEmail] = useState(customer.email ?? '');
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+
+  const dirty = name.trim() !== (customer.name ?? '').trim() || email.trim() !== (customer.email ?? '').trim();
+  const canSubmit = dirty && !saving;
+
+  const onCancel = () => {
+    setName(customer.name ?? '');
+    setEmail(customer.email ?? '');
+    setErrors({});
+  };
+
+  const onSave = async () => {
+    const next: { name?: string; email?: string } = {};
+    if (!name.trim()) next.name = t('account.errors.name');
+    if (email.trim() && !EMAIL_RE.test(email.trim())) next.email = t('account.errors.email');
+    setErrors(next);
+    if (next.name || next.email) return;
+    try {
+      await updateProfile({ name: name.trim(), email: email.trim() || null }).unwrap();
+      showToast(t('account.saved'), 'success');
+    } catch (err) {
+      showToast(errorMessage(err) ?? t('account.saveFailed'), 'error');
+    }
+  };
+
+  const onDelete = () => {
+    Alert.alert(t('account.deleteAccountTitle'), t('account.deleteAccountConfirm'), [
+      { text: t('account.cancel'), style: 'cancel' },
+      {
+        text: t('account.deleteAccount'),
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteAccount().unwrap();
+            router.replace('/sign-in');
+          } catch {
+            showToast(t('account.deleteAccountFailed'), 'error');
+          }
+        },
+      },
+    ]);
+  };
+
+  return (
+    <ScrollView className="flex-1 bg-page" contentContainerClassName="p-4 pb-10" keyboardShouldPersistTaps="handled">
+      <View className="rounded-2xl border border-line bg-background">
+        <View className="p-4">
+          <Text className="text-lg font-bold text-ink">{t('account.personalTitle')}</Text>
+          <Text className="mt-1 text-sm text-muted">{t('account.personalText')}</Text>
+
+          <AvatarUpload avatarUrl={customer.avatar_url ?? null} showToast={showToast} />
+
+          <Field label={t('account.name')} error={errors.name}>
+            <TextInput
+              value={name}
+              onChangeText={setName}
+              className="rounded-lg border border-line bg-background px-3 py-3 text-ink"
+              autoCapitalize="words"
+            />
+          </Field>
+
+          <Field label={t('account.phone')} hint={t('account.phoneHint')}>
+            <View className="rounded-lg border border-line bg-surface px-3 py-3">
+              <Text className="text-hard-copy" style={{ direction: 'ltr', textAlign: 'left' }}>
+                {customer.phone ?? ''}
+              </Text>
             </View>
+          </Field>
 
-            <View>
-              <Text className="text-muted text-xs mb-1">{t('account.phone')}</Text>
-              <View className="bg-surface border border-line rounded-xl p-3">
-                <Text className="text-ink">{customer.phone_number}</Text>
-              </View>
-            </View>
-
-            <View>
-              <Text className="text-muted text-xs mb-1">{t('account.email')}</Text>
-              <Input
+          <Field label={t('account.email')} error={errors.email}>
+            <View className="flex-row items-center rounded-lg border border-line bg-background px-3">
+              <Ionicons name="mail-outline" size={18} color="#9DA0A7" />
+              <TextInput
                 value={email}
                 onChangeText={setEmail}
-                placeholder={t('account.email')}
+                placeholder="example@info.com"
+                placeholderTextColor="#9DA0A7"
                 keyboardType="email-address"
-                error={errors.email}
+                autoCapitalize="none"
+                autoCorrect={false}
+                className="flex-1 py-3 ps-2 text-ink"
               />
             </View>
-          </View>
+          </Field>
         </View>
 
-        {/* Profile Photo Section */}
-        <View className="py-4 border-b border-line">
-          <Text className="text-ink font-semibold mb-3">{t('account.photoTitle')}</Text>
-          <Text className="text-muted text-sm mb-4">{t('account.photoText')}</Text>
-
-          <Pressable onPress={handleAvatarUpload} className="bg-surface border border-line rounded-xl p-4 items-center">
-            {avatar ? (
-              <Image
-                source={{ uri: avatar }}
-                style={{ width: 80, height: 80, borderRadius: 40 }}
-                contentFit="cover"
-              />
-            ) : (
-              <View className="w-20 h-20 rounded-full bg-muted items-center justify-center">
-                <Ionicons name="person" size={40} color="#6B7280" />
-              </View>
-            )}
-            <View className="mt-3">
-              <Text className="text-muted text-sm">{isSavingOrUploading ? t('account.saving') : t('account.upload')}</Text>
-            </View>
-            <Text className="text-muted text-xs mt-1">{t('account.photoRules')}</Text>
-          </Pressable>
-        </View>
-
-        {/* Save Buttons */}
-        <View className="py-4">
-          <Button
-            title={t('account.save')}
-            onPress={handleSave}
-            disabled={!dirty || isLoading || isSavingOrUploading}
-          />
-        </View>
-
-        {/* Privacy Note */}
-        <View className="py-4 border-b border-line">
-          <Text className="text-muted text-xs text-center px-4">
-            {t('account.private')}
-          </Text>
-        </View>
-
-        {/* Delete Account Button */}
-        <View className="py-4 border-b border-line">
+        <View className="flex-row gap-3 border-t border-line p-4">
           <Pressable
-            onPress={() => {
-              Alert.alert(
-                t('account.deleteAccountTitle'),
-                t('account.deleteAccountText'),
-                [
-                  { text: t('account.cancel'), style: 'cancel' },
-                  {
-                    text: t('account.deleteAccountConfirm'),
-                    style: 'destructive',
-                    onPress: async () => {
-                      try {
-                        await deleteAccount().unwrap();
-                        Alert.alert(t('account.deleteAccountDeleted'), t('account.accountDeleted'));
-                        router.replace('/sign-in');
-                      } catch (err: any) {
-                        Alert.alert(t('account.deleteAccountFailed'), err?.data?.message || t('account.deleteAccountFailed'));
-                      }
-                    },
-                  },
-                ]
-              );
-            }}
-            disabled={isDeleting}
-            className="py-2"
+            onPress={onCancel}
+            disabled={!dirty || saving}
+            className={`flex-1 items-center rounded-lg border border-red-soft-line bg-red-soft py-3 ${!dirty || saving ? 'opacity-50' : ''}`}
           >
-            <Text className={`text-base font-medium ${isDeleting ? 'text-muted' : 'text-red-600'}`}>
-              {isDeleting ? t('account.deleting') : t('account.deleteAccount')}
-            </Text>
+            <Text className="font-semibold text-primary">{t('account.cancel')}</Text>
+          </Pressable>
+          <Pressable
+            onPress={onSave}
+            disabled={!canSubmit}
+            className={`flex-1 items-center rounded-lg bg-primary py-3 ${!canSubmit ? 'opacity-50' : ''}`}
+          >
+            <Text className="font-semibold text-white">{saving ? t('account.saving') : t('account.save')}</Text>
           </Pressable>
         </View>
+      </View>
 
-        {/* Logout Button */}
-        <View className="py-4">
-          <LogoutButton />
+      <Pressable onPress={onDelete} disabled={deleting} className="mt-6 flex-row items-center gap-2 self-start">
+        <Ionicons name="trash-outline" size={18} color="#D7141A" />
+        <Text className="font-semibold text-primary">
+          {deleting ? t('account.deleting') : t('account.deleteAccount')}
+        </Text>
+      </Pressable>
+      <Text className="mt-1 text-sm text-muted">{t('account.deleteAccountText')}</Text>
+
+      <View className="mt-6">
+        <LogoutButton />
+      </View>
+    </ScrollView>
+  );
+}
+
+function AvatarUpload({ avatarUrl, showToast }: { avatarUrl: string | null; showToast: ShowToast }) {
+  const { t } = useTranslation('dashboard');
+  const [upload, { isLoading: uploading }] = useUpdateProfileAvatarMutation();
+  const [preview, setPreview] = useState<string | null>(avatarUrl);
+
+  const pick = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+      base64: true,
+    });
+    if (result.canceled) return;
+    const asset = result.assets[0];
+    if (!asset?.base64) {
+      showToast(t('account.photoFailed'), 'error');
+      return;
+    }
+    const mime = asset.mimeType ?? 'image/jpeg';
+    if (!TYPES.includes(mime)) {
+      showToast(t('account.photoType'), 'error');
+      return;
+    }
+    const size = asset.fileSize ?? Math.floor((asset.base64.length * 3) / 4);
+    if (size > MAX_BYTES) {
+      showToast(t('account.photoSize'), 'error');
+      return;
+    }
+    const dataUrl = `data:${mime};base64,${asset.base64}`;
+    const previous = preview;
+    setPreview(dataUrl);
+    try {
+      await upload(dataUrl).unwrap();
+      showToast(t('account.photoSaved'), 'success');
+    } catch {
+      setPreview(previous);
+      showToast(t('account.photoFailed'), 'error');
+    }
+  };
+
+  return (
+    <View className="mt-4">
+      <Text className="mb-1 font-semibold text-ink">{t('account.photoTitle')}</Text>
+      <Text className="mb-2 text-sm text-muted">{t('account.photoText')}</Text>
+      <View className="flex-row items-center gap-3 rounded-xl border border-dashed border-muted bg-surface p-3">
+        <View className="size-11 items-center justify-center overflow-hidden rounded-full bg-background">
+          {preview ? (
+            <Image source={{ uri: preview }} style={{ width: 44, height: 44 }} contentFit="cover" />
+          ) : (
+            <Ionicons name="person-outline" size={22} color="#9DA0A7" />
+          )}
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        <View className="flex-1">
+          <Text className="font-semibold text-ink">{t('account.dragTitle')}</Text>
+          <Text className="text-xs text-muted">{t('account.dragText')}</Text>
+        </View>
+        <Pressable
+          onPress={pick}
+          disabled={uploading}
+          className={`rounded-lg bg-primary px-3 py-2 ${uploading ? 'opacity-50' : ''}`}
+        >
+          <Text className="text-sm font-semibold text-white">
+            {uploading ? t('account.uploading') : t('account.upload')}
+          </Text>
+        </Pressable>
+      </View>
+      <Text className="mt-1 text-xs text-muted">{t('account.photoRules')}</Text>
+    </View>
+  );
+}
+
+function Field({
+  label,
+  error,
+  hint,
+  children,
+}: {
+  label: string;
+  error?: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <View className="mt-4">
+      <Text className="mb-1.5 font-semibold text-ink">{label}</Text>
+      {children}
+      {error ? <Text className="mt-1 text-sm text-primary">{error}</Text> : null}
+      {hint ? <Text className="mt-1 text-xs text-muted">{hint}</Text> : null}
+    </View>
   );
 }

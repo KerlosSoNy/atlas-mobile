@@ -36,7 +36,7 @@ export function LogoutButton() {
       accessibilityRole="button"
       disabled={busy}
       onPress={logout}
-      className="flex-row items-center gap-3 rounded-2xl border border-line bg-white px-4 py-4"
+      className="flex-row items-center gap-3 rounded-2xl border border-line bg-background px-4 py-4"
     >
       <Ionicons
         name="log-out-outline"
