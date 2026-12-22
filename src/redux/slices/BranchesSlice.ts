@@ -1,5 +1,5 @@
 // Atlas Mobile - BranchesSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/BranchesSlice.tsx
+// Migrated from ../atlas/src/redux/slices/BranchesSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';

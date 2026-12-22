@@ -1,5 +1,5 @@
 // Atlas Mobile - CartSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/CartSlice.tsx
+// Migrated from ../atlas/src/redux/slices/CartSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';
@@ -66,7 +66,7 @@ export const CartSlice = createApi({
         };
       },
     }),
-    addToCart: builder.mutation<CartResponse, { product_id: string; quantity?: number; variations?: any; modifiers?: any }>({
+    addToCart: builder.mutation<CartResponse, { product_id: string; quantity?: number; variations?: unknown; modifiers?: unknown }>({
       invalidatesTags: ['Cart'],
       async query({ product_id, quantity = 1, variations = [], modifiers }) {
         const customerId = await getCustomerId();
@@ -139,7 +139,7 @@ export const CartSlice = createApi({
         method: 'GET',
       }),
     }),
-    submitCampaign: builder.mutation<any, { cart_items: any[]; subtotal: number }>({
+    submitCampaign: builder.mutation<unknown, { cart_items: unknown[]; subtotal: number }>({
       async query({ cart_items, subtotal }) {
         const customerId = await getCustomerId();
         const context = await withAcquisitionContext({
@@ -155,9 +155,9 @@ export const CartSlice = createApi({
         };
       },
     }),
-    CalculateShipping: builder.mutation<any, { cart_items?: any[]; zone_id?: string; sub_zone_id?: string; address_id?: string; subtotal: number }>({
+    CalculateShipping: builder.mutation<{ delivery_fee?: number }, { cart_items?: unknown[]; zone_id?: string; sub_zone_id?: string; address_id?: string; subtotal: number }>({
       async query({ cart_items, zone_id, sub_zone_id, address_id, subtotal }) {
-        const body: any = {
+        const body: Record<string, unknown> = {
           tenant_id: TENANT_ID,
           order_type: 'delivery',
           subtotal,

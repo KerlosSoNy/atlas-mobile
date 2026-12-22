@@ -1,5 +1,5 @@
 // Atlas Mobile - Acquisition Utilities
-// Migrated from /Users/kero/Work/o-projects/atlas/src/lib/acquisition.ts
+// Migrated from ../atlas/src/lib/acquisition.ts
 // Adapted for React Native mobile with AsyncStorage
 
 import AsyncStorage from '@react-native-async-storage/async-storage';

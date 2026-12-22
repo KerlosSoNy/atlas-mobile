@@ -1,5 +1,5 @@
 // Atlas Mobile - SearchSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/SearchSlice.tsx
+// Migrated from ../atlas/src/redux/slices/SearchSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';

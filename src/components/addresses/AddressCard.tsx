@@ -35,7 +35,7 @@ export function AddressCard({ item, onEdit, onDelete }: Props) {
             <Ionicons name="create-outline" size={20} color={colors.ink} />
           </Pressable>
           <Pressable className="p-2" onPress={() => onDelete(item.id)} accessibilityLabel={t('addresses.delete')}>
-            <Ionicons name="trash-outline" size={20} color="#EF4444" />
+            <Ionicons name="trash-outline" size={20} color={colors.danger} />
           </Pressable>
         </View>
       </View>

@@ -87,9 +87,9 @@ export default function PaymentResult() {
 
   const icon =
     outcome === 'confirmed' ? (
-      <Ionicons name="checkmark-circle" size={64} color="#10B981" />
+      <Ionicons name="checkmark-circle" size={64} color={colors.success} />
     ) : outcome === 'failed' ? (
-      <Ionicons name="close-circle" size={64} color="#EF4444" />
+      <Ionicons name="close-circle" size={64} color={colors.danger} />
     ) : outcome === 'missing' ? (
       <Ionicons name="help-circle" size={64} color={colors.muted} />
     ) : outcome === 'pending' ? (

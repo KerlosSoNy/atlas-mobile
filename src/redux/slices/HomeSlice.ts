@@ -1,5 +1,5 @@
 // Atlas Mobile - HomeSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/HomeSlice.tsx
+// Migrated from ../atlas/src/redux/slices/HomeSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';

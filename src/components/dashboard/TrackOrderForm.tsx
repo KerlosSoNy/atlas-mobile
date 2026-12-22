@@ -9,10 +9,6 @@ import { Input } from '@/components/Input';
 import { PhoneInput } from '@/components/PhoneInput';
 import { useThemeColors } from '@/lib/theme';
 
-// The theme has no success/error colour tokens yet, so these icons keep their hex values.
-const SUCCESS = '#10B981';
-const ERROR = '#EF4444';
-
 type Props = {
   /** Order number to look up at once (e.g. from a `?order=` link). */
   initialOrder?: string;
@@ -74,7 +70,7 @@ export function TrackOrderForm({ initialOrder = '', onClose }: Props) {
   if (submitted && isError) {
     return (
       <View className="flex-1 items-center justify-center px-4">
-        <Ionicons name="alert-circle" size={64} color={ERROR} className="mb-4" />
+        <Ionicons name="alert-circle" size={64} color={colors.danger} className="mb-4" />
         <Text className="mb-2 text-center text-lg font-medium text-ink">{t('errors.notFound')}</Text>
         <Text className="mb-6 text-center text-base text-muted">{t('errors.failed')}</Text>
         <Button title={t('close')} onPress={handleClose} />
@@ -85,7 +81,7 @@ export function TrackOrderForm({ initialOrder = '', onClose }: Props) {
   if (order) {
     return (
       <View className="flex-1 items-center justify-center px-4">
-        <Ionicons name="checkmark-circle" size={64} color={SUCCESS} className="mb-4" />
+        <Ionicons name="checkmark-circle" size={64} color={colors.success} className="mb-4" />
         <Text className="mb-2 text-2xl font-bold text-ink">{t('title')}</Text>
         <Text className="mb-8 text-center text-base text-muted">{t('text')}</Text>
 

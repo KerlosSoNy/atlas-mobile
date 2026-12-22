@@ -55,7 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
     ghost: {},
     danger: {},
   }[variant];
-  const variantTextColor = variant === 'secondary' ? colors.ink : variant === 'outline' || variant === 'ghost' ? colors.primary : '#FFFFFF';
+  const variantTextColor = variant === 'secondary' ? colors.ink : variant === 'outline' || variant === 'ghost' ? colors.primary : colors.onPrimary;
 
   const handlePress = async () => {
     if (!disabled && !loading) {
@@ -89,7 +89,7 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <ActivityIndicator
           size="small"
-          color={variant === 'primary' ? '#FFFFFF' : colors.primary}
+          color={variant === 'primary' ? colors.onPrimary : colors.primary}
         />
       ) : (
         <View style={styles.buttonContent}>
@@ -97,7 +97,7 @@ export const Button: React.FC<ButtonProps> = ({
             <Ionicons
               name={icon}
               size={size === 'lg' ? 20 : size === 'md' ? 18 : 16}
-              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : colors.primary}
+              color={variant === 'primary' || variant === 'danger' ? colors.onPrimary : colors.primary}
               style={styles.iconLeft}
             />
           )}
@@ -106,7 +106,7 @@ export const Button: React.FC<ButtonProps> = ({
             <Ionicons
               name={icon}
               size={size === 'lg' ? 20 : size === 'md' ? 18 : 16}
-              color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : colors.primary}
+              color={variant === 'primary' || variant === 'danger' ? colors.onPrimary : colors.primary}
               style={styles.iconRight}
             />
           )}

@@ -181,6 +181,7 @@ export function CompareSection({ content }: { content: Compare }) {
 
 /** The print-store row. The store finder (form + map) is not ported yet: only the intro and steps show. */
 export function PrintStore(p: { eyebrow?: string; title: string; subtitle?: string; steps: string[] }) {
+  const colors = useThemeColors();
   return (
     <View className="gap-3 px-4 py-6">
       <Eyebrow text={p.eyebrow} />
@@ -188,7 +189,7 @@ export function PrintStore(p: { eyebrow?: string; title: string; subtitle?: stri
       {p.subtitle ? <Text className="text-sm leading-5 text-muted">{p.subtitle}</Text> : null}
       {p.steps.map((s, i) => (
         <View key={i} className="flex-row items-center gap-2">
-          <Ionicons name="checkmark-circle" size={18} color="#02AF66" />
+          <Ionicons name="checkmark-circle" size={18} color={colors.green} />
           <Text className="flex-1 text-sm text-ink">{s}</Text>
         </View>
       ))}

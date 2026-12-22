@@ -36,7 +36,7 @@ export function RewardsActivity({ coupons }: { coupons: Coupon[] }) {
         shown.map((c) => (
           <View key={c.id} className={`flex-row items-start gap-3 rounded-xl p-3 ${c.active ? 'bg-red-soft' : 'bg-page'}`}>
             <View className={`h-10 w-10 items-center justify-center rounded-full ${c.active ? 'bg-primary' : 'bg-line'}`}>
-              <Ionicons name="ticket-outline" size={20} color={c.active ? '#FFFFFF' : colors.muted} />
+              <Ionicons name="ticket-outline" size={20} color={c.active ? colors.onPrimary : colors.muted} />
             </View>
             <View className="flex-1">
               <Text className={`text-sm font-bold ${c.active ? 'text-ink' : 'text-muted'}`} numberOfLines={2}>

@@ -72,7 +72,7 @@ function OrderDetail({ order }: { order: OrderView }) {
       {/* Header */}
       <View className="flex-row items-center gap-3">
         <View className="h-12 w-12 items-center justify-center rounded-full bg-green-soft">
-          <Ionicons name="checkmark" size={24} color="#02AF66" />
+          <Ionicons name="checkmark" size={24} color={colors.green} />
         </View>
         <View className="flex-1">
           <Text className="text-base font-bold text-ink">
@@ -108,7 +108,7 @@ function OrderDetail({ order }: { order: OrderView }) {
                   <Ionicons
                     name={STEP_ICONS[key]}
                     size={18}
-                    color={first && reached ? '#FFFFFF' : reached ? colors.primary : colors.muted}
+                    color={first && reached ? colors.onPrimary : reached ? colors.primary : colors.muted}
                   />
                 </View>
                 <Text

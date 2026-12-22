@@ -49,7 +49,7 @@ export const Input: React.FC<InputProps> = ({
           <Ionicons
             name={leftIcon}
             size={20}
-            color={error ? '#FF3B30' : colors.muted}
+            color={error ? colors.danger : colors.muted}
             style={styles.leftIcon}
           />
         )}
@@ -79,7 +79,7 @@ export const Input: React.FC<InputProps> = ({
             <Ionicons
               name={rightIcon}
               size={20}
-              color={error ? '#FF3B30' : colors.muted}
+              color={error ? colors.danger : colors.muted}
             />
           </TouchableOpacity>
         )}

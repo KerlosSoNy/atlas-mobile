@@ -184,7 +184,7 @@ export default function AddressesScreen() {
           onPress={openAdd}
           accessibilityLabel={t('addresses.add')}
         >
-          <Ionicons name="add" size={28} color="#FFFFFF" />
+          <Ionicons name="add" size={28} color={colors.onPrimary} />
         </Pressable>
       ) : null}
 

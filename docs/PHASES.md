@@ -1,6 +1,6 @@
 # Atlas Mobile: Build Phases
 
-The build plan, based on [MIGRATION_PLAN.md](../MIGRATION_PLAN.md), with the status of each step. The web's [PHASES.md](../../atlas/docs/PHASES.md) shows how the same features were built there.
+The build plan, with the status of each step. The web's [PHASES.md](../../atlas/docs/PHASES.md) shows how the same features were built there.
 See also: [SETUP.md](SETUP.md) · [PROGRESS-UI.md](PROGRESS-UI.md) · [PROGRESS-API.md](PROGRESS-API.md)
 
 **Last checked:** 2026-12-22 (Cairo)

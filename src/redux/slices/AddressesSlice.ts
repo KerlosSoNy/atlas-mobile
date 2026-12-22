@@ -1,5 +1,5 @@
 // Atlas Mobile - AddressesSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/AddressesSlice.tsx
+// Migrated from ../atlas/src/redux/slices/AddressesSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';

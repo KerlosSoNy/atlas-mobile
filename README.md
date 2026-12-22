@@ -16,7 +16,6 @@ The app is in an early stage. The project setup, the API layer (RTK Query) and t
 | [docs/PROGRESS-UI.md](docs/PROGRESS-UI.md) | Each screen and what is done |
 | [docs/PROGRESS-API.md](docs/PROGRESS-API.md) | API setup, endpoints per slice, missing endpoints, known issues |
 | [docs/TESTS.md](docs/TESTS.md) | Manual test checklist |
-| [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | The original web-to-mobile plan (out of date, do not follow it) |
 
 The web project's docs (`../atlas/docs/`) are the reference for business rules and for the TheCoins backend (`THECOINS.md`, `PROGRESS-API.md`).
 
@@ -60,7 +59,7 @@ The values are read in one place, `src/config/env.ts`. There are no fallback val
 
 ## Stack
 
-Expo SDK 58 · React Native 0.88 · React 19 · TypeScript · expo-router (file-based routes in `app/`) · Redux Toolkit + RTK Query + redux-persist · NativeWind 4 (Tailwind) · i18next (English and Arabic, RTL) · expo-secure-store · expo-image · expo-image-picker · expo-clipboard · Formik + Yup · FlashList · libphonenumber-js + i18n-iso-countries (phone input with country picker).
+Expo SDK 58 · React Native 0.88 · React 19 · TypeScript · expo-router (file-based routes in `app/`) · Redux Toolkit + RTK Query + redux-persist · NativeWind 4 (Tailwind) · i18next (English and Arabic, RTL) · expo-secure-store · expo-image · expo-image-picker · expo-clipboard · expo-crypto · Formik + Yup · FlashList · libphonenumber-js + i18n-iso-countries (phone input with country picker).
 
 ## Project structure
 

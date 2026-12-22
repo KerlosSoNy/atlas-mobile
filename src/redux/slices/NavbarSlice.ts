@@ -1,5 +1,5 @@
 // Atlas Mobile - NavbarSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/NavbarSlice.tsx
+// Migrated from ../atlas/src/redux/slices/NavbarSlice.tsx
 // Adapted for React Native with expo-router
 
 import { createApi } from '@reduxjs/toolkit/query/react';

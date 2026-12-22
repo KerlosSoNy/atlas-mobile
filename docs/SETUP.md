@@ -3,7 +3,9 @@
 How to run the app, the setup problems that were fixed, and the checks that pass now.
 See also: [README](../README.md) · [PROGRESS-API.md](PROGRESS-API.md) · [PHASES.md](PHASES.md)
 
-**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `expo-image-picker` (~58.0.10) was added the same way for the profile photo upload. It works in Expo Go and needs no `app.json` plugin. `libphonenumber-js` (^1.13.19) and `i18n-iso-countries` (^7.14.0) were added with `npm install` (plain JS) for the international phone input (`src/components/PhoneInput.tsx`). `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
+**Last checked:** 2026-12-22 (Cairo). `expo-clipboard` (~58.0.4) was added with `npx expo install` for copying reward codes. `expo-image-picker` (~58.0.10) was added the same way for the profile photo upload. `expo-crypto` (~58.0.9) was added the same way for the guest `session_id` (`Crypto.randomUUID()`), because Expo Go has no `crypto.getRandomValues` and the old helper fell back to `Math.random`. `expo-checkbox` was moved from `^58.0.0` to `~58.0.2` by `npx expo install`, like the other Expo modules. It works in Expo Go and needs no `app.json` plugin. `libphonenumber-js` (^1.13.19) and `i18n-iso-countries` (^7.14.0) were added with `npm install` (plain JS) for the international phone input (`src/components/PhoneInput.tsx`). `tsc`, `expo lint`, `expo-doctor`, `expo install --check` and an iOS and Android bundle export were run. The app was **not** started on a simulator or device.
+
+**npm audit (2026-12-22):** 18 warnings (6 moderate, 12 high). All of them are in Expo's build tools (`@expo/cli`, `@expo/config-plugins`, `xcode`, `plist`, `minimatch`) or in `react-native-svg` → `css-select` → `css-what`. None is in app code that runs on the phone. npm's only fix is `npm audit fix --force`, which would move Expo down to SDK 52 and break the app, or there is no fix yet. Do not run `--force`. Plain `npm audit fix` fixes none of them, so it was not run. Check again after the next Expo SDK 58 patch release.
 
 ## Run the app
 
@@ -65,7 +67,8 @@ These were not imported anywhere in `app/` or `src/`: `axios`, `@tanstack/react-
 - `tailwind.config.js` uses `darkMode: 'class'`. Colour tokens such as `background`, `page`, `surface`, `ink`, `muted` and `line` read CSS variables from `global.css`: `:root` holds light values and `.dark:root` holds dark values.
 - Use `bg-background` for screen and card backgrounds, not `bg-white`.
 - `src/lib/theme.ts` saves the choice (`app_theme`: `system`, `light` or `dark`) and sets NativeWind `colorScheme`. `app/_layout.tsx` loads it at start.
-- Where a prop needs a raw colour (icons, `ActivityIndicator`, navigation), use `useThemeColors()` from `src/lib/theme.ts`. Status colours (red, green) and white text on primary buttons stay fixed.
+- Where a prop needs a raw colour (icons, `ActivityIndicator`, navigation), use `useThemeColors()` from `src/lib/theme.ts`. Status colours and white text on primary buttons do not change with the theme. Use `colors.danger`, `colors.success`, `colors.green` and `colors.onPrimary` for them, not hex values. Old `StyleSheet` code in `Button`, `Input`, `Toast` and `Card`, and the `CategoriesGrid` palette, still have hex values.
+- `*.tgz` (npm pack output) is in `.gitignore`. Do not commit packed archives.
 
 ## Still to do
 

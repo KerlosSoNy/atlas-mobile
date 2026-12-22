@@ -26,7 +26,7 @@ export function StepNotice({ first, onPick }: { first: CopyType; onPick: (type: 
               accessibilityRole="button"
               accessibilityState={{ selected }}
             >
-              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? (option === 'soft' ? '#FFFFFF' : colors.background) : colors.muted} />
+              <Ionicons name={option === 'soft' ? 'flash' : 'car'} size={16} color={selected ? (option === 'soft' ? colors.onPrimary : colors.background) : colors.muted} />
               <Text className={`text-sm font-semibold ${selected ? (option === 'soft' ? 'text-white' : 'text-background') : 'text-muted'}`}>{t(option === 'soft' ? 'softOption' : 'hardOption')}</Text>
             </Pressable>
           );

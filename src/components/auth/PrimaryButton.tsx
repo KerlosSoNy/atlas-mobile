@@ -1,5 +1,7 @@
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
+import { useThemeColors } from '@/lib/theme';
+
 export function PrimaryButton({
   label,
   onPress,
@@ -11,6 +13,7 @@ export function PrimaryButton({
   loading?: boolean;
   disabled?: boolean;
 }) {
+  const colors = useThemeColors();
   const off = loading || disabled;
   return (
     <Pressable
@@ -19,7 +22,7 @@ export function PrimaryButton({
       disabled={off}
       className={`h-12 flex-row items-center justify-center rounded-xl bg-primary ${off ? 'opacity-60' : ''}`}
     >
-      {loading ? <View className="me-2"><ActivityIndicator color="#FFFFFF" /></View> : null}
+      {loading ? <View className="me-2"><ActivityIndicator color={colors.onPrimary} /></View> : null}
       <Text className="text-base font-semibold text-white">{label}</Text>
     </Pressable>
   );

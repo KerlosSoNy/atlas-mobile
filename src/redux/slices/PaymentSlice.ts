@@ -1,5 +1,5 @@
 // Atlas Mobile - PaymentSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/PaymentSlice.tsx
+// Migrated from ../atlas/src/redux/slices/PaymentSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';

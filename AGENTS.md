@@ -9,7 +9,7 @@ Rules for every AI agent or developer who changes this project. Read this file b
 - The Atlas mobile app (iOS and Android), sold as **Sanuza**. It is built with Expo and React Native.
 - It is the mobile version of the web store in `../atlas` (Next.js). The two use the same backend: **TheCoins** (Supabase).
 - The business rules and backend details are in the web docs: `../atlas/docs/THECOINS.md` and `../atlas/docs/PROGRESS-API.md`. Copy the web app's behaviour. Do not make up new rules.
-- **Do not follow `MIGRATION_PLAN.md`.** It is out of date: it names RN 0.74, SDK 51, axios and the wrong API URL. The current state is in `docs/`.
+- The first migration plan (`MIGRATION_PLAN.md`) was out of date and was deleted on 2026-12-22. It is still in git history. The current state is in `docs/`.
 
 ## 2. Exact versions (do not change them)
 
@@ -39,7 +39,7 @@ Rules for every AI agent or developer who changes this project. Read this file b
 | @expo/vector-icons | `^15.0.2` |
 | lucide-react-native | `^1.94.0` |
 | libphonenumber-js / i18n-iso-countries | `^1.13.19` / `^7.14.0` (phone input with country picker) |
-| expo-* modules (including `expo-clipboard ~58.0.4`, `expo-image-picker ~58.0.10`) | `~58.x`, as `npx expo install` picks them |
+| expo-* modules (including `expo-clipboard ~58.0.4`, `expo-image-picker ~58.0.10`, `expo-crypto ~58.0.9`, `expo-checkbox ~58.0.2`) | `~58.x`, as `npx expo install` picks them |
 | eslint / eslint-config-expo | `^9.0.0` / `~58.0.4` (flat config) |
 
 `package.json` is the source of truth. If this table and `package.json` disagree, trust `package.json` and fix this table.

@@ -1,10 +1,11 @@
 // Atlas Mobile - OrderSlice
-// Migrated from /Users/kero/Work/o-projects/atlas/src/redux/slices/OrderSlice.tsx
+// Migrated from ../atlas/src/redux/slices/OrderSlice.tsx
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import baseQuery from '../baseQuery';
 import { withAcquisitionContext } from '../../lib/acquisition';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Crypto from 'expo-crypto';
 
 import { TENANT_ID } from '../../config/env';
 
@@ -111,7 +112,9 @@ export const OrderSlice = createApi({
         const customerId = await getCustomerId();
         const context = await withAcquisitionContext({
           tenant_id: TENANT_ID,
-          order_number: `ORD-${Date.now()}-${Math.floor(Math.random() * 1e9)}`,
+          // Same ORD-<time>-<number> format as the web; the number comes from a
+          // secure random source (expo-crypto) instead of Math.random.
+          order_number: `ORD-${Date.now()}-${Crypto.getRandomValues(new Uint32Array(1))[0] % 1e9}`,
           customer_id: customerId,
           ...values,
         });

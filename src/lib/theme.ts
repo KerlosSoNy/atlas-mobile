@@ -35,7 +35,16 @@ export async function setAppTheme(theme: AppTheme): Promise<void> {
 
 // Raw colours for props that cannot take a className (icons, navigation, ActivityIndicator).
 // Same values as the CSS variables in global.css.
+// Brand colours that do not change with the scheme (tailwind.config.js tokens).
+const BRAND = {
+  onPrimary: '#FFFFFF', // text and icons on bg-primary / bg-danger
+  danger: '#EF4444',
+  success: '#00A991',
+  green: '#02AF66',
+};
+
 const LIGHT = {
+  ...BRAND,
   primary: '#D7141A',
   ink: '#101828',
   muted: '#747982',
@@ -46,6 +55,7 @@ const LIGHT = {
 };
 
 const DARK: typeof LIGHT = {
+  ...BRAND,
   primary: '#D7141A',
   ink: '#F3F4F6',
   muted: '#9CA3AF',
