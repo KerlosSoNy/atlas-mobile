@@ -29,7 +29,7 @@ All endpoints are 🟡: defined, and none is tested against the live API from th
 
 | Slice | Endpoint | Method | Use |
 |---|---|---|---|
-| Addresses | `customer-addresses` | GET / POST / PUT / DELETE `?id=` | Saved addresses |
+| Addresses | `customer-addresses` | GET / POST / PUT / DELETE `?id=` | Saved addresses. POST/PUT body (`AddressPayload`, same as the web): `label`, `address`, `building_number`, `floor`, `apartment`, `is_default`, `delivery_zone_id`, `zone_id`, `delivery_sub_zone_id`/`sub_zone_id` (`null`). PUT adds `id`. |
 | Addresses | `get-delivery-locations` | GET | Governorates and zones |
 | Branches | `rest/v1/branches` | GET | Branch table |
 | Branches | `get-public-branches` | GET | Public branch list |

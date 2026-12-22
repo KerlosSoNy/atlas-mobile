@@ -88,7 +88,8 @@ export function useCheckoutForm({ cart, items, methods: allMethods, cities, addr
 
   const isSubset = items.length !== cart.items.length;
   const subset = splitCart(items)[0];
-  const defaultAddress = addresses.find((a) => a.is_default);
+  // Default address first; otherwise the first saved one (web `useCheckout`).
+  const defaultAddress = addresses.find((a) => a.is_default) ?? addresses[0];
 
   const initialValues: CheckoutValues = {
     customer_name: profile?.name || '',

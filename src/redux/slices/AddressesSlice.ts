@@ -7,6 +7,20 @@ import { Address, CustomerAddressResult, DeliveryZonesResponse } from '../../typ
 
 import { TENANT_ID } from '../../config/env';
 
+/** Body the web sends to `customer-addresses` (POST, and PUT with `id`). */
+export type AddressPayload = {
+  label: string;
+  address: string;
+  building_number: string;
+  floor: string;
+  apartment: string | null;
+  is_default: boolean;
+  delivery_zone_id: string;
+  delivery_sub_zone_id: string | null;
+  zone_id: string;
+  sub_zone_id: string | null;
+};
+
 export const AddressesSlice = createApi({
   reducerPath: 'AddressesSlice',
   tagTypes: ['Addresses'],
@@ -19,7 +33,7 @@ export const AddressesSlice = createApi({
         method: 'GET',
       }),
     }),
-    addAddress: builder.mutation<Address, Omit<Address, 'id'>>({
+    addAddress: builder.mutation<Address, AddressPayload>({
       invalidatesTags: ['Addresses'],
       query: (values) => ({
         url: '/functions/v1/customer-addresses',
@@ -27,7 +41,7 @@ export const AddressesSlice = createApi({
         body: values,
       }),
     }),
-    updateAddress: builder.mutation<Address, Address>({
+    updateAddress: builder.mutation<Address, AddressPayload & { id: string }>({
       invalidatesTags: ['Addresses'],
       query: (values) => ({
         url: '/functions/v1/customer-addresses',

@@ -1522,7 +1522,16 @@
         "address": "Your Address",
         "addressPlaceholder": "e.g. 11 Abdel Moneam Riad, Downtown, Cairo",
         "city": "Your City",
-        "zone": "Your Zone"
+        "zone": "Your Zone",
+        "label": "Address Label",
+        "labelPlaceholder": "e.g. Home, Work",
+        "building": "Building Number",
+        "buildingPlaceholder": "e.g. 12",
+        "floor": "Floor",
+        "floorPlaceholder": "e.g. 3",
+        "apartment": "Apartment",
+        "apartmentPlaceholder": "e.g. 7",
+        "isDefault": "Set as default address"
       },
       "select": "Select..",
       "loading": "Loading..",
@@ -1530,7 +1539,10 @@
       "errors": {
         "address": "Enter your street address",
         "city": "Choose a city",
-        "zone": "Choose a zone"
+        "zone": "Choose a zone",
+        "label": "Enter a label (at least 2 characters)",
+        "building": "Enter the building number",
+        "floor": "Enter the floor"
       },
       "added": "Address added",
       "updated": "Address updated",

@@ -39,7 +39,7 @@ The full list, with the web page each screen copies and its status, is the scree
 | `/check-out?type=hard\|soft` | Contact, address, delivery, payment (built, step 1) | Cart |
 | `/payment-result` | Order result after placing an order (cash or online) | Checkout, payment browser |
 | `/orders` and `/orders/[id]` | Order list and tracking | Account |
-| `/addresses` | Saved addresses | Account, checkout |
+| `/addresses` | Saved addresses: add, edit, delete, set default (label, address, city, building, floor, apartment) | Account, checkout |
 | `/rewards` | Tier, points, rewards | Account |
 | `/reader/[id]` | E-book reader | Library |
 | `/cart` | Two carts (hard and soft, built) | Header cart icon, product page |
@@ -60,7 +60,7 @@ The full list, with the web page each screen copies and its status, is the scree
 5. Tap the checkout button of one cart (`/check-out?type=`). The checkout screen opens (🟡). Checkout does not open sign-in yet: the web asks for phone + SMS code here, and `/sign-in` is now ready for it. The guest cart moves to the customer.
 
 ### 2. Checkout
-1. **Hard copies first:** choose an address and governorate, see the delivery fee (free over 1000 EGP), choose cash on delivery (Egypt only) or online payment, place the order.
+1. **Hard copies first:** choose an address (the default saved address is selected first, otherwise the first saved one) and governorate, see the delivery fee (free over 1000 EGP), choose cash on delivery (Egypt only) or online payment, place the order.
 2. **Then soft copies:** online payment only. GCC customers only see this step.
 3. Online payment opens the payment page in the system browser (the app has no in-app browser package). It returns to `/payment-result` by deep link. Cash on delivery goes to `/payment-result` straight away. The screen re-checks an unpaid online order every 3 s for 60 s.
 4. After the order: TheCoins empties the whole server cart. The app refreshes the cart badge and cart screen at once. If the order held only part of the cart (one copy type), the lines left out are saved first (`pending_cart`) and added back when `/payment-result` shows confirmed or failed, the same as the web.

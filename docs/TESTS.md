@@ -59,6 +59,9 @@ Mark each line ✅ pass, ❌ fail (with a note), or — not built.
 | Cash on delivery only offered for hard copies in Egypt | | |
 | GCC address: only soft copies, online payment | | |
 | Checkout: missing name, phone or address shows a translated error | | |
+| Checkout: the default saved address is selected; with no default, the first one is | | |
+| Addresses: add with label, address, city, building, floor (apartment optional); errors show for short label/address and empty city/building/floor | | |
+| Addresses: tick "Set as default" on one address; it shows the Default badge and checkout selects it | | |
 | Checkout: city and zone change the delivery fee and the total | | |
 | Checkout: cart with hard and soft shows the two-step notice | | |
 | Checkout: cash on delivery places the order and opens the result | | |
